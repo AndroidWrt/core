@@ -1,0 +1,852 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Project-Id-Version: AndroidWrt\n"
+"Language: zh_Hant\n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/components/Layout.jsx:27 src/pages/Dashboard.jsx:103
+msgid "SmartDNS"
+msgstr "SmartDNS"
+
+#: src/components/Layout.jsx:31
+msgid "Type-C / WAN"
+msgstr "Type-C / WAN"
+
+#: src/components/Layout.jsx:94 src/pages/Dashboard.jsx:45 src/pages/System.jsx:57
+msgid "Root"
+msgstr "Root"
+
+#: src/components/Layout.jsx:94 src/pages/Dashboard.jsx:45
+msgid "No root"
+msgstr "無 Root"
+
+#: src/components/Layout.jsx:98
+msgid "Requires root, or VPN mode (in development)"
+msgstr "需要 Root，或 VPN 模式（開發中）"
+
+#: src/components/Layout.jsx:98
+msgid "Transparent proxy"
+msgstr "透明代理"
+
+#: src/messages.js:9
+msgid "The old password is incorrect."
+msgstr "舊密碼不正確。"
+
+#: src/messages.js:10
+msgid "Invalid request."
+msgstr "無效的請求。"
+
+#: src/messages.js:11
+msgid "Failed to save the configuration."
+msgstr "儲存設定失敗。"
+
+#: src/messages.js:12
+msgid "Failed to apply the configuration."
+msgstr "套用設定失敗。"
+
+#: src/messages.js:13
+msgid "Failed to download the subscription."
+msgstr "下載訂閱失敗。"
+
+#: src/messages.js:14
+msgid "No valid nodes were found."
+msgstr "找不到有效的節點。"
+
+#: src/messages.js:15
+msgid "Unknown log."
+msgstr "未知的紀錄。"
+
+#: src/messages.js:16
+msgid "Unknown component."
+msgstr "未知的元件。"
+
+#: src/messages.js:17
+msgid "Update failed."
+msgstr "更新失敗。"
+
+#: src/messages.js:18
+msgid "No USB network adapter detected. Plug in a Type-C Ethernet adapter and switch the port to WAN (host) mode first."
+msgstr "未偵測到 USB 網路卡。請先插入 Type-C 乙太網路轉接器，並將連接埠切換為 WAN（host）模式。"
+
+#: src/messages.js:19
+msgid "An IPv4 address is required for the static address protocol."
+msgstr "靜態位址協定需要填寫 IPv4 位址。"
+
+#: src/messages.js:20
+msgid "Failed to set the IP address."
+msgstr "設定 IP 位址失敗。"
+
+#: src/messages.js:21
+msgid "A PAP/CHAP username is required for PPPoE."
+msgstr "PPPoE 需要填寫 PAP/CHAP 使用者名稱。"
+
+#: src/messages.js:22
+msgid "The DHCP client failed."
+msgstr "DHCP 用戶端執行失敗。"
+
+#: src/messages.js:23
+msgid "No DHCP client is available. Use a static address, or install the udhcpc package."
+msgstr "沒有可用的 DHCP 用戶端。請改用靜態位址，或安裝 udhcpc 套件。"
+
+#: src/messages.js:24
+msgid "pppd failed to start; the rp-pppoe plugin may be missing."
+msgstr "pppd 啟動失敗，可能缺少 rp-pppoe 外掛。"
+
+#: src/messages.js:25
+msgid "Failed to switch the Type-C data role."
+msgstr "切換 Type-C 資料角色失敗。"
+
+#: src/messages.js:26
+msgid "The SSH service failed to start."
+msgstr "SSH 服務啟動失敗。"
+
+#: src/messages.js:30
+msgid "Failed to create the backup archive."
+msgstr "無法產生備份存檔。"
+
+#: src/messages.js:31
+msgid "Failed to restore the backup."
+msgstr "恢復備份失敗。"
+
+#: src/messages.js:32
+msgid "Failed to reset the configuration."
+msgstr "重設設定失敗。"
+
+#: src/messages.js:33
+msgid "Unable to reach the device."
+msgstr "無法連線到裝置。"
+
+#: src/messages.js:39
+msgid "Validation passed: {{iface}} will be configured as WAN using {{proto}}."
+msgstr "驗證通過：將以 {{proto}} 方式把 {{iface}} 設定為 WAN。"
+
+#: src/messages.js:40
+msgid "Static WAN is up on {{iface}}."
+msgstr "{{iface}} 上的靜態 WAN 已啟用。"
+
+#: src/messages.js:41
+msgid "PPPoE dial-up started on {{iface}}."
+msgstr "已在 {{iface}} 上開始 PPPoE 撥號。"
+
+#: src/messages.js:42
+msgid "DHCP lease obtained on {{iface}}."
+msgstr "{{iface}} 已取得 DHCP 租約。"
+
+#: src/messages.js:43
+msgid "{{component}} has been updated to {{version}}."
+msgstr "{{component}} 已更新至 {{version}}。"
+
+#: src/messages.js:44
+msgid "{{nodes}} nodes updated, {{failed}} subscriptions failed."
+msgstr "已更新 {{nodes}} 個節點，{{failed}} 個訂閱失敗。"
+
+#: src/messages.js:45
+msgid "{{n}} nodes deleted."
+msgstr "已刪除 {{n}} 個節點。"
+
+#: src/messages.js:46
+msgid "{{n}} rule lists updated, {{failed}} failed."
+msgstr "已更新 {{n}} 個規則清單，{{failed}} 個失敗。"
+
+#: src/messages.js:47
+msgid "The backup has been restored and the services restarted."
+msgstr "備份已恢復，服務已重新啟動。"
+
+#: src/messages.js:48
+msgid "All settings have been reset to defaults."
+msgstr "所有設定已重設為預設值。"
+
+#: src/pages/Backup.jsx:50
+msgid "To restore configuration files, you can upload a previously generated backup archive here. To reset the system to its initial state, click \"Perform reset\"."
+msgstr "恢復設定檔案可在這裡上傳已產生的備份存檔。若要將系統重設為初始狀態，按下「執行重設」。"
+
+#: src/pages/Backup.jsx:63
+msgid "Core components are updated on the Software page."
+msgstr "核心元件在「軟體」頁面更新。"
+
+#: src/pages/Backup.jsx:69
+msgid "The uploaded backup archive appears to be valid and contains the files listed below. Press \"Continue\" to restore the backup and restart the services, or \"Cancel\" to abort the operation."
+msgstr "上傳的備份存檔似乎有效並包含下面列出的檔案。按「繼續」恢復備份並重新啟動服務，或「取消」中止作業。"
+
+#: src/pages/DNS.jsx:29
+msgid "Cache size"
+msgstr "快取大小"
+
+#: src/pages/DNS.jsx:32
+msgid "Speed check"
+msgstr "測速優選"
+
+#: src/pages/DNS.jsx:32
+msgid "Return the fastest IP address among the answers."
+msgstr "在解析結果中傳回速度最快的 IP 位址。"
+
+#: src/pages/DNS.jsx:33
+msgid "Dual-stack IP selection"
+msgstr "雙堆疊 IP 優選"
+
+#: src/pages/DNS.jsx:34
+msgid "Prefetch domains"
+msgstr "網域預取"
+
+#: src/pages/DNS.jsx:38
+msgid "Upstream DNS servers are set in Proxy → Basic Settings → DNS."
+msgstr "上游 DNS 伺服器在「代理 → 基本設定 → DNS」中設定。"
+
+#: src/pages/Dashboard.jsx:99 src/pages/Dashboard.jsx:104
+msgid "Running"
+msgstr "執行中"
+
+#: src/pages/Dashboard.jsx:99 src/pages/Dashboard.jsx:104
+msgid "Stopped"
+msgstr "已停止"
+
+#: src/pages/Dashboard.jsx:100
+msgid "No node selected"
+msgstr "未選擇節點"
+
+#: src/pages/Firewall.jsx:123
+msgid "Only traffic addressed to this device is filtered here; forwarding and NAT for hotspot clients are handled by Android tethering. Interfaces outside both zones, such as the IMS network used for SMS and VoLTE, are not filtered."
+msgstr "這裡只過濾傳往本機的流量；熱點用戶端的轉發與 NAT 由 Android 網路共用負責。不屬於這兩個區域的介面（例如簡訊與 VoLTE 使用的 IMS 網路）不受過濾。"
+
+#: src/pages/Firewall.jsx:157 src/pages/Network.jsx:47
+msgid "Requires root"
+msgstr "需要 Root 權限"
+
+#: src/pages/Hotspot.jsx:32
+msgid "SSID, password and band are managed by Android. Change them in the system settings; this page shows the status and connected stations."
+msgstr "SSID、密碼與頻段由 Android 管理，請在系統設定中修改；本頁顯示狀態與已連線的工作站。"
+
+#: src/pages/Interfaces.jsx:13 src/pages/Network.jsx:40
+msgid "USB Ethernet Adapter"
+msgstr "USB 乙太網路轉接器"
+
+#: src/pages/Interfaces.jsx:18
+msgid "Loopback"
+msgstr "迴路"
+
+#: src/pages/Interfaces.jsx:40
+msgid "Live view of all physical and virtual network interfaces. A Type-C Ethernet adapter appears here as eth* or usb* once plugged in."
+msgstr "即時顯示所有實體與虛擬網路介面。插入 Type-C 乙太網路轉接器後，會以 eth* 或 usb* 出現在這裡。"
+
+#: src/pages/Login.jsx:39
+msgid "Default credentials: admin / admin. Change them under System → Administration."
+msgstr "預設帳號：admin / admin。請在「系統 → 管理」中修改。"
+
+#: src/pages/Logs.jsx:31
+msgid "Access log"
+msgstr "存取紀錄"
+
+#: src/pages/Logs.jsx:34
+msgid "Reload"
+msgstr "重新載入"
+
+#: src/pages/Logs.jsx:35
+msgid "Auto refresh"
+msgstr "自動重新整理"
+
+#: src/pages/Network.jsx:26
+msgid "Switching the Type-C port to WAN (host) immediately drops the USB/ADB connection. Make sure you are connected to this page over Wi-Fi. Continue?"
+msgstr "將 Type-C 連接埠切換為 WAN（host）會立即中斷 USB/ADB 連線。請確認您正透過 Wi-Fi 存取本頁面。是否繼續？"
+
+#: src/pages/Network.jsx:31
+msgid "Host (WAN)"
+msgstr "主機（WAN）"
+
+#: src/pages/Network.jsx:31
+msgid "Device (LAN)"
+msgstr "裝置（LAN）"
+
+#: src/pages/Network.jsx:35
+msgid "Type-C port"
+msgstr "Type-C 連接埠"
+
+#: src/pages/Network.jsx:38
+msgid "Data role"
+msgstr "資料角色"
+
+#: src/pages/Network.jsx:39
+msgid "Dual-role capable"
+msgstr "支援雙角色"
+
+#: src/pages/Network.jsx:40
+msgid "Not detected"
+msgstr "未偵測到"
+
+#: src/pages/Network.jsx:44
+msgid "Switching the Type-C port to WAN (host) immediately drops the USB/ADB connection. Perform it over Wi-Fi."
+msgstr "將 Type-C 連接埠切換為 WAN（host）會立即中斷 USB/ADB 連線，請透過 Wi-Fi 操作。"
+
+#: src/pages/Network.jsx:48
+msgid "WAN Settings"
+msgstr "WAN 設定"
+
+#: src/pages/Network.jsx:49
+msgid "Port role"
+msgstr "連接埠角色"
+
+#: src/pages/Network.jsx:52
+msgid "WAN — use a USB Ethernet adapter as uplink"
+msgstr "WAN — 使用 USB 乙太網路轉接器作為上行"
+
+#: src/pages/Network.jsx:53
+msgid "LAN — share the connection to a computer over USB"
+msgstr "LAN — 透過 USB 將網路分享給電腦"
+
+#: src/pages/Network.jsx:82
+msgid "LAN subnet"
+msgstr "LAN 網段"
+
+#: src/pages/Network.jsx:83
+msgid "DHCP needs the bundled udhcpc package; PPPoE needs the rp-pppoe plugin."
+msgstr "DHCP 需要隨附的 udhcpc 套件；PPPoE 需要 rp-pppoe 外掛。"
+
+#: src/pages/Network.jsx:86
+msgid "Validate"
+msgstr "驗證"
+
+#: src/pages/Settings.jsx:46
+msgid "RUNNING"
+msgstr "執行中"
+
+#: src/pages/Settings.jsx:46
+msgid "NOT RUNNING"
+msgstr "未執行"
+
+#: src/pages/Settings.jsx:67
+msgid "Log in as root with the router password. The configuration files are in {{dir}}; changes saved there are applied automatically."
+msgstr "使用 root 帳號與路由器密碼登入。設定檔位於 {{dir}}，儲存後自動生效。"
+
+#: src/pages/Settings.jsx:149
+msgid "Changes the administrator password for accessing this web interface."
+msgstr "變更存取此網頁介面的管理員密碼。"
+
+#: src/pages/System.jsx:41
+msgid "{{method}} (temporary, lost on reboot)"
+msgstr "{{method}}（暫時性，重新開機後失效）"
+
+#: src/pages/System.jsx:69
+msgid "Stored in this browser only."
+msgstr "僅儲存在目前的瀏覽器中。"
+
+#: src/pages/System.jsx:72
+msgid "Light"
+msgstr "淺色"
+
+#: src/pages/System.jsx:73
+msgid "Dark"
+msgstr "深色"
+
+#: src/pages/Update.jsx:35
+msgid "GeoIP / GeoSite data"
+msgstr "GeoIP / GeoSite 資料"
+
+#: src/pages/Update.jsx:48
+msgid "Core components are downloaded from their official GitHub releases (arm64)."
+msgstr "核心元件從各自的官方 GitHub 發行頁下載（arm64）。"
+
+#: src/pages/Update.jsx:49 src/pages/proxy/RuleManage.jsx:193
+msgid "Download via proxy"
+msgstr "透過代理下載"
+
+#: src/pages/Update.jsx:49
+msgid "Use the local Xray proxy when GitHub is not reachable directly."
+msgstr "無法直接連線 GitHub 時，經本機 Xray 代理下載。"
+
+#: src/pages/Update.jsx:54 src/pages/Update.jsx:57
+msgid "Update"
+msgstr "更新"
+
+#: src/pages/Update.jsx:57 src/pages/proxy/RuleManage.jsx:194 src/pages/proxy/Subscribe.jsx:90 src/pages/proxy/Subscribe.jsx:108
+msgid "Updating…"
+msgstr "正在更新…"
+
+#: src/pages/Update.jsx:61 src/pages/proxy/NodeList.jsx:100
+msgid "Checking…"
+msgstr "正在檢查…"
+
+#: src/pages/Update.jsx:61
+msgid "Check for updates"
+msgstr "檢查更新"
+
+#: src/pages/proxy/ACL.jsx:19 src/pages/proxy/ACL.jsx:84 src/pages/proxy/RuleManage.jsx:69 src/pages/proxy/RuleManage.jsx:147
+msgid "Remarks"
+msgstr "備註"
+
+#: src/pages/proxy/ACL.jsx:20
+msgid "Example:"
+msgstr "範例："
+
+#: src/pages/proxy/ACL.jsx:36 src/pages/proxy/ACL.jsx:86 src/pages/proxy/Basic.jsx:97 src/pages/proxy/Basic.jsx:102
+msgid "No Proxy"
+msgstr "不代理"
+
+#: src/pages/proxy/ACL.jsx:42
+msgid "MAC addresses only take effect in No Proxy mode; use an IP address to select a node."
+msgstr "MAC 位址僅在「不代理」模式下生效；如需指定節點，請使用 IP 位址。"
+
+#: src/pages/proxy/ACL.jsx:43 src/pages/proxy/Basic.jsx:27
+msgid "Proxy Node"
+msgstr "代理節點"
+
+#: src/pages/proxy/ACL.jsx:43
+msgid "Use global configuration when using the global node."
+msgstr "與全域節點相同時，將使用全域設定。"
+
+#: src/pages/proxy/ACL.jsx:44 src/pages/proxy/ACL.jsx:63
+msgid "Use global config"
+msgstr "使用全域設定"
+
+#: src/pages/proxy/ACL.jsx:79 src/pages/proxy/ProxyApp.jsx:15
+msgid "Access control"
+msgstr "存取控制"
+
+#: src/pages/proxy/ACL.jsx:79 src/pages/proxy/RuleManage.jsx:145
+msgid "Rules are matched from top to bottom."
+msgstr "規則依由上到下的順序比對。"
+
+#: src/pages/proxy/Basic.jsx:18
+msgid "Use default node"
+msgstr "使用預設節點"
+
+#: src/pages/proxy/Basic.jsx:19 src/pages/proxy/Basic.jsx:91 src/pages/proxy/Basic.jsx:121 src/pages/proxy/Subscribe.jsx:38
+msgid "Direct Connection"
+msgstr "直連"
+
+#: src/pages/proxy/Basic.jsx:20 src/pages/proxy/Basic.jsx:121
+msgid "Blackhole (Block)"
+msgstr "黑洞（封鎖）"
+
+#: src/pages/proxy/Basic.jsx:21
+msgid "Close (Not use)"
+msgstr "關閉（不使用）"
+
+#: src/pages/proxy/Basic.jsx:26
+msgid "Main switch"
+msgstr "主開關"
+
+#: src/pages/proxy/Basic.jsx:28 src/pages/proxy/NodeList.jsx:104
+msgid "There are no available nodes, please add or subscribe nodes first."
+msgstr "沒有可用節點，請先新增或訂閱節點。"
+
+#: src/pages/proxy/Basic.jsx:30 src/pages/proxy/Basic.jsx:153
+msgid "Shunt"
+msgstr "分流"
+
+#: src/pages/proxy/Basic.jsx:34 src/pages/proxy/Basic.jsx:37 src/pages/proxy/Basic.jsx:119
+msgid "Node"
+msgstr "節點"
+
+#: src/pages/proxy/Basic.jsx:37
+msgid "Bind Local"
+msgstr "本機監聽"
+
+#: src/pages/proxy/Basic.jsx:37
+msgid "When selected, it can only be accessed localhost."
+msgstr "勾選時，只能從本機存取。"
+
+#: src/pages/proxy/Basic.jsx:46 src/pages/proxy/Basic.jsx:71
+msgid "Direct DNS"
+msgstr "直連 DNS"
+
+#: src/pages/proxy/Basic.jsx:46
+msgid "One server per line. Supports https://, tls:// and quic://."
+msgstr "每行一個伺服器，支援 https://、tls:// 與 quic://。"
+
+#: src/pages/proxy/Basic.jsx:49
+msgid "Request protocol"
+msgstr "請求協定"
+
+#: src/pages/proxy/Basic.jsx:55
+msgid "Remote DNS DoH"
+msgstr "遠端 DNS DoH"
+
+#: src/pages/proxy/Basic.jsx:56 src/pages/proxy/Basic.jsx:70
+msgid "Remote DNS"
+msgstr "遠端 DNS"
+
+#: src/pages/proxy/Basic.jsx:56
+msgid "Queries are sent over TCP through the proxy, because the local SOCKS5 proxy only carries TCP."
+msgstr "由於本機 SOCKS5 代理只承載 TCP，查詢會經代理以 TCP 傳送。"
+
+#: src/pages/proxy/Basic.jsx:59
+msgid "Notify the DNS server when the DNS query is notified, the location of the client (cannot be a private IP address)."
+msgstr "用於 DNS 查詢時通知 DNS 伺服器用戶端所在的地理位置（不能是私有 IP 位址）。"
+
+#: src/pages/proxy/Basic.jsx:62
+msgid "Default DNS"
+msgstr "預設 DNS"
+
+#: src/pages/proxy/Basic.jsx:64
+msgid "When not matching any domain name list:"
+msgstr "當不符合任何網域清單時："
+
+#: src/pages/proxy/Basic.jsx:65
+msgid "Remote DNS: Can avoid more DNS leaks, but some domestic domain names maybe to proxy!"
+msgstr "遠端 DNS：可以避免更多 DNS 洩漏，但規則清單外的某些國內網域可能會走代理！"
+
+#: src/pages/proxy/Basic.jsx:66
+msgid "Direct DNS: Internet experience may be better, but DNS will be leaked!"
+msgstr "直連 DNS：上網體驗可能更佳，但會洩漏 DNS！"
+
+#: src/pages/proxy/Basic.jsx:67
+msgid "Smart: Forward to both direct and remote DNS, if the direct DNS resolution result is a mainland China IP, then use the direct result, otherwise use the remote result."
+msgstr "智慧：同時轉發給直連和遠端 DNS，如果直連 DNS 解析結果是中國大陸 IP，則使用直連結果，否則使用遠端結果。"
+
+#: src/pages/proxy/Basic.jsx:72
+msgid "Smart, Do not accept no-ip reply from Direct DNS"
+msgstr "智慧，不接受直連 DNS 空回應"
+
+#: src/pages/proxy/Basic.jsx:75
+msgid "Filter Proxy Host IPv6"
+msgstr "過濾代理網域 IPv6"
+
+#: src/pages/proxy/Basic.jsx:76
+msgid "Force HTTPS SOA"
+msgstr "停用 HTTPS 記錄解析"
+
+#: src/pages/proxy/Basic.jsx:77
+msgid "DNS Redirect"
+msgstr "DNS 重新導向"
+
+#: src/pages/proxy/Basic.jsx:77
+msgid "Clients on the hotspot are redirected to this port automatically."
+msgstr "熱點用戶端的 DNS 請求會自動重新導向至此連接埠。"
+
+#: src/pages/proxy/Basic.jsx:83 src/pages/proxy/RuleManage.jsx:202
+msgid "Direct List"
+msgstr "直連清單"
+
+#: src/pages/proxy/Basic.jsx:84 src/pages/proxy/RuleManage.jsx:205
+msgid "Proxy List"
+msgstr "代理清單"
+
+#: src/pages/proxy/Basic.jsx:85 src/pages/proxy/RuleManage.jsx:208
+msgid "Block List"
+msgstr "封鎖清單"
+
+#: src/pages/proxy/Basic.jsx:86
+msgid "In shunt mode, traffic not matched by the lists above follows the shunt rules; the options below do not apply."
+msgstr "分流模式下，未命中以上清單的流量依分流規則處理，以下選項不生效。"
+
+#: src/pages/proxy/Basic.jsx:87
+msgid "GFW List"
+msgstr "GFW 清單"
+
+#: src/pages/proxy/Basic.jsx:88
+msgid "China List"
+msgstr "中國清單"
+
+#: src/pages/proxy/Basic.jsx:90
+msgid "Close(Not use)"
+msgstr "關閉（不使用）"
+
+#: src/pages/proxy/Basic.jsx:95 src/pages/proxy/Basic.jsx:100
+msgid "Default Proxy Mode"
+msgstr "預設代理模式"
+
+#: src/pages/proxy/Basic.jsx:105
+msgid "Client Proxy"
+msgstr "用戶端代理"
+
+#: src/pages/proxy/Basic.jsx:106
+msgid "Localhost Proxy"
+msgstr "路由器本機代理"
+
+#: src/pages/proxy/Basic.jsx:106
+msgid "Not yet supported on Android."
+msgstr "暫不支援 Android。"
+
+#: src/pages/proxy/Basic.jsx:107
+msgid "Want different devices to use different proxy modes/ports/nodes? Please use access control."
+msgstr "希望不同裝置使用不同的代理模式/連接埠/節點？請使用存取控制。"
+
+#: src/pages/proxy/Basic.jsx:112 src/pages/proxy/RuleManage.jsx:218
+msgid "Shunt Rule"
+msgstr "分流規則"
+
+#: src/pages/proxy/Basic.jsx:123
+msgid "Domain Strategy"
+msgstr "網域解析策略"
+
+#: src/pages/proxy/Basic.jsx:125
+msgid "'AsIs': Only use domain for routing. Default value."
+msgstr "AsIs：只使用網域進行路由選擇。預設值。"
+
+#: src/pages/proxy/Basic.jsx:126
+msgid "'IPIfNonMatch': When no rule matches current domain, resolves it into IP addresses (A or AAAA records) and try all rules again."
+msgstr "IPIfNonMatch：當網域沒有符合任何規則時，將網域解析成 IP（A 記錄或 AAAA 記錄）再次進行比對。"
+
+#: src/pages/proxy/Basic.jsx:127
+msgid "'IPOnDemand': As long as there is a IP-based rule, resolves the domain into IP immediately."
+msgstr "IPOnDemand：比對時遇到任何基於 IP 的規則，立即將網域解析為 IP 進行比對。"
+
+#: src/pages/proxy/Basic.jsx:138
+msgid "Enable Node Log"
+msgstr "啟用節點日誌"
+
+#: src/pages/proxy/Basic.jsx:139
+msgid "Log Level"
+msgstr "日誌等級"
+
+#: src/pages/proxy/Basic.jsx:149
+msgid "Main"
+msgstr "主要"
+
+#: src/pages/proxy/NodeList.jsx:23
+msgid "Node Remarks"
+msgstr "節點備註"
+
+#: src/pages/proxy/NodeList.jsx:37
+msgid "Transport"
+msgstr "傳輸協定"
+
+#: src/pages/proxy/NodeList.jsx:88
+msgid "{{n}} nodes imported."
+msgstr "已匯入 {{n}} 個節點。"
+
+#: src/pages/proxy/NodeList.jsx:101 src/pages/proxy/Subscribe.jsx:100
+msgid "Nodes"
+msgstr "節點"
+
+#: src/pages/proxy/NodeList.jsx:106 src/pages/proxy/shared.jsx:18
+msgid "default"
+msgstr "預設"
+
+#: src/pages/proxy/NodeList.jsx:117
+msgid "Use"
+msgstr "使用"
+
+#: src/pages/proxy/NodeList.jsx:126 src/pages/proxy/NodeList.jsx:127
+msgid "Share links"
+msgstr "分享連結"
+
+#: src/pages/proxy/NodeList.jsx:128
+msgid "Paste vmess://, vless://, trojan:// or ss:// links, one per line, or a base64 subscription."
+msgstr "貼上 vmess://、vless://、trojan:// 或 ss:// 連結，每行一個；或貼上 base64 訂閱內容。"
+
+#: src/pages/proxy/NodeList.jsx:131
+msgid "Import"
+msgstr "匯入"
+
+#: src/pages/proxy/Other.jsx:16
+msgid "No patterns are used"
+msgstr "不使用"
+
+#: src/pages/proxy/Other.jsx:21
+msgid "Forwarding Settings"
+msgstr "轉發設定"
+
+#: src/pages/proxy/Other.jsx:22
+msgid "TCP No Redir Ports"
+msgstr "TCP 不轉發連接埠"
+
+#: src/pages/proxy/Other.jsx:23
+msgid "UDP No Redir Ports"
+msgstr "UDP 不轉發連接埠"
+
+#: src/pages/proxy/Other.jsx:24
+msgid "Fill in the ports you don't want to be forwarded by the agent, with the highest priority."
+msgstr "填寫你不希望被代理轉發的連接埠，優先順序最高。"
+
+#: src/pages/proxy/Other.jsx:27
+msgid "TCP Proxy Drop Ports"
+msgstr "TCP 轉發封鎖連接埠"
+
+#: src/pages/proxy/Other.jsx:28
+msgid "UDP Proxy Drop Ports"
+msgstr "UDP 轉發封鎖連接埠"
+
+#: src/pages/proxy/Other.jsx:29
+msgid "QUIC"
+msgstr "QUIC"
+
+#: src/pages/proxy/Other.jsx:31
+msgid "TCP Redir Ports"
+msgstr "TCP 轉發連接埠"
+
+#: src/pages/proxy/Other.jsx:33
+msgid "Common Use"
+msgstr "常用"
+
+#: src/pages/proxy/Other.jsx:33
+msgid "Only Web"
+msgstr "僅網頁"
+
+#: src/pages/proxy/Other.jsx:35
+msgid "UDP Redir Ports"
+msgstr "UDP 轉發連接埠"
+
+#: src/pages/proxy/Other.jsx:38
+msgid "The port settings support single ports and ranges.<br>Separate multiple ports with commas (,).<br>Example: 21,80,443,1000:2000."
+msgstr "以上連接埠設定支援單一連接埠和連接埠範圍。<br>多個連接埠用半形逗號(,)隔開。<br>例：21,80,443,1000:2000。"
+
+#: src/pages/proxy/Other.jsx:39
+msgid "IPv6 TProxy"
+msgstr "IPv6 透明代理(TProxy)"
+
+#: src/pages/proxy/Other.jsx:39
+msgid "Experimental feature. Make sure that your node supports IPv6."
+msgstr "實驗性功能，請確保你的節點支援 IPv6。"
+
+#: src/pages/proxy/Other.jsx:44
+msgid "Override the connection destination address"
+msgstr "覆寫連線目標位址"
+
+#: src/pages/proxy/Other.jsx:45
+msgid "Override the connection destination address with the sniffed domain.<br />Otherwise use sniffed domain for routing only.<br />If using shunt nodes, configure the domain shunt rules correctly."
+msgstr "用探測出的網域覆寫連線目標位址。<br />否則僅將探測得到的網域用於路由。<br />如使用分流節點，請正確設定網域分流規則。"
+
+#: src/pages/proxy/Other.jsx:48
+msgid "Excluded Domains"
+msgstr "排除網域"
+
+#: src/pages/proxy/Other.jsx:48
+msgid "If the traffic sniffing result is in this list, the destination address will not be overridden."
+msgstr "如果流量嗅探結果在此清單中，則不會覆寫目標位址。"
+
+#: src/pages/proxy/ProxyApp.jsx:12
+msgid "Node List"
+msgstr "節點清單"
+
+#: src/pages/proxy/ProxyApp.jsx:13
+msgid "Node Subscribe"
+msgstr "節點訂閱"
+
+#: src/pages/proxy/ProxyApp.jsx:14
+msgid "Rule Manage"
+msgstr "規則管理"
+
+#: src/pages/proxy/ProxyApp.jsx:16
+msgid "Other Settings"
+msgstr "進階設定"
+
+#: src/pages/proxy/RuleManage.jsx:84
+msgid "One entry per line. Supports domain:, full:, regexp: and geosite: prefixes."
+msgstr "每行一條，支援 domain:、full:、regexp: 與 geosite: 前綴。"
+
+#: src/pages/proxy/RuleManage.jsx:170
+msgid "Enable adblock"
+msgstr "啟用廣告封鎖"
+
+#: src/pages/proxy/RuleManage.jsx:171
+msgid "GFW domains(gfwlist) Update URL"
+msgstr "GFW 網域清單(gfwlist)更新網址"
+
+#: src/pages/proxy/RuleManage.jsx:172
+msgid "China IPs(chnroute) Update URL"
+msgstr "中國 IP 段(chnroute)更新網址"
+
+#: src/pages/proxy/RuleManage.jsx:173
+msgid "China List(Chnlist) Update URL"
+msgstr "中國網域清單(Chnlist)更新網址"
+
+#: src/pages/proxy/RuleManage.jsx:174
+msgid "GeoIP Update URL"
+msgstr "GeoIP 更新網址"
+
+#: src/pages/proxy/RuleManage.jsx:175
+msgid "Geosite Update URL"
+msgstr "Geosite 更新網址"
+
+#: src/pages/proxy/RuleManage.jsx:176 src/pages/proxy/Subscribe.jsx:41
+msgid "Auto Update Mode"
+msgstr "自動更新模式"
+
+#: src/pages/proxy/RuleManage.jsx:178 src/pages/proxy/Subscribe.jsx:45 src/pages/proxy/Subscribe.jsx:95
+msgid "Every day"
+msgstr "每天"
+
+#: src/pages/proxy/RuleManage.jsx:181 src/pages/proxy/Subscribe.jsx:49
+msgid "Update Time"
+msgstr "更新時間"
+
+#: src/pages/proxy/RuleManage.jsx:194
+msgid "Manually update"
+msgstr "手動更新"
+
+#: src/pages/proxy/RuleManage.jsx:211
+msgid "Lan IP List"
+msgstr "區域網路 IP 清單"
+
+#: src/pages/proxy/RuleManage.jsx:213
+msgid "The list is the IPv4 LAN IP list, which represents the direct connection IP of the LAN. If you need the LAN IP in the proxy list, please clear it from the list. Do not modify this list by default."
+msgstr "清單中為 IPv4 的區域網路 IP，代表區域網路直連 IP。如果需要代理清單中的區域網路 IP，請將其從此清單中清除。預設情況下不要修改這個清單。"
+
+#: src/pages/proxy/RuleManage.jsx:215
+msgid "The list is the IPv6 LAN IP list, which represents the direct connection IP of the LAN. If you need the LAN IP in the proxy list, please clear it from the list. Do not modify this list by default."
+msgstr "清單中為 IPv6 的區域網路 IP，代表區域網路直連 IP。如果需要代理清單中的區域網路 IP，請將其從此清單中清除。預設情況下不要修改這個清單。"
+
+#: src/pages/proxy/RuleManage.jsx:219
+msgid "Rule status"
+msgstr "規則版本"
+
+#: src/pages/proxy/Subscribe.jsx:22
+msgid "Subscribe Remark"
+msgstr "訂閱備註（機場）"
+
+#: src/pages/proxy/Subscribe.jsx:23 src/pages/proxy/Subscribe.jsx:99
+msgid "Subscribe URL"
+msgstr "訂閱網址"
+
+#: src/pages/proxy/Subscribe.jsx:24
+msgid "Filter keyword Mode"
+msgstr "過濾關鍵字模式"
+
+#: src/pages/proxy/Subscribe.jsx:27 src/pages/proxy/Subscribe.jsx:33
+msgid "Discard List"
+msgstr "捨棄清單"
+
+#: src/pages/proxy/Subscribe.jsx:28 src/pages/proxy/Subscribe.jsx:34
+msgid "Keep List"
+msgstr "保留清單"
+
+#: src/pages/proxy/Subscribe.jsx:29
+msgid "Discard List,But Keep List First"
+msgstr "捨棄清單，但保留清單優先"
+
+#: src/pages/proxy/Subscribe.jsx:30
+msgid "Keep List,But Discard List First"
+msgstr "保留清單，但捨棄清單優先"
+
+#: src/pages/proxy/Subscribe.jsx:35
+msgid "User-Agent"
+msgstr "使用者代理(User-Agent)"
+
+#: src/pages/proxy/Subscribe.jsx:36
+msgid "Subscribe URL Access Method"
+msgstr "訂閱網址存取方式"
+
+#: src/pages/proxy/Subscribe.jsx:44 src/pages/proxy/Subscribe.jsx:95
+msgid "Loop Mode"
+msgstr "循環"
+
+#: src/pages/proxy/Subscribe.jsx:48
+msgid "Update Interval(hour)"
+msgstr "更新間隔(小時)"
+
+#: src/pages/proxy/Subscribe.jsx:90
+msgid "Manual subscription All"
+msgstr "手動訂閱全部連結"
+
+#: src/pages/proxy/Subscribe.jsx:91
+msgid "Delete All Subscribe Node"
+msgstr "刪除所有訂閱節點"
+
+#: src/pages/proxy/Subscribe.jsx:100
+msgid "Subscribe Info"
+msgstr "訂閱資訊"
+
+#: src/pages/proxy/Subscribe.jsx:106
+msgid "Delete the subscribed node"
+msgstr "刪除已訂閱的節點"
+
+#: src/pages/proxy/Subscribe.jsx:108
+msgid "Manual subscription"
+msgstr "手動訂閱"
+
+#: src/pages/proxy/shared.jsx:43
+msgid "custom"
+msgstr "自訂"
+

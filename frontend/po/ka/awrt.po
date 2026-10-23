@@ -1,0 +1,852 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Project-Id-Version: AndroidWrt\n"
+"Language: ka\n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/components/Layout.jsx:27 src/pages/Dashboard.jsx:103
+msgid "SmartDNS"
+msgstr ""
+
+#: src/components/Layout.jsx:31
+msgid "Type-C / WAN"
+msgstr ""
+
+#: src/components/Layout.jsx:94 src/pages/Dashboard.jsx:45 src/pages/System.jsx:57
+msgid "Root"
+msgstr ""
+
+#: src/components/Layout.jsx:94 src/pages/Dashboard.jsx:45
+msgid "No root"
+msgstr ""
+
+#: src/components/Layout.jsx:98
+msgid "Requires root, or VPN mode (in development)"
+msgstr ""
+
+#: src/components/Layout.jsx:98
+msgid "Transparent proxy"
+msgstr ""
+
+#: src/messages.js:9
+msgid "The old password is incorrect."
+msgstr ""
+
+#: src/messages.js:10
+msgid "Invalid request."
+msgstr ""
+
+#: src/messages.js:11
+msgid "Failed to save the configuration."
+msgstr ""
+
+#: src/messages.js:12
+msgid "Failed to apply the configuration."
+msgstr ""
+
+#: src/messages.js:13
+msgid "Failed to download the subscription."
+msgstr ""
+
+#: src/messages.js:14
+msgid "No valid nodes were found."
+msgstr ""
+
+#: src/messages.js:15
+msgid "Unknown log."
+msgstr ""
+
+#: src/messages.js:16
+msgid "Unknown component."
+msgstr ""
+
+#: src/messages.js:17
+msgid "Update failed."
+msgstr ""
+
+#: src/messages.js:18
+msgid "No USB network adapter detected. Plug in a Type-C Ethernet adapter and switch the port to WAN (host) mode first."
+msgstr ""
+
+#: src/messages.js:19
+msgid "An IPv4 address is required for the static address protocol."
+msgstr ""
+
+#: src/messages.js:20
+msgid "Failed to set the IP address."
+msgstr ""
+
+#: src/messages.js:21
+msgid "A PAP/CHAP username is required for PPPoE."
+msgstr ""
+
+#: src/messages.js:22
+msgid "The DHCP client failed."
+msgstr ""
+
+#: src/messages.js:23
+msgid "No DHCP client is available. Use a static address, or install the udhcpc package."
+msgstr ""
+
+#: src/messages.js:24
+msgid "pppd failed to start; the rp-pppoe plugin may be missing."
+msgstr ""
+
+#: src/messages.js:25
+msgid "Failed to switch the Type-C data role."
+msgstr ""
+
+#: src/messages.js:26
+msgid "The SSH service failed to start."
+msgstr ""
+
+#: src/messages.js:30
+msgid "Failed to create the backup archive."
+msgstr ""
+
+#: src/messages.js:31
+msgid "Failed to restore the backup."
+msgstr ""
+
+#: src/messages.js:32
+msgid "Failed to reset the configuration."
+msgstr ""
+
+#: src/messages.js:33
+msgid "Unable to reach the device."
+msgstr ""
+
+#: src/messages.js:39
+msgid "Validation passed: {{iface}} will be configured as WAN using {{proto}}."
+msgstr ""
+
+#: src/messages.js:40
+msgid "Static WAN is up on {{iface}}."
+msgstr ""
+
+#: src/messages.js:41
+msgid "PPPoE dial-up started on {{iface}}."
+msgstr ""
+
+#: src/messages.js:42
+msgid "DHCP lease obtained on {{iface}}."
+msgstr ""
+
+#: src/messages.js:43
+msgid "{{component}} has been updated to {{version}}."
+msgstr ""
+
+#: src/messages.js:44
+msgid "{{nodes}} nodes updated, {{failed}} subscriptions failed."
+msgstr ""
+
+#: src/messages.js:45
+msgid "{{n}} nodes deleted."
+msgstr ""
+
+#: src/messages.js:46
+msgid "{{n}} rule lists updated, {{failed}} failed."
+msgstr ""
+
+#: src/messages.js:47
+msgid "The backup has been restored and the services restarted."
+msgstr ""
+
+#: src/messages.js:48
+msgid "All settings have been reset to defaults."
+msgstr ""
+
+#: src/pages/Backup.jsx:50
+msgid "To restore configuration files, you can upload a previously generated backup archive here. To reset the system to its initial state, click \"Perform reset\"."
+msgstr ""
+
+#: src/pages/Backup.jsx:63
+msgid "Core components are updated on the Software page."
+msgstr ""
+
+#: src/pages/Backup.jsx:69
+msgid "The uploaded backup archive appears to be valid and contains the files listed below. Press \"Continue\" to restore the backup and restart the services, or \"Cancel\" to abort the operation."
+msgstr ""
+
+#: src/pages/DNS.jsx:29
+msgid "Cache size"
+msgstr ""
+
+#: src/pages/DNS.jsx:32
+msgid "Speed check"
+msgstr ""
+
+#: src/pages/DNS.jsx:32
+msgid "Return the fastest IP address among the answers."
+msgstr ""
+
+#: src/pages/DNS.jsx:33
+msgid "Dual-stack IP selection"
+msgstr ""
+
+#: src/pages/DNS.jsx:34
+msgid "Prefetch domains"
+msgstr ""
+
+#: src/pages/DNS.jsx:38
+msgid "Upstream DNS servers are set in Proxy → Basic Settings → DNS."
+msgstr ""
+
+#: src/pages/Dashboard.jsx:99 src/pages/Dashboard.jsx:104
+msgid "Running"
+msgstr ""
+
+#: src/pages/Dashboard.jsx:99 src/pages/Dashboard.jsx:104
+msgid "Stopped"
+msgstr ""
+
+#: src/pages/Dashboard.jsx:100
+msgid "No node selected"
+msgstr ""
+
+#: src/pages/Firewall.jsx:123
+msgid "Only traffic addressed to this device is filtered here; forwarding and NAT for hotspot clients are handled by Android tethering. Interfaces outside both zones, such as the IMS network used for SMS and VoLTE, are not filtered."
+msgstr ""
+
+#: src/pages/Firewall.jsx:157 src/pages/Network.jsx:47
+msgid "Requires root"
+msgstr ""
+
+#: src/pages/Hotspot.jsx:32
+msgid "SSID, password and band are managed by Android. Change them in the system settings; this page shows the status and connected stations."
+msgstr ""
+
+#: src/pages/Interfaces.jsx:13 src/pages/Network.jsx:40
+msgid "USB Ethernet Adapter"
+msgstr ""
+
+#: src/pages/Interfaces.jsx:18
+msgid "Loopback"
+msgstr ""
+
+#: src/pages/Interfaces.jsx:40
+msgid "Live view of all physical and virtual network interfaces. A Type-C Ethernet adapter appears here as eth* or usb* once plugged in."
+msgstr ""
+
+#: src/pages/Login.jsx:39
+msgid "Default credentials: admin / admin. Change them under System → Administration."
+msgstr ""
+
+#: src/pages/Logs.jsx:31
+msgid "Access log"
+msgstr ""
+
+#: src/pages/Logs.jsx:34
+msgid "Reload"
+msgstr ""
+
+#: src/pages/Logs.jsx:35
+msgid "Auto refresh"
+msgstr ""
+
+#: src/pages/Network.jsx:26
+msgid "Switching the Type-C port to WAN (host) immediately drops the USB/ADB connection. Make sure you are connected to this page over Wi-Fi. Continue?"
+msgstr ""
+
+#: src/pages/Network.jsx:31
+msgid "Host (WAN)"
+msgstr ""
+
+#: src/pages/Network.jsx:31
+msgid "Device (LAN)"
+msgstr ""
+
+#: src/pages/Network.jsx:35
+msgid "Type-C port"
+msgstr ""
+
+#: src/pages/Network.jsx:38
+msgid "Data role"
+msgstr ""
+
+#: src/pages/Network.jsx:39
+msgid "Dual-role capable"
+msgstr ""
+
+#: src/pages/Network.jsx:40
+msgid "Not detected"
+msgstr ""
+
+#: src/pages/Network.jsx:44
+msgid "Switching the Type-C port to WAN (host) immediately drops the USB/ADB connection. Perform it over Wi-Fi."
+msgstr ""
+
+#: src/pages/Network.jsx:48
+msgid "WAN Settings"
+msgstr ""
+
+#: src/pages/Network.jsx:49
+msgid "Port role"
+msgstr ""
+
+#: src/pages/Network.jsx:52
+msgid "WAN — use a USB Ethernet adapter as uplink"
+msgstr ""
+
+#: src/pages/Network.jsx:53
+msgid "LAN — share the connection to a computer over USB"
+msgstr ""
+
+#: src/pages/Network.jsx:82
+msgid "LAN subnet"
+msgstr ""
+
+#: src/pages/Network.jsx:83
+msgid "DHCP needs the bundled udhcpc package; PPPoE needs the rp-pppoe plugin."
+msgstr ""
+
+#: src/pages/Network.jsx:86
+msgid "Validate"
+msgstr ""
+
+#: src/pages/Settings.jsx:46
+msgid "RUNNING"
+msgstr ""
+
+#: src/pages/Settings.jsx:46
+msgid "NOT RUNNING"
+msgstr ""
+
+#: src/pages/Settings.jsx:67
+msgid "Log in as root with the router password. The configuration files are in {{dir}}; changes saved there are applied automatically."
+msgstr ""
+
+#: src/pages/Settings.jsx:149
+msgid "Changes the administrator password for accessing this web interface."
+msgstr ""
+
+#: src/pages/System.jsx:41
+msgid "{{method}} (temporary, lost on reboot)"
+msgstr ""
+
+#: src/pages/System.jsx:69
+msgid "Stored in this browser only."
+msgstr ""
+
+#: src/pages/System.jsx:72
+msgid "Light"
+msgstr ""
+
+#: src/pages/System.jsx:73
+msgid "Dark"
+msgstr ""
+
+#: src/pages/Update.jsx:35
+msgid "GeoIP / GeoSite data"
+msgstr ""
+
+#: src/pages/Update.jsx:48
+msgid "Core components are downloaded from their official GitHub releases (arm64)."
+msgstr ""
+
+#: src/pages/Update.jsx:49 src/pages/proxy/RuleManage.jsx:193
+msgid "Download via proxy"
+msgstr ""
+
+#: src/pages/Update.jsx:49
+msgid "Use the local Xray proxy when GitHub is not reachable directly."
+msgstr ""
+
+#: src/pages/Update.jsx:54 src/pages/Update.jsx:57
+msgid "Update"
+msgstr ""
+
+#: src/pages/Update.jsx:57 src/pages/proxy/RuleManage.jsx:194 src/pages/proxy/Subscribe.jsx:90 src/pages/proxy/Subscribe.jsx:108
+msgid "Updating…"
+msgstr ""
+
+#: src/pages/Update.jsx:61 src/pages/proxy/NodeList.jsx:100
+msgid "Checking…"
+msgstr ""
+
+#: src/pages/Update.jsx:61
+msgid "Check for updates"
+msgstr ""
+
+#: src/pages/proxy/ACL.jsx:19 src/pages/proxy/ACL.jsx:84 src/pages/proxy/RuleManage.jsx:69 src/pages/proxy/RuleManage.jsx:147
+msgid "Remarks"
+msgstr ""
+
+#: src/pages/proxy/ACL.jsx:20
+msgid "Example:"
+msgstr ""
+
+#: src/pages/proxy/ACL.jsx:36 src/pages/proxy/ACL.jsx:86 src/pages/proxy/Basic.jsx:97 src/pages/proxy/Basic.jsx:102
+msgid "No Proxy"
+msgstr ""
+
+#: src/pages/proxy/ACL.jsx:42
+msgid "MAC addresses only take effect in No Proxy mode; use an IP address to select a node."
+msgstr ""
+
+#: src/pages/proxy/ACL.jsx:43 src/pages/proxy/Basic.jsx:27
+msgid "Proxy Node"
+msgstr ""
+
+#: src/pages/proxy/ACL.jsx:43
+msgid "Use global configuration when using the global node."
+msgstr ""
+
+#: src/pages/proxy/ACL.jsx:44 src/pages/proxy/ACL.jsx:63
+msgid "Use global config"
+msgstr ""
+
+#: src/pages/proxy/ACL.jsx:79 src/pages/proxy/ProxyApp.jsx:15
+msgid "Access control"
+msgstr ""
+
+#: src/pages/proxy/ACL.jsx:79 src/pages/proxy/RuleManage.jsx:145
+msgid "Rules are matched from top to bottom."
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:18
+msgid "Use default node"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:19 src/pages/proxy/Basic.jsx:91 src/pages/proxy/Basic.jsx:121 src/pages/proxy/Subscribe.jsx:38
+msgid "Direct Connection"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:20 src/pages/proxy/Basic.jsx:121
+msgid "Blackhole (Block)"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:21
+msgid "Close (Not use)"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:26
+msgid "Main switch"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:28 src/pages/proxy/NodeList.jsx:104
+msgid "There are no available nodes, please add or subscribe nodes first."
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:30 src/pages/proxy/Basic.jsx:153
+msgid "Shunt"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:34 src/pages/proxy/Basic.jsx:37 src/pages/proxy/Basic.jsx:119
+msgid "Node"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:37
+msgid "Bind Local"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:37
+msgid "When selected, it can only be accessed localhost."
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:46 src/pages/proxy/Basic.jsx:71
+msgid "Direct DNS"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:46
+msgid "One server per line. Supports https://, tls:// and quic://."
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:49
+msgid "Request protocol"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:55
+msgid "Remote DNS DoH"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:56 src/pages/proxy/Basic.jsx:70
+msgid "Remote DNS"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:56
+msgid "Queries are sent over TCP through the proxy, because the local SOCKS5 proxy only carries TCP."
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:59
+msgid "Notify the DNS server when the DNS query is notified, the location of the client (cannot be a private IP address)."
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:62
+msgid "Default DNS"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:64
+msgid "When not matching any domain name list:"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:65
+msgid "Remote DNS: Can avoid more DNS leaks, but some domestic domain names maybe to proxy!"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:66
+msgid "Direct DNS: Internet experience may be better, but DNS will be leaked!"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:67
+msgid "Smart: Forward to both direct and remote DNS, if the direct DNS resolution result is a mainland China IP, then use the direct result, otherwise use the remote result."
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:72
+msgid "Smart, Do not accept no-ip reply from Direct DNS"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:75
+msgid "Filter Proxy Host IPv6"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:76
+msgid "Force HTTPS SOA"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:77
+msgid "DNS Redirect"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:77
+msgid "Clients on the hotspot are redirected to this port automatically."
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:83 src/pages/proxy/RuleManage.jsx:202
+msgid "Direct List"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:84 src/pages/proxy/RuleManage.jsx:205
+msgid "Proxy List"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:85 src/pages/proxy/RuleManage.jsx:208
+msgid "Block List"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:86
+msgid "In shunt mode, traffic not matched by the lists above follows the shunt rules; the options below do not apply."
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:87
+msgid "GFW List"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:88
+msgid "China List"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:90
+msgid "Close(Not use)"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:95 src/pages/proxy/Basic.jsx:100
+msgid "Default Proxy Mode"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:105
+msgid "Client Proxy"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:106
+msgid "Localhost Proxy"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:106
+msgid "Not yet supported on Android."
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:107
+msgid "Want different devices to use different proxy modes/ports/nodes? Please use access control."
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:112 src/pages/proxy/RuleManage.jsx:218
+msgid "Shunt Rule"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:123
+msgid "Domain Strategy"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:125
+msgid "'AsIs': Only use domain for routing. Default value."
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:126
+msgid "'IPIfNonMatch': When no rule matches current domain, resolves it into IP addresses (A or AAAA records) and try all rules again."
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:127
+msgid "'IPOnDemand': As long as there is a IP-based rule, resolves the domain into IP immediately."
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:138
+msgid "Enable Node Log"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:139
+msgid "Log Level"
+msgstr ""
+
+#: src/pages/proxy/Basic.jsx:149
+msgid "Main"
+msgstr ""
+
+#: src/pages/proxy/NodeList.jsx:23
+msgid "Node Remarks"
+msgstr ""
+
+#: src/pages/proxy/NodeList.jsx:37
+msgid "Transport"
+msgstr ""
+
+#: src/pages/proxy/NodeList.jsx:88
+msgid "{{n}} nodes imported."
+msgstr ""
+
+#: src/pages/proxy/NodeList.jsx:101 src/pages/proxy/Subscribe.jsx:100
+msgid "Nodes"
+msgstr ""
+
+#: src/pages/proxy/NodeList.jsx:106 src/pages/proxy/shared.jsx:18
+msgid "default"
+msgstr ""
+
+#: src/pages/proxy/NodeList.jsx:117
+msgid "Use"
+msgstr ""
+
+#: src/pages/proxy/NodeList.jsx:126 src/pages/proxy/NodeList.jsx:127
+msgid "Share links"
+msgstr ""
+
+#: src/pages/proxy/NodeList.jsx:128
+msgid "Paste vmess://, vless://, trojan:// or ss:// links, one per line, or a base64 subscription."
+msgstr ""
+
+#: src/pages/proxy/NodeList.jsx:131
+msgid "Import"
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:16
+msgid "No patterns are used"
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:21
+msgid "Forwarding Settings"
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:22
+msgid "TCP No Redir Ports"
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:23
+msgid "UDP No Redir Ports"
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:24
+msgid "Fill in the ports you don't want to be forwarded by the agent, with the highest priority."
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:27
+msgid "TCP Proxy Drop Ports"
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:28
+msgid "UDP Proxy Drop Ports"
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:29
+msgid "QUIC"
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:31
+msgid "TCP Redir Ports"
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:33
+msgid "Common Use"
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:33
+msgid "Only Web"
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:35
+msgid "UDP Redir Ports"
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:38
+msgid "The port settings support single ports and ranges.<br>Separate multiple ports with commas (,).<br>Example: 21,80,443,1000:2000."
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:39
+msgid "IPv6 TProxy"
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:39
+msgid "Experimental feature. Make sure that your node supports IPv6."
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:44
+msgid "Override the connection destination address"
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:45
+msgid "Override the connection destination address with the sniffed domain.<br />Otherwise use sniffed domain for routing only.<br />If using shunt nodes, configure the domain shunt rules correctly."
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:48
+msgid "Excluded Domains"
+msgstr ""
+
+#: src/pages/proxy/Other.jsx:48
+msgid "If the traffic sniffing result is in this list, the destination address will not be overridden."
+msgstr ""
+
+#: src/pages/proxy/ProxyApp.jsx:12
+msgid "Node List"
+msgstr ""
+
+#: src/pages/proxy/ProxyApp.jsx:13
+msgid "Node Subscribe"
+msgstr ""
+
+#: src/pages/proxy/ProxyApp.jsx:14
+msgid "Rule Manage"
+msgstr ""
+
+#: src/pages/proxy/ProxyApp.jsx:16
+msgid "Other Settings"
+msgstr ""
+
+#: src/pages/proxy/RuleManage.jsx:84
+msgid "One entry per line. Supports domain:, full:, regexp: and geosite: prefixes."
+msgstr ""
+
+#: src/pages/proxy/RuleManage.jsx:170
+msgid "Enable adblock"
+msgstr ""
+
+#: src/pages/proxy/RuleManage.jsx:171
+msgid "GFW domains(gfwlist) Update URL"
+msgstr ""
+
+#: src/pages/proxy/RuleManage.jsx:172
+msgid "China IPs(chnroute) Update URL"
+msgstr ""
+
+#: src/pages/proxy/RuleManage.jsx:173
+msgid "China List(Chnlist) Update URL"
+msgstr ""
+
+#: src/pages/proxy/RuleManage.jsx:174
+msgid "GeoIP Update URL"
+msgstr ""
+
+#: src/pages/proxy/RuleManage.jsx:175
+msgid "Geosite Update URL"
+msgstr ""
+
+#: src/pages/proxy/RuleManage.jsx:176 src/pages/proxy/Subscribe.jsx:41
+msgid "Auto Update Mode"
+msgstr ""
+
+#: src/pages/proxy/RuleManage.jsx:178 src/pages/proxy/Subscribe.jsx:45 src/pages/proxy/Subscribe.jsx:95
+msgid "Every day"
+msgstr ""
+
+#: src/pages/proxy/RuleManage.jsx:181 src/pages/proxy/Subscribe.jsx:49
+msgid "Update Time"
+msgstr ""
+
+#: src/pages/proxy/RuleManage.jsx:194
+msgid "Manually update"
+msgstr ""
+
+#: src/pages/proxy/RuleManage.jsx:211
+msgid "Lan IP List"
+msgstr ""
+
+#: src/pages/proxy/RuleManage.jsx:213
+msgid "The list is the IPv4 LAN IP list, which represents the direct connection IP of the LAN. If you need the LAN IP in the proxy list, please clear it from the list. Do not modify this list by default."
+msgstr ""
+
+#: src/pages/proxy/RuleManage.jsx:215
+msgid "The list is the IPv6 LAN IP list, which represents the direct connection IP of the LAN. If you need the LAN IP in the proxy list, please clear it from the list. Do not modify this list by default."
+msgstr ""
+
+#: src/pages/proxy/RuleManage.jsx:219
+msgid "Rule status"
+msgstr ""
+
+#: src/pages/proxy/Subscribe.jsx:22
+msgid "Subscribe Remark"
+msgstr ""
+
+#: src/pages/proxy/Subscribe.jsx:23 src/pages/proxy/Subscribe.jsx:99
+msgid "Subscribe URL"
+msgstr ""
+
+#: src/pages/proxy/Subscribe.jsx:24
+msgid "Filter keyword Mode"
+msgstr ""
+
+#: src/pages/proxy/Subscribe.jsx:27 src/pages/proxy/Subscribe.jsx:33
+msgid "Discard List"
+msgstr ""
+
+#: src/pages/proxy/Subscribe.jsx:28 src/pages/proxy/Subscribe.jsx:34
+msgid "Keep List"
+msgstr ""
+
+#: src/pages/proxy/Subscribe.jsx:29
+msgid "Discard List,But Keep List First"
+msgstr ""
+
+#: src/pages/proxy/Subscribe.jsx:30
+msgid "Keep List,But Discard List First"
+msgstr ""
+
+#: src/pages/proxy/Subscribe.jsx:35
+msgid "User-Agent"
+msgstr ""
+
+#: src/pages/proxy/Subscribe.jsx:36
+msgid "Subscribe URL Access Method"
+msgstr ""
+
+#: src/pages/proxy/Subscribe.jsx:44 src/pages/proxy/Subscribe.jsx:95
+msgid "Loop Mode"
+msgstr ""
+
+#: src/pages/proxy/Subscribe.jsx:48
+msgid "Update Interval(hour)"
+msgstr ""
+
+#: src/pages/proxy/Subscribe.jsx:90
+msgid "Manual subscription All"
+msgstr ""
+
+#: src/pages/proxy/Subscribe.jsx:91
+msgid "Delete All Subscribe Node"
+msgstr ""
+
+#: src/pages/proxy/Subscribe.jsx:100
+msgid "Subscribe Info"
+msgstr ""
+
+#: src/pages/proxy/Subscribe.jsx:106
+msgid "Delete the subscribed node"
+msgstr ""
+
+#: src/pages/proxy/Subscribe.jsx:108
+msgid "Manual subscription"
+msgstr ""
+
+#: src/pages/proxy/shared.jsx:43
+msgid "custom"
+msgstr ""
+

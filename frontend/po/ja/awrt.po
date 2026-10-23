@@ -1,0 +1,852 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Project-Id-Version: AndroidWrt\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/components/Layout.jsx:27 src/pages/Dashboard.jsx:103
+msgid "SmartDNS"
+msgstr "SmartDNS"
+
+#: src/components/Layout.jsx:31
+msgid "Type-C / WAN"
+msgstr "Type-C / WAN"
+
+#: src/components/Layout.jsx:94 src/pages/Dashboard.jsx:45 src/pages/System.jsx:57
+msgid "Root"
+msgstr "Root"
+
+#: src/components/Layout.jsx:94 src/pages/Dashboard.jsx:45
+msgid "No root"
+msgstr "Root なし"
+
+#: src/components/Layout.jsx:98
+msgid "Requires root, or VPN mode (in development)"
+msgstr "Root または VPN モード（開発中）が必要です"
+
+#: src/components/Layout.jsx:98
+msgid "Transparent proxy"
+msgstr "透過プロキシ"
+
+#: src/messages.js:9
+msgid "The old password is incorrect."
+msgstr "現在のパスワードが正しくありません。"
+
+#: src/messages.js:10
+msgid "Invalid request."
+msgstr "無効なリクエストです。"
+
+#: src/messages.js:11
+msgid "Failed to save the configuration."
+msgstr "設定の保存に失敗しました。"
+
+#: src/messages.js:12
+msgid "Failed to apply the configuration."
+msgstr "設定の適用に失敗しました。"
+
+#: src/messages.js:13
+msgid "Failed to download the subscription."
+msgstr "サブスクリプションのダウンロードに失敗しました。"
+
+#: src/messages.js:14
+msgid "No valid nodes were found."
+msgstr "有効なノードが見つかりませんでした。"
+
+#: src/messages.js:15
+msgid "Unknown log."
+msgstr "不明なログです。"
+
+#: src/messages.js:16
+msgid "Unknown component."
+msgstr "不明なコンポーネントです。"
+
+#: src/messages.js:17
+msgid "Update failed."
+msgstr "更新に失敗しました。"
+
+#: src/messages.js:18
+msgid "No USB network adapter detected. Plug in a Type-C Ethernet adapter and switch the port to WAN (host) mode first."
+msgstr "USB ネットワークアダプターが検出されません。Type-C イーサネットアダプターを接続し、ポートを WAN（ホスト）モードに切り替えてください。"
+
+#: src/messages.js:19
+msgid "An IPv4 address is required for the static address protocol."
+msgstr "静的アドレスプロトコルには IPv4 アドレスが必要です。"
+
+#: src/messages.js:20
+msgid "Failed to set the IP address."
+msgstr "IP アドレスの設定に失敗しました。"
+
+#: src/messages.js:21
+msgid "A PAP/CHAP username is required for PPPoE."
+msgstr "PPPoE には PAP/CHAP ユーザー名が必要です。"
+
+#: src/messages.js:22
+msgid "The DHCP client failed."
+msgstr "DHCP クライアントが失敗しました。"
+
+#: src/messages.js:23
+msgid "No DHCP client is available. Use a static address, or install the udhcpc package."
+msgstr "利用可能な DHCP クライアントがありません。静的アドレスを使用するか、udhcpc パッケージをインストールしてください。"
+
+#: src/messages.js:24
+msgid "pppd failed to start; the rp-pppoe plugin may be missing."
+msgstr "pppd を起動できませんでした。rp-pppoe プラグインが不足している可能性があります。"
+
+#: src/messages.js:25
+msgid "Failed to switch the Type-C data role."
+msgstr "Type-C データロールの切り替えに失敗しました。"
+
+#: src/messages.js:26
+msgid "The SSH service failed to start."
+msgstr "SSH サービスの起動に失敗しました。"
+
+#: src/messages.js:30
+msgid "Failed to create the backup archive."
+msgstr "バックアップアーカイブを作成できませんでした。"
+
+#: src/messages.js:31
+msgid "Failed to restore the backup."
+msgstr "バックアップの復元に失敗しました。"
+
+#: src/messages.js:32
+msgid "Failed to reset the configuration."
+msgstr "設定のリセットに失敗しました。"
+
+#: src/messages.js:33
+msgid "Unable to reach the device."
+msgstr "デバイスに接続できません。"
+
+#: src/messages.js:39
+msgid "Validation passed: {{iface}} will be configured as WAN using {{proto}}."
+msgstr "検証に成功しました：{{iface}} を {{proto}} で WAN として設定します。"
+
+#: src/messages.js:40
+msgid "Static WAN is up on {{iface}}."
+msgstr "{{iface}} で静的 WAN が有効になりました。"
+
+#: src/messages.js:41
+msgid "PPPoE dial-up started on {{iface}}."
+msgstr "{{iface}} で PPPoE 接続を開始しました。"
+
+#: src/messages.js:42
+msgid "DHCP lease obtained on {{iface}}."
+msgstr "{{iface}} で DHCP リースを取得しました。"
+
+#: src/messages.js:43
+msgid "{{component}} has been updated to {{version}}."
+msgstr "{{component}} を {{version}} に更新しました。"
+
+#: src/messages.js:44
+msgid "{{nodes}} nodes updated, {{failed}} subscriptions failed."
+msgstr "{{nodes}} 個のノードを更新しました（失敗した購読: {{failed}} 件）。"
+
+#: src/messages.js:45
+msgid "{{n}} nodes deleted."
+msgstr "{{n}} 個のノードを削除しました。"
+
+#: src/messages.js:46
+msgid "{{n}} rule lists updated, {{failed}} failed."
+msgstr "{{n}} 個のルールリストを更新しました（失敗: {{failed}} 件）。"
+
+#: src/messages.js:47
+msgid "The backup has been restored and the services restarted."
+msgstr "バックアップを復元し、サービスを再起動しました。"
+
+#: src/messages.js:48
+msgid "All settings have been reset to defaults."
+msgstr "すべての設定を初期値にリセットしました。"
+
+#: src/pages/Backup.jsx:50
+msgid "To restore configuration files, you can upload a previously generated backup archive here. To reset the system to its initial state, click \"Perform reset\"."
+msgstr "設定を復元するには、以前に生成したバックアップアーカイブをアップロードしてください。システムを初期状態にリセットする場合、\"初期化する\"をクリックしてください。"
+
+#: src/pages/Backup.jsx:63
+msgid "Core components are updated on the Software page."
+msgstr "コアコンポーネントは「ソフトウェア」ページで更新します。"
+
+#: src/pages/Backup.jsx:69
+msgid "The uploaded backup archive appears to be valid and contains the files listed below. Press \"Continue\" to restore the backup and restart the services, or \"Cancel\" to abort the operation."
+msgstr "アップロードされたバックアップアーカイブは有効であり、以下のファイルを含んでいます。\"続行\"をクリックするとバックアップを復元し、サービスを再起動します。\"キャンセル\"をクリックすると復元処理を中止します。"
+
+#: src/pages/DNS.jsx:29
+msgid "Cache size"
+msgstr "キャッシュサイズ"
+
+#: src/pages/DNS.jsx:32
+msgid "Speed check"
+msgstr "速度チェック"
+
+#: src/pages/DNS.jsx:32
+msgid "Return the fastest IP address among the answers."
+msgstr "応答の中から最も速い IP アドレスを返します。"
+
+#: src/pages/DNS.jsx:33
+msgid "Dual-stack IP selection"
+msgstr "デュアルスタック IP 選択"
+
+#: src/pages/DNS.jsx:34
+msgid "Prefetch domains"
+msgstr "ドメインのプリフェッチ"
+
+#: src/pages/DNS.jsx:38
+msgid "Upstream DNS servers are set in Proxy → Basic Settings → DNS."
+msgstr "上流 DNS サーバーは「プロキシ → 基本設定 → DNS」で設定します。"
+
+#: src/pages/Dashboard.jsx:99 src/pages/Dashboard.jsx:104
+msgid "Running"
+msgstr "実行中"
+
+#: src/pages/Dashboard.jsx:99 src/pages/Dashboard.jsx:104
+msgid "Stopped"
+msgstr "停止"
+
+#: src/pages/Dashboard.jsx:100
+msgid "No node selected"
+msgstr "ノード未選択"
+
+#: src/pages/Firewall.jsx:123
+msgid "Only traffic addressed to this device is filtered here; forwarding and NAT for hotspot clients are handled by Android tethering. Interfaces outside both zones, such as the IMS network used for SMS and VoLTE, are not filtered."
+msgstr "ここではこのデバイス宛てのトラフィックのみをフィルタリングします。ホットスポットのクライアントの転送と NAT は Android のテザリングが処理します。どちらのゾーンにも属さないインターフェース（SMS や VoLTE で使われる IMS ネットワークなど）はフィルタリングされません。"
+
+#: src/pages/Firewall.jsx:157 src/pages/Network.jsx:47
+msgid "Requires root"
+msgstr "Root 権限が必要です"
+
+#: src/pages/Hotspot.jsx:32
+msgid "SSID, password and band are managed by Android. Change them in the system settings; this page shows the status and connected stations."
+msgstr "SSID、パスワード、周波数帯は Android が管理します。システム設定で変更してください。このページでは状態と接続中のステーションを表示します。"
+
+#: src/pages/Interfaces.jsx:13 src/pages/Network.jsx:40
+msgid "USB Ethernet Adapter"
+msgstr "USB イーサネットアダプター"
+
+#: src/pages/Interfaces.jsx:18
+msgid "Loopback"
+msgstr "ループバック"
+
+#: src/pages/Interfaces.jsx:40
+msgid "Live view of all physical and virtual network interfaces. A Type-C Ethernet adapter appears here as eth* or usb* once plugged in."
+msgstr "すべての物理・仮想ネットワークインターフェースをリアルタイムで表示します。Type-C イーサネットアダプターを接続すると eth* または usb* として表示されます。"
+
+#: src/pages/Login.jsx:39
+msgid "Default credentials: admin / admin. Change them under System → Administration."
+msgstr "初期アカウント：admin / admin。「システム → 管理」で変更してください。"
+
+#: src/pages/Logs.jsx:31
+msgid "Access log"
+msgstr "アクセスログ"
+
+#: src/pages/Logs.jsx:34
+msgid "Reload"
+msgstr "再読み込み"
+
+#: src/pages/Logs.jsx:35
+msgid "Auto refresh"
+msgstr "自動更新"
+
+#: src/pages/Network.jsx:26
+msgid "Switching the Type-C port to WAN (host) immediately drops the USB/ADB connection. Make sure you are connected to this page over Wi-Fi. Continue?"
+msgstr "Type-C ポートを WAN（ホスト）に切り替えると、USB/ADB 接続は直ちに切断されます。Wi-Fi 経由でこのページに接続していることを確認してください。続行しますか？"
+
+#: src/pages/Network.jsx:31
+msgid "Host (WAN)"
+msgstr "ホスト（WAN）"
+
+#: src/pages/Network.jsx:31
+msgid "Device (LAN)"
+msgstr "デバイス（LAN）"
+
+#: src/pages/Network.jsx:35
+msgid "Type-C port"
+msgstr "Type-C ポート"
+
+#: src/pages/Network.jsx:38
+msgid "Data role"
+msgstr "データロール"
+
+#: src/pages/Network.jsx:39
+msgid "Dual-role capable"
+msgstr "デュアルロール対応"
+
+#: src/pages/Network.jsx:40
+msgid "Not detected"
+msgstr "未検出"
+
+#: src/pages/Network.jsx:44
+msgid "Switching the Type-C port to WAN (host) immediately drops the USB/ADB connection. Perform it over Wi-Fi."
+msgstr "Type-C ポートを WAN（ホスト）に切り替えると、USB/ADB 接続は直ちに切断されます。Wi-Fi 経由で操作してください。"
+
+#: src/pages/Network.jsx:48
+msgid "WAN Settings"
+msgstr "WAN 設定"
+
+#: src/pages/Network.jsx:49
+msgid "Port role"
+msgstr "ポートの役割"
+
+#: src/pages/Network.jsx:52
+msgid "WAN — use a USB Ethernet adapter as uplink"
+msgstr "WAN — USB イーサネットアダプターをアップリンクとして使用"
+
+#: src/pages/Network.jsx:53
+msgid "LAN — share the connection to a computer over USB"
+msgstr "LAN — USB でコンピューターに接続を共有"
+
+#: src/pages/Network.jsx:82
+msgid "LAN subnet"
+msgstr "LAN サブネット"
+
+#: src/pages/Network.jsx:83
+msgid "DHCP needs the bundled udhcpc package; PPPoE needs the rp-pppoe plugin."
+msgstr "DHCP には同梱の udhcpc パッケージ、PPPoE には rp-pppoe プラグインが必要です。"
+
+#: src/pages/Network.jsx:86
+msgid "Validate"
+msgstr "検証"
+
+#: src/pages/Settings.jsx:46
+msgid "RUNNING"
+msgstr "実行中"
+
+#: src/pages/Settings.jsx:46
+msgid "NOT RUNNING"
+msgstr "停止中"
+
+#: src/pages/Settings.jsx:67
+msgid "Log in as root with the router password. The configuration files are in {{dir}}; changes saved there are applied automatically."
+msgstr "root ユーザーとルーターのパスワードでログインします。設定ファイルは {{dir}} にあり、保存すると自動的に適用されます。"
+
+#: src/pages/Settings.jsx:149
+msgid "Changes the administrator password for accessing this web interface."
+msgstr "この Web インターフェースにアクセスするための管理者パスワードを変更します。"
+
+#: src/pages/System.jsx:41
+msgid "{{method}} (temporary, lost on reboot)"
+msgstr "{{method}}（一時的、再起動で無効）"
+
+#: src/pages/System.jsx:69
+msgid "Stored in this browser only."
+msgstr "このブラウザーにのみ保存されます。"
+
+#: src/pages/System.jsx:72
+msgid "Light"
+msgstr "ライト"
+
+#: src/pages/System.jsx:73
+msgid "Dark"
+msgstr "ダーク"
+
+#: src/pages/Update.jsx:35
+msgid "GeoIP / GeoSite data"
+msgstr "GeoIP / GeoSite データ"
+
+#: src/pages/Update.jsx:48
+msgid "Core components are downloaded from their official GitHub releases (arm64)."
+msgstr "コアコンポーネントは各公式 GitHub リリース（arm64）からダウンロードされます。"
+
+#: src/pages/Update.jsx:49 src/pages/proxy/RuleManage.jsx:193
+msgid "Download via proxy"
+msgstr "プロキシ経由でダウンロード"
+
+#: src/pages/Update.jsx:49
+msgid "Use the local Xray proxy when GitHub is not reachable directly."
+msgstr "GitHub に直接接続できない場合は、ローカルの Xray プロキシを使用します。"
+
+#: src/pages/Update.jsx:54 src/pages/Update.jsx:57
+msgid "Update"
+msgstr "更新"
+
+#: src/pages/Update.jsx:57 src/pages/proxy/RuleManage.jsx:194 src/pages/proxy/Subscribe.jsx:90 src/pages/proxy/Subscribe.jsx:108
+msgid "Updating…"
+msgstr "更新中…"
+
+#: src/pages/Update.jsx:61 src/pages/proxy/NodeList.jsx:100
+msgid "Checking…"
+msgstr "確認中…"
+
+#: src/pages/Update.jsx:61
+msgid "Check for updates"
+msgstr "更新を確認"
+
+#: src/pages/proxy/ACL.jsx:19 src/pages/proxy/ACL.jsx:84 src/pages/proxy/RuleManage.jsx:69 src/pages/proxy/RuleManage.jsx:147
+msgid "Remarks"
+msgstr "備考"
+
+#: src/pages/proxy/ACL.jsx:20
+msgid "Example:"
+msgstr "例："
+
+#: src/pages/proxy/ACL.jsx:36 src/pages/proxy/ACL.jsx:86 src/pages/proxy/Basic.jsx:97 src/pages/proxy/Basic.jsx:102
+msgid "No Proxy"
+msgstr "プロキシなし"
+
+#: src/pages/proxy/ACL.jsx:42
+msgid "MAC addresses only take effect in No Proxy mode; use an IP address to select a node."
+msgstr "MAC アドレスは「プロキシなし」モードでのみ有効です。ノードを指定するには IP アドレスを使用してください。"
+
+#: src/pages/proxy/ACL.jsx:43 src/pages/proxy/Basic.jsx:27
+msgid "Proxy Node"
+msgstr "プロキシノード"
+
+#: src/pages/proxy/ACL.jsx:43
+msgid "Use global configuration when using the global node."
+msgstr "グローバルノードと同じ場合はグローバル設定を使用します。"
+
+#: src/pages/proxy/ACL.jsx:44 src/pages/proxy/ACL.jsx:63
+msgid "Use global config"
+msgstr "グローバル設定を使用"
+
+#: src/pages/proxy/ACL.jsx:79 src/pages/proxy/ProxyApp.jsx:15
+msgid "Access control"
+msgstr "アクセス制御"
+
+#: src/pages/proxy/ACL.jsx:79 src/pages/proxy/RuleManage.jsx:145
+msgid "Rules are matched from top to bottom."
+msgstr "ルールは上から順に照合されます。"
+
+#: src/pages/proxy/Basic.jsx:18
+msgid "Use default node"
+msgstr "デフォルトノードを使用"
+
+#: src/pages/proxy/Basic.jsx:19 src/pages/proxy/Basic.jsx:91 src/pages/proxy/Basic.jsx:121 src/pages/proxy/Subscribe.jsx:38
+msgid "Direct Connection"
+msgstr "直接接続"
+
+#: src/pages/proxy/Basic.jsx:20 src/pages/proxy/Basic.jsx:121
+msgid "Blackhole (Block)"
+msgstr "ブラックホール（ブロック）"
+
+#: src/pages/proxy/Basic.jsx:21
+msgid "Close (Not use)"
+msgstr "閉じる（使用しない）"
+
+#: src/pages/proxy/Basic.jsx:26
+msgid "Main switch"
+msgstr "メインスイッチ"
+
+#: src/pages/proxy/Basic.jsx:28 src/pages/proxy/NodeList.jsx:104
+msgid "There are no available nodes, please add or subscribe nodes first."
+msgstr "利用可能なノードがありません。先にノードを追加または購読してください。"
+
+#: src/pages/proxy/Basic.jsx:30 src/pages/proxy/Basic.jsx:153
+msgid "Shunt"
+msgstr "振り分け"
+
+#: src/pages/proxy/Basic.jsx:34 src/pages/proxy/Basic.jsx:37 src/pages/proxy/Basic.jsx:119
+msgid "Node"
+msgstr "ノード"
+
+#: src/pages/proxy/Basic.jsx:37
+msgid "Bind Local"
+msgstr "ローカルのみで待ち受け"
+
+#: src/pages/proxy/Basic.jsx:37
+msgid "When selected, it can only be accessed localhost."
+msgstr "選択すると、ローカルホストからのみアクセスできます。"
+
+#: src/pages/proxy/Basic.jsx:46 src/pages/proxy/Basic.jsx:71
+msgid "Direct DNS"
+msgstr "直接 DNS"
+
+#: src/pages/proxy/Basic.jsx:46
+msgid "One server per line. Supports https://, tls:// and quic://."
+msgstr "1 行に 1 サーバー。https://、tls://、quic:// に対応しています。"
+
+#: src/pages/proxy/Basic.jsx:49
+msgid "Request protocol"
+msgstr "リクエストプロトコル"
+
+#: src/pages/proxy/Basic.jsx:55
+msgid "Remote DNS DoH"
+msgstr "リモート DNS DoH"
+
+#: src/pages/proxy/Basic.jsx:56 src/pages/proxy/Basic.jsx:70
+msgid "Remote DNS"
+msgstr "リモート DNS"
+
+#: src/pages/proxy/Basic.jsx:56
+msgid "Queries are sent over TCP through the proxy, because the local SOCKS5 proxy only carries TCP."
+msgstr "ローカルの SOCKS5 プロキシは TCP のみを扱うため、クエリはプロキシ経由で TCP で送信されます。"
+
+#: src/pages/proxy/Basic.jsx:59
+msgid "Notify the DNS server when the DNS query is notified, the location of the client (cannot be a private IP address)."
+msgstr "DNS 問い合わせ時にクライアントの位置を DNS サーバーへ通知します（プライベート IP アドレスは不可）。"
+
+#: src/pages/proxy/Basic.jsx:62
+msgid "Default DNS"
+msgstr "デフォルト DNS"
+
+#: src/pages/proxy/Basic.jsx:64
+msgid "When not matching any domain name list:"
+msgstr "どのドメインリストにも一致しない場合："
+
+#: src/pages/proxy/Basic.jsx:65
+msgid "Remote DNS: Can avoid more DNS leaks, but some domestic domain names maybe to proxy!"
+msgstr "リモート DNS：DNS リークをより防げますが、一部の中国国内ドメインがプロキシ経由になる場合があります！"
+
+#: src/pages/proxy/Basic.jsx:66
+msgid "Direct DNS: Internet experience may be better, but DNS will be leaked!"
+msgstr "直接 DNS：通信体験は良くなる場合がありますが、DNS が漏洩します！"
+
+#: src/pages/proxy/Basic.jsx:67
+msgid "Smart: Forward to both direct and remote DNS, if the direct DNS resolution result is a mainland China IP, then use the direct result, otherwise use the remote result."
+msgstr "スマート：直接 DNS とリモート DNS の両方に転送し、直接 DNS の結果が中国本土の IP であればその結果を、そうでなければリモートの結果を使用します。"
+
+#: src/pages/proxy/Basic.jsx:72
+msgid "Smart, Do not accept no-ip reply from Direct DNS"
+msgstr "スマート（直接 DNS の IP なし応答を受け付けない）"
+
+#: src/pages/proxy/Basic.jsx:75
+msgid "Filter Proxy Host IPv6"
+msgstr "プロキシ対象ホストの IPv6 を除外"
+
+#: src/pages/proxy/Basic.jsx:76
+msgid "Force HTTPS SOA"
+msgstr "HTTPS レコードに SOA を返す"
+
+#: src/pages/proxy/Basic.jsx:77
+msgid "DNS Redirect"
+msgstr "DNS リダイレクト"
+
+#: src/pages/proxy/Basic.jsx:77
+msgid "Clients on the hotspot are redirected to this port automatically."
+msgstr "ホットスポットのクライアントの DNS 要求は自動的にこのポートへリダイレクトされます。"
+
+#: src/pages/proxy/Basic.jsx:83 src/pages/proxy/RuleManage.jsx:202
+msgid "Direct List"
+msgstr "直接接続リスト"
+
+#: src/pages/proxy/Basic.jsx:84 src/pages/proxy/RuleManage.jsx:205
+msgid "Proxy List"
+msgstr "プロキシリスト"
+
+#: src/pages/proxy/Basic.jsx:85 src/pages/proxy/RuleManage.jsx:208
+msgid "Block List"
+msgstr "ブロックリスト"
+
+#: src/pages/proxy/Basic.jsx:86
+msgid "In shunt mode, traffic not matched by the lists above follows the shunt rules; the options below do not apply."
+msgstr "振り分けモードでは、上記のリストに一致しないトラフィックは振り分けルールに従います。以下のオプションは適用されません。"
+
+#: src/pages/proxy/Basic.jsx:87
+msgid "GFW List"
+msgstr "GFW リスト"
+
+#: src/pages/proxy/Basic.jsx:88
+msgid "China List"
+msgstr "中国リスト"
+
+#: src/pages/proxy/Basic.jsx:90
+msgid "Close(Not use)"
+msgstr "閉じる（使用しない）"
+
+#: src/pages/proxy/Basic.jsx:95 src/pages/proxy/Basic.jsx:100
+msgid "Default Proxy Mode"
+msgstr "デフォルトのプロキシモード"
+
+#: src/pages/proxy/Basic.jsx:105
+msgid "Client Proxy"
+msgstr "クライアントプロキシ"
+
+#: src/pages/proxy/Basic.jsx:106
+msgid "Localhost Proxy"
+msgstr "ルーター自身のプロキシ"
+
+#: src/pages/proxy/Basic.jsx:106
+msgid "Not yet supported on Android."
+msgstr "Android ではまだサポートされていません。"
+
+#: src/pages/proxy/Basic.jsx:107
+msgid "Want different devices to use different proxy modes/ports/nodes? Please use access control."
+msgstr "デバイスごとに異なるプロキシモード/ポート/ノードを使いたい場合は、アクセス制御を使用してください。"
+
+#: src/pages/proxy/Basic.jsx:112 src/pages/proxy/RuleManage.jsx:218
+msgid "Shunt Rule"
+msgstr "振り分けルール"
+
+#: src/pages/proxy/Basic.jsx:123
+msgid "Domain Strategy"
+msgstr "ドメイン解決ストラテジー"
+
+#: src/pages/proxy/Basic.jsx:125
+msgid "'AsIs': Only use domain for routing. Default value."
+msgstr "AsIs：ルーティングにドメインのみを使用します。既定値です。"
+
+#: src/pages/proxy/Basic.jsx:126
+msgid "'IPIfNonMatch': When no rule matches current domain, resolves it into IP addresses (A or AAAA records) and try all rules again."
+msgstr "IPIfNonMatch：どのルールにも一致しない場合、ドメインを IP アドレス（A / AAAA レコード）に解決して再度すべてのルールを照合します。"
+
+#: src/pages/proxy/Basic.jsx:127
+msgid "'IPOnDemand': As long as there is a IP-based rule, resolves the domain into IP immediately."
+msgstr "IPOnDemand：IP ベースのルールがあれば、ドメインを直ちに IP に解決して照合します。"
+
+#: src/pages/proxy/Basic.jsx:138
+msgid "Enable Node Log"
+msgstr "ノードログを有効化"
+
+#: src/pages/proxy/Basic.jsx:139
+msgid "Log Level"
+msgstr "ログレベル"
+
+#: src/pages/proxy/Basic.jsx:149
+msgid "Main"
+msgstr "メイン"
+
+#: src/pages/proxy/NodeList.jsx:23
+msgid "Node Remarks"
+msgstr "ノード名"
+
+#: src/pages/proxy/NodeList.jsx:37
+msgid "Transport"
+msgstr "トランスポート"
+
+#: src/pages/proxy/NodeList.jsx:88
+msgid "{{n}} nodes imported."
+msgstr "{{n}} 件のノードをインポートしました。"
+
+#: src/pages/proxy/NodeList.jsx:101 src/pages/proxy/Subscribe.jsx:100
+msgid "Nodes"
+msgstr "ノード"
+
+#: src/pages/proxy/NodeList.jsx:106 src/pages/proxy/shared.jsx:18
+msgid "default"
+msgstr "デフォルト"
+
+#: src/pages/proxy/NodeList.jsx:117
+msgid "Use"
+msgstr "使用"
+
+#: src/pages/proxy/NodeList.jsx:126 src/pages/proxy/NodeList.jsx:127
+msgid "Share links"
+msgstr "共有リンク"
+
+#: src/pages/proxy/NodeList.jsx:128
+msgid "Paste vmess://, vless://, trojan:// or ss:// links, one per line, or a base64 subscription."
+msgstr "vmess://、vless://、trojan://、ss:// のリンクを 1 行に 1 つずつ、または base64 のサブスクリプションを貼り付けてください。"
+
+#: src/pages/proxy/NodeList.jsx:131
+msgid "Import"
+msgstr "インポート"
+
+#: src/pages/proxy/Other.jsx:16
+msgid "No patterns are used"
+msgstr "使用しない"
+
+#: src/pages/proxy/Other.jsx:21
+msgid "Forwarding Settings"
+msgstr "転送設定"
+
+#: src/pages/proxy/Other.jsx:22
+msgid "TCP No Redir Ports"
+msgstr "TCP 非転送ポート"
+
+#: src/pages/proxy/Other.jsx:23
+msgid "UDP No Redir Ports"
+msgstr "UDP 非転送ポート"
+
+#: src/pages/proxy/Other.jsx:24
+msgid "Fill in the ports you don't want to be forwarded by the agent, with the highest priority."
+msgstr "プロキシで転送したくないポートを入力します。最優先で適用されます。"
+
+#: src/pages/proxy/Other.jsx:27
+msgid "TCP Proxy Drop Ports"
+msgstr "TCP 破棄ポート"
+
+#: src/pages/proxy/Other.jsx:28
+msgid "UDP Proxy Drop Ports"
+msgstr "UDP 破棄ポート"
+
+#: src/pages/proxy/Other.jsx:29
+msgid "QUIC"
+msgstr "QUIC"
+
+#: src/pages/proxy/Other.jsx:31
+msgid "TCP Redir Ports"
+msgstr "TCP 転送ポート"
+
+#: src/pages/proxy/Other.jsx:33
+msgid "Common Use"
+msgstr "一般的なポート"
+
+#: src/pages/proxy/Other.jsx:33
+msgid "Only Web"
+msgstr "Web のみ"
+
+#: src/pages/proxy/Other.jsx:35
+msgid "UDP Redir Ports"
+msgstr "UDP 転送ポート"
+
+#: src/pages/proxy/Other.jsx:38
+msgid "The port settings support single ports and ranges.<br>Separate multiple ports with commas (,).<br>Example: 21,80,443,1000:2000."
+msgstr "ポート設定は単一ポートと範囲に対応しています。<br>複数のポートはカンマ (,) で区切ります。<br>例：21,80,443,1000:2000"
+
+#: src/pages/proxy/Other.jsx:39
+msgid "IPv6 TProxy"
+msgstr "IPv6 TProxy"
+
+#: src/pages/proxy/Other.jsx:39
+msgid "Experimental feature. Make sure that your node supports IPv6."
+msgstr "実験的な機能です。ノードが IPv6 に対応していることを確認してください。"
+
+#: src/pages/proxy/Other.jsx:44
+msgid "Override the connection destination address"
+msgstr "接続先アドレスを上書き"
+
+#: src/pages/proxy/Other.jsx:45
+msgid "Override the connection destination address with the sniffed domain.<br />Otherwise use sniffed domain for routing only.<br />If using shunt nodes, configure the domain shunt rules correctly."
+msgstr "スニッフィングしたドメインで接続先アドレスを上書きします。<br />無効の場合、スニッフィングしたドメインはルーティングにのみ使用されます。<br />振り分けノードを使用する場合は、ドメインの振り分けルールを正しく設定してください。"
+
+#: src/pages/proxy/Other.jsx:48
+msgid "Excluded Domains"
+msgstr "除外ドメイン"
+
+#: src/pages/proxy/Other.jsx:48
+msgid "If the traffic sniffing result is in this list, the destination address will not be overridden."
+msgstr "スニッフィング結果がこのリストにある場合、接続先アドレスは上書きされません。"
+
+#: src/pages/proxy/ProxyApp.jsx:12
+msgid "Node List"
+msgstr "ノードリスト"
+
+#: src/pages/proxy/ProxyApp.jsx:13
+msgid "Node Subscribe"
+msgstr "ノード購読"
+
+#: src/pages/proxy/ProxyApp.jsx:14
+msgid "Rule Manage"
+msgstr "ルール管理"
+
+#: src/pages/proxy/ProxyApp.jsx:16
+msgid "Other Settings"
+msgstr "詳細設定"
+
+#: src/pages/proxy/RuleManage.jsx:84
+msgid "One entry per line. Supports domain:, full:, regexp: and geosite: prefixes."
+msgstr "1 行に 1 エントリ。domain:、full:、regexp:、geosite: の接頭辞に対応しています。"
+
+#: src/pages/proxy/RuleManage.jsx:170
+msgid "Enable adblock"
+msgstr "広告ブロックを有効化"
+
+#: src/pages/proxy/RuleManage.jsx:171
+msgid "GFW domains(gfwlist) Update URL"
+msgstr "GFW ドメインリスト (gfwlist) 更新 URL"
+
+#: src/pages/proxy/RuleManage.jsx:172
+msgid "China IPs(chnroute) Update URL"
+msgstr "中国 IP 範囲 (chnroute) 更新 URL"
+
+#: src/pages/proxy/RuleManage.jsx:173
+msgid "China List(Chnlist) Update URL"
+msgstr "中国ドメインリスト (Chnlist) 更新 URL"
+
+#: src/pages/proxy/RuleManage.jsx:174
+msgid "GeoIP Update URL"
+msgstr "GeoIP 更新 URL"
+
+#: src/pages/proxy/RuleManage.jsx:175
+msgid "Geosite Update URL"
+msgstr "Geosite 更新 URL"
+
+#: src/pages/proxy/RuleManage.jsx:176 src/pages/proxy/Subscribe.jsx:41
+msgid "Auto Update Mode"
+msgstr "自動更新モード"
+
+#: src/pages/proxy/RuleManage.jsx:178 src/pages/proxy/Subscribe.jsx:45 src/pages/proxy/Subscribe.jsx:95
+msgid "Every day"
+msgstr "毎日"
+
+#: src/pages/proxy/RuleManage.jsx:181 src/pages/proxy/Subscribe.jsx:49
+msgid "Update Time"
+msgstr "更新時刻"
+
+#: src/pages/proxy/RuleManage.jsx:194
+msgid "Manually update"
+msgstr "手動更新"
+
+#: src/pages/proxy/RuleManage.jsx:211
+msgid "Lan IP List"
+msgstr "LAN IP リスト"
+
+#: src/pages/proxy/RuleManage.jsx:213
+msgid "The list is the IPv4 LAN IP list, which represents the direct connection IP of the LAN. If you need the LAN IP in the proxy list, please clear it from the list. Do not modify this list by default."
+msgstr "IPv4 の LAN IP リストで、LAN 内の直接接続 IP を表します。LAN IP をプロキシリストで使う場合は、このリストから削除してください。通常は変更しないでください。"
+
+#: src/pages/proxy/RuleManage.jsx:215
+msgid "The list is the IPv6 LAN IP list, which represents the direct connection IP of the LAN. If you need the LAN IP in the proxy list, please clear it from the list. Do not modify this list by default."
+msgstr "IPv6 の LAN IP リストで、LAN 内の直接接続 IP を表します。LAN IP をプロキシリストで使う場合は、このリストから削除してください。通常は変更しないでください。"
+
+#: src/pages/proxy/RuleManage.jsx:219
+msgid "Rule status"
+msgstr "ルールの状態"
+
+#: src/pages/proxy/Subscribe.jsx:22
+msgid "Subscribe Remark"
+msgstr "購読名"
+
+#: src/pages/proxy/Subscribe.jsx:23 src/pages/proxy/Subscribe.jsx:99
+msgid "Subscribe URL"
+msgstr "購読 URL"
+
+#: src/pages/proxy/Subscribe.jsx:24
+msgid "Filter keyword Mode"
+msgstr "キーワードフィルターモード"
+
+#: src/pages/proxy/Subscribe.jsx:27 src/pages/proxy/Subscribe.jsx:33
+msgid "Discard List"
+msgstr "除外リスト"
+
+#: src/pages/proxy/Subscribe.jsx:28 src/pages/proxy/Subscribe.jsx:34
+msgid "Keep List"
+msgstr "保持リスト"
+
+#: src/pages/proxy/Subscribe.jsx:29
+msgid "Discard List,But Keep List First"
+msgstr "除外リスト（保持リスト優先）"
+
+#: src/pages/proxy/Subscribe.jsx:30
+msgid "Keep List,But Discard List First"
+msgstr "保持リスト（除外リスト優先）"
+
+#: src/pages/proxy/Subscribe.jsx:35
+msgid "User-Agent"
+msgstr "User-Agent"
+
+#: src/pages/proxy/Subscribe.jsx:36
+msgid "Subscribe URL Access Method"
+msgstr "購読 URL へのアクセス方法"
+
+#: src/pages/proxy/Subscribe.jsx:44 src/pages/proxy/Subscribe.jsx:95
+msgid "Loop Mode"
+msgstr "一定間隔"
+
+#: src/pages/proxy/Subscribe.jsx:48
+msgid "Update Interval(hour)"
+msgstr "更新間隔（時間）"
+
+#: src/pages/proxy/Subscribe.jsx:90
+msgid "Manual subscription All"
+msgstr "すべて手動で購読更新"
+
+#: src/pages/proxy/Subscribe.jsx:91
+msgid "Delete All Subscribe Node"
+msgstr "すべての購読ノードを削除"
+
+#: src/pages/proxy/Subscribe.jsx:100
+msgid "Subscribe Info"
+msgstr "購読情報"
+
+#: src/pages/proxy/Subscribe.jsx:106
+msgid "Delete the subscribed node"
+msgstr "購読したノードを削除"
+
+#: src/pages/proxy/Subscribe.jsx:108
+msgid "Manual subscription"
+msgstr "手動で購読更新"
+
+#: src/pages/proxy/shared.jsx:43
+msgid "custom"
+msgstr "カスタム"
+

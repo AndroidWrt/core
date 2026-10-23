@@ -1,0 +1,18 @@
+# Dependencies and build output
+node_modules/
+frontend/node_modules/
+dist/
+reborn/web/
+
+# Core binaries and geo data (large files; fetch with cores/fetch-cores.sh)
+cores/xray/xray
+cores/xray/*.dat
+cores/smartdns/smartdns
+cores/tmp/
+
+# Misc
+.DS_Store
+*.log
+
+# LuCI translation cache (scripts/i18n.mjs fetch)
+.cache/

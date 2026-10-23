@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="65 125 870 615" role="img" aria-label="AndroidWrt icon"><title>AndroidWrt icon</title>
+<!-- WiFi propagation arcs -->
+<g fill="none" stroke="#31B42D" stroke-width="35" stroke-linecap="round">
+<path d="M240 270 Q163 321 170 420"/>
+<path d="M198 213 Q93 283 103 419"/>
+<path d="M760 270 Q837 321 830 420"/>
+<path d="M802 213 Q907 283 897 419"/>
+</g>
+<!-- antennae -->
+<path d="M385 246 L331 153 M615 246 L669 153" fill="none" stroke="#31B42D" stroke-width="37" stroke-linecap="round"/>
+<!-- android-inspired upper housing -->
+<path d="M229 461 C238 321 341 230 500 230 C659 230 762 321 771 461 L635 461 Q620 461 607 476 L571 511 L429 511 L393 476 Q380 461 365 461 Z" fill="#32B42D"/>
+<circle cx="383" cy="374" r="26" fill="#fff"/>
+<circle cx="617" cy="374" r="26" fill="#fff"/>
+<!-- router chassis -->
+<path d="M239 481 H366 Q379 481 388 490 L424 525 Q434 535 446 535 H554 Q566 535 576 525 L612 490 Q621 481 634 481 H762 C791 481 810 501 810 526 V645 Q810 679 777 679 H223 Q190 679 190 645 V526 C190 501 210 481 239 481 Z" fill="#273036"/>
+<!-- feet -->
+<path d="M244 689 H320 V695 Q320 715 300 715 H264 Q244 715 244 695 Z M680 689 H756 V695 Q756 715 736 715 H700 Q680 715 680 695 Z" fill="#273036"/>
+<!-- central network paths -->
+<path d="M500 543 V588 H341 M500 588 H659" fill="none" stroke="#fff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="500" cy="535" r="27" fill="#fff"/><circle cx="500" cy="535" r="11" fill="#32B42D"/>
+<circle cx="341" cy="588" r="27" fill="#fff"/><circle cx="341" cy="588" r="9" fill="#32B42D"/>
+<circle cx="659" cy="588" r="27" fill="#fff"/><circle cx="659" cy="588" r="9" fill="#32B42D"/>
+<!-- status indicators -->
+<g fill="#32B42D"><circle cx="625" cy="641" r="17"/><circle cx="689" cy="641" r="17"/><circle cx="753" cy="641" r="17"/></g>
+</svg>
