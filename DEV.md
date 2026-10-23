@@ -10,10 +10,10 @@ It turns **any Android device into an OpenWrt-style router system**. The referen
 > **Positioning (important): root is not the goal; the router system is.**
 > With root → iptables tproxy gives the most complete transparent gateway; **without root → a tun proxy via Android VpnService**, which must also be usable.
 > Both modes **share the same proxy engine** (nodes / subscriptions / routing / SmartDNS / panel / config); they differ only in the **interception layer** that decides how traffic gets into Xray.
-> By design, the interception layer should be abstracted into pluggable backends:
-> - `RootTproxyBackend` (current = `netrules.go` + dokodemo tproxy inbound)
-> - `VpnServiceBackend` (planned = companion APK, VpnService + tun2socks → xray socks inbound)
-> After `supervisor.reconcile()`, the backend to call should be chosen by "does this device have root / which mode did the user pick"; everything else stays the same.
+> The interception layer is a pluggable backend (`Interceptor` in `intercept.go`):
+> - `tproxy` (= `netrules.go` + dokodemo tproxy inbound), needs rebornd to run as root
+> - `vpn` (planned = companion APK, VpnService + tun2socks → xray socks inbound). The plug point exists; until the app does, it reports `vpn_unavailable` and the panel's master switch stays disabled with that reason
+> `supervisor.reconcile()` starts the cores, then calls the backend picked by `intercept` in etc/config.json (`auto` = tproxy when rebornd is root, vpn otherwise; `tproxy` / `vpn` force one). Everything else stays the same.
 
 End goal: **any Android device / CPE, rooted or not, can be installed as a router system**.
 
@@ -82,17 +82,20 @@ AndroidWrt/                   project root (= git repo, all source + data live h
 │   ├── rulesdl.go            rule list downloads (multi-source merge): gfwlist/chnlist/chnroute/geoip/geosite
 │   ├── netrules.go           apply/clear tproxy iptables rules + AP detection
 │   ├── supervisor.go         xray/smartdns process management + reconcile() unified state machine
+│   ├── intercept.go          interception backends (tproxy / vpn plug point) and how reconcile() picks one
 │   ├── status.go             dashboard status collection (processes / interfaces / clients / rules)
 │   ├── sysinfo.go            system info /api/sysinfo
 │   ├── netctl.go             Type-C/WAN management (dhcp/static/pppoe, guarded by execute), config in etc/network.json
 │   ├── sshd.go               built-in SSH (Dropbear semantics: interface binding / password / public key / port forwarding) + PTY + SFTP
 │   ├── backup.go             backup / restore / factory reset (archive of etc/, strict archive path validation)
-│   ├── firewall.go           firewall (lan/wan zones + traffic rules, inbound only; switches between A/B chain sets with no gap)
+│   ├── firewall.go           firewall (lan/wan zones + traffic rules + port forwards; switches between A/B chain sets with no gap)
+│   ├── portfwd.go            port forwards (OpenWrt redirect / DNAT to a hotspot client, optionally following it by MAC)
+│   ├── realtime.go           realtime graphs: on-demand sampler of load / interface counters / conntrack (3 s × 60)
 │   ├── updater.go            online updates of xray/smartdns/geo (can go through the local socks proxy)
 │   └── web/                  ← Vite build output (embedded via go:embed, do not edit by hand)
 ├── frontend/                 React + Vite source (LuCI structure / Aurora style; Passwall sub-pages in pages/proxy/)
 │   ├── vite.config.js        outDir points to ../reborn/web
-│   └── src/{main,App,api,hooks,styles}.jsx + components/ + pages/
+│   └── src/{main,App,api,hooks,styles}.jsx + components/ (LineChart.jsx: SVG chart, no chart library) + pages/
 ├── cores/                    core binaries (self-contained, large files git-ignored)
 │   ├── MANIFEST.md           versions / sources / SHA-256
 │   ├── fetch-cores.sh        re-download xray/smartdns/geo
@@ -110,8 +113,8 @@ AndroidWrt/                   project root (= git repo, all source + data live h
 
 ### reconcile() is the core state machine
 `supervisor.go: reconcile(cfg)` acts on `cfg.Enabled`:
-- On → generate configs → start smartdns → start xray → confirm the cores survive startup (`Proc.settle`) → `applyTproxy()`; if any step fails, everything falls back to "off", never leaving TPROXY rules pointing at a dead port
-- Off → `clearTproxy()` + `teardownRouting()` + kill processes
+- On → pick the interception backend (refuse early if it cannot run here) → generate configs → start smartdns → start xray → confirm the cores survive startup (`Proc.settle`) → backend `Apply()` (tproxy: `applyTproxy()`); if any step fails, everything falls back to "off", never leaving TPROXY rules pointing at a dead port
+- Off → every backend's `Clear()` (tproxy: `clearTproxy()` + `teardownRouting()`, which also removes leftovers of a previous rebornd) + kill processes
 Almost every "Save & Apply" ends up calling it.
 
 ### Data flow (transparent proxy)
@@ -120,6 +123,14 @@ Hotspot client (swlan0) --PREROUTING TPROXY--> xray dokodemo (12345, tcp+udp)
                                                  ├─ routing: geosite:cn/geoip:cn → direct, everything else → proxy node
 Client DNS (53) --nat REDIRECT (optional)--> smartdns (5335) --remote group via--> xray socks (1080)
 Policy routing: fwmark 0x1 → table 233 (Android's rt_tables already names 100 as ippt, so it is avoided)
+REBORN starts with -m conntrack --ctdir REPLY -j RETURN: replies of connections opened from outside (port forwards) never go to xray
+```
+
+### Data flow (port forward)
+```
+wan (wlan0 / ppp / eth / default cellular) --nat PREROUTING AWRT_PRE → AWRT_DNAT: DNAT--> hotspot client
+filter FORWARD AWRT_FWD: -i <wan> --ctstate DNAT -j ACCEPT   (otherwise tetherctrl_FORWARD drops new wan → lan connections)
+Route back to the client: Android puts the tethering subnet in its local_network table (expected from AOSP; to verify on the SCR01)
 ```
 
 ## 4. Build & deploy
@@ -171,6 +182,9 @@ Panel: `http://127.0.0.1:9000` (adb forward) or on the device at `http://<wlan0-
 - Always pass `-w` to iptables: netd often holds the xtables lock, and without waiting for it commands simply fail.
 - Android has no /etc/protocols: protocol names like `-p igmp` are not recognized; use protocol numbers (igmp=2, esp=50).
 - The firewall's wan zone contains only "uplink" interfaces (default network + wlan*/eth*/ppp*): non-default cellular networks (IMS, ePDG) are not in any zone, otherwise inbound SMS / VoLTE traffic would be blocked.
+- The first firewall apply after a rebornd restart used to rebuild the chain set that was still live (`_A`): it flushed it while hotspot traffic was flowing and added a second INPUT jump to it. `fwActiveGen()` now reads which set is hooked into INPUT and builds the other one.
+- With the transparent proxy on, the replies of a connection that entered from outside (a port forward to a hotspot client) arrived on swlan0 and were TPROXYed into xray, which has no socket for them. REBORN now returns REPLY-direction packets first.
+- tproxy availability is `geteuid() == 0`, not "su works": rebornd runs iptables / ip itself, so a non-root rebornd with a working su could switch the proxy on and then fail half way.
 
 ✅ Added and tested in this round:
 - **Passwall-aligned proxy app**: Basic Settings / Node List / Node Subscribe / Rule Manage / Access control / Other Settings. Single-node and shunt modes verified via socks + xray access logs (direct / default node / blackhole targets all follow the rules); 5 rule lists downloaded successfully through the proxy.
@@ -179,7 +193,15 @@ Panel: `http://127.0.0.1:9000` (adb forward) or on the device at `http://<wlan0-
 - **Backup/restore/reset**: round-trip restore works; malicious archives (path traversal / absolute paths / symlinks / missing config.json) are all rejected; covered by unit tests that were confirmed to fail against a broken implementation.
 - **Firewall**: tested from a Mac on the same Wi-Fi — before enabling, the panel was reachable over IPv4 and public IPv6; after enabling, both were rejected (same for SSH and the system's own 8080/8443); ping / ping6 allowed by the default rules; user rules allow only the specified subnets and ports; USB (adb) access unaffected; the device's own outbound traffic and the proxy work normally. Rule generation is covered by unit tests that were confirmed to fail against a broken implementation.
 
+✅ Added in the round after handover (unit tests + a Linux build of rebornd driven through the panel; **not yet run on the SCR01**):
+- **Port forwards** (Network → Firewall → Port Forwards, OpenWrt `redirect` with target DNAT): TCP/UDP, external port or range, optional source address restriction, internal address + port. A destination picked from the hotspot client list follows that client's MAC address (Android's DHCP server has no static leases), re-resolved by `fwWatch` every 5 s. IPv4 only; no NAT loopback. Rule generation, MAC following, neighbor parsing and validation (including injection attempts) are covered by `portfwd_test.go`.
+- **Realtime Graphs** (Status → Realtime Graphs: Load / Bandwidth / Connections, LuCI strings and layout): a sampler reads /proc/loadavg, /proc/net/dev and /proc/net/nf_conntrack every 3 s, only while the page is open, and drops its history after a minute without viewers (like luci-bwc). Rates come from counter deltas; counter resets leave a gap instead of a spike. Parsers covered by `realtime_test.go`.
+- **Interception backends** (`intercept.go`, section 0). No behavior change on a rooted device; without root (or with `intercept: "vpn"`) the switch is disabled with the reason, and `/api/toggle` answers `vpn_unavailable` instead of starting cores nothing feeds.
+- Every new test (`portfwd_test.go`, `realtime_test.go`, `intercept_test.go`) was confirmed to fail against a deliberately broken implementation.
+
 ⚠️ Not verified / to do (**stated honestly, do not treat as done**):
+- **Port forwards on the device**: the generated rules are unit-tested, but no connection from the wan side to a hotspot client has been made yet. Check on the SCR01 that the DNAT is hit (`iptables -t nat -vL AWRT_DNAT_A` / `_B`), that the reply leaves through wlan0, and that it still works with the transparent proxy on.
+- **Connections graph on the device**: depends on the kernel exposing /proc/net/nf_conntrack (shows "No information available" otherwise). Byte counters are 0 unless `net.netfilter.nf_conntrack_acct=1`.
 - **The hotspot client path has not been tested with a real client**: the socks path proves xray + node work; the tproxy (swlan0 PREROUTING) rules are applied, but a run with the hotspot on and a real client is needed to confirm forwarding.
 - **netctl (Type-C WAN)**: code complete but **no real role switch has been performed** (it drops ADB; needs a Wi-Fi channel + a physical USB Ethernet adapter). The DHCP client depends on `udhcpc` (not shipped), PPPoE depends on the `rp-pppoe.so` plugin (presence not confirmed). Both are guarded by dry-run.
 - **Start on boot is not done**: rebornd runs `reconcile` on startup to restore the last state, but "launch rebornd automatically after boot" is not implemented. Since `/data/adb` is locked, a KSU module cannot be used. Candidates: (1) a companion APK granted root by KSU that waits for su after `BOOT_COMPLETED` and then starts rebornd; (2) investigate whether SCRoot has a post-root hook. **This is the last piece of semi-persistence.**
@@ -194,15 +216,17 @@ Panel: `http://127.0.0.1:9000` (adb forward) or on the device at `http://<wlan0-
 4. Backend: register `/api/xxx` in `api.go registerAPI` and write the handler
 5. `cd frontend && npm run build && cd ../reborn && go build ...` → redeploy
 
+**Adding an interception backend**: implement `Interceptor` in `intercept.go` (`Available` returns a coded error when it cannot run, `Clear` must be safe when nothing is applied), add it to `backends` and `interModes`, and add the error code to `frontend/src/messages.js`.
+
 **Menus already follow the OpenWrt/LuCI grouping**: Status / Services / Network / System. Hang future features under the matching group, adding collapsible submenus if needed.
 
 **Roadmap (by priority)**:
-1. ⭐ **Rootless mode (VpnService + tun2socks)**: companion APK, `VpnServiceBackend`. This is the heart of the "usable without root" vision and takes priority over everything else. See section 0 for the interception layer abstraction.
+1. ⭐ **Rootless mode (VpnService + tun2socks)**: companion APK + filling in `vpnBackend` in `intercept.go` (the plug point and the panel gating are in place). This is the heart of the "usable without root" vision and takes priority over everything else. See section 0 for the interception layer abstraction.
 2. **Start on boot** (last piece of semi-persistence, see section 5)
 3. **Generic device adaptation layer**: abstract AP / uplink / root detection; a one-shot install script that detects KSU / Magisk / no root
 4. End-to-end transparent proxy verification + real tproxy forwarding verification (the biggest unverified item right now)
-5. Wi-Fi management (SSID / password / channel), firewall port forwarding / NAT rules, DHCP server configuration
-6. Real-time traffic charts
+5. Wi-Fi management (SSID / password / channel), DHCP server configuration, NAT loopback for port forwards (port forwards themselves are done)
+6. ~~Real-time traffic charts~~ done: Status → Realtime Graphs (a Wireless tab with uplink signal / noise could follow)
 
 ## 7. Troubleshooting cheat sheet
 - Panel won't open: `adb shell su -M -c 'pgrep -f rebornd'`; check `/data/androidwrt/log/reborn.log`
@@ -213,4 +237,6 @@ Panel: `http://127.0.0.1:9000` (adb forward) or on the device at `http://<wlan0-
 - Proxy is on but no traffic: look in reborn.log for `exited during startup` / `skipped rules missing from geo data files`
 - Panel or SSH unreachable from the upstream Wi-Fi / cellular side: the firewall rejects inbound on wan by default, this is expected; reach the panel over USB (`adb forward tcp:9000 tcp:9000`) and open the port under "Network → Firewall → Traffic Rules"
 - SSH won't connect: the "SSH Access" interface defaults to lan (hotspot / USB tethering / loopback), so connections from the Wi-Fi client side or cellular side are dropped immediately; after `adb forward tcp:2222 tcp:22`, connecting to 127.0.0.1:2222 always works
+- Port forward not reachable: the uplink must be in the wan zone (Network → Firewall → General Settings lists the covered devices); a cellular uplink is usually behind carrier NAT and has no public IPv4; from the hotspot side there is no NAT loopback, so test from outside; a forward that follows a MAC needs the client to be in the neighbor table (`ip neigh show dev swlan0`)
+- Realtime Graphs empty: the sampler starts with the page, so the graphs fill in from the right over 3 minutes; "No information available" under Connections means the kernel has no /proc/net/nf_conntrack
 - etc/config.json broken by a manual edit: the running config is unaffected and the log shows a warning; fix and save, or restore from the automatic backups in /data/androidwrt/backup/

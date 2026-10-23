@@ -30,6 +30,8 @@ export const ERRORS = {
   backup_failed: N_('Failed to create the backup archive.'),
   restore_failed: N_('Failed to restore the backup.'),
   reset_failed: N_('Failed to reset the configuration.'),
+  root_required: N_('Requires root'),
+  vpn_unavailable: N_('VPN mode (for devices without root) needs the AndroidWrt companion app, which is still in development.'),
   network: N_('Unable to reach the device.'),
 }
 

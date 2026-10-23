@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react'
 
-// LuCI-style tabs: tabs = [{ id, title, render }]
-export default function Tabs({ tabs, initial }) {
-  const [cur, setCur] = useState(initial || tabs[0]?.id)
+// LuCI-style tabs: tabs = [{ id, title, render }]; onChange lets a page remember the tab across re-mounts (e.g. after an edit form)
+export default function Tabs({ tabs, initial, onChange }) {
+  const [cur, setCurState] = useState(initial || tabs[0]?.id)
+  const setCur = (id) => { setCurState(id); onChange?.(id) }
   const active = tabs.find((x) => x.id === cur) || tabs[0]
   const bar = useRef(null)
   // On narrow screens the tabs scroll horizontally: keep the active one visible

@@ -6,27 +6,23 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/components/Layout.jsx:27 src/pages/Dashboard.jsx:103
+#: src/components/Layout.jsx:28 src/pages/Dashboard.jsx:103
 msgid "SmartDNS"
 msgstr "SmartDNS"
 
-#: src/components/Layout.jsx:31
+#: src/components/Layout.jsx:32
 msgid "Type-C / WAN"
 msgstr "Type-C / WAN"
 
-#: src/components/Layout.jsx:94 src/pages/Dashboard.jsx:45 src/pages/System.jsx:57
+#: src/components/Layout.jsx:96 src/pages/Dashboard.jsx:45 src/pages/System.jsx:57
 msgid "Root"
 msgstr "Root"
 
-#: src/components/Layout.jsx:94 src/pages/Dashboard.jsx:45
+#: src/components/Layout.jsx:96 src/pages/Dashboard.jsx:45
 msgid "No root"
 msgstr "无 Root"
 
-#: src/components/Layout.jsx:98
-msgid "Requires root, or VPN mode (in development)"
-msgstr "需要 Root，或 VPN 模式（开发中）"
-
-#: src/components/Layout.jsx:98
+#: src/components/Layout.jsx:100
 msgid "Transparent proxy"
 msgstr "透明代理"
 
@@ -114,47 +110,55 @@ msgstr "恢复备份失败。"
 msgid "Failed to reset the configuration."
 msgstr "重置配置失败。"
 
-#: src/messages.js:33
+#: src/messages.js:33 src/pages/Firewall.jsx:269 src/pages/Network.jsx:47
+msgid "Requires root"
+msgstr "需要 Root 权限"
+
+#: src/messages.js:34
+msgid "VPN mode (for devices without root) needs the AndroidWrt companion app, which is still in development."
+msgstr "VPN 模式（用于没有 Root 权限的设备）需要 AndroidWrt 配套应用，该应用仍在开发中。"
+
+#: src/messages.js:35
 msgid "Unable to reach the device."
 msgstr "无法连接到设备。"
 
-#: src/messages.js:39
+#: src/messages.js:41
 msgid "Validation passed: {{iface}} will be configured as WAN using {{proto}}."
 msgstr "校验通过：将以 {{proto}} 方式把 {{iface}} 配置为 WAN。"
 
-#: src/messages.js:40
+#: src/messages.js:42
 msgid "Static WAN is up on {{iface}}."
 msgstr "{{iface}} 上的静态 WAN 已启用。"
 
-#: src/messages.js:41
+#: src/messages.js:43
 msgid "PPPoE dial-up started on {{iface}}."
 msgstr "已在 {{iface}} 上发起 PPPoE 拨号。"
 
-#: src/messages.js:42
+#: src/messages.js:44
 msgid "DHCP lease obtained on {{iface}}."
 msgstr "{{iface}} 已获取 DHCP 租约。"
 
-#: src/messages.js:43
+#: src/messages.js:45
 msgid "{{component}} has been updated to {{version}}."
 msgstr "{{component}} 已更新到 {{version}}。"
 
-#: src/messages.js:44
+#: src/messages.js:46
 msgid "{{nodes}} nodes updated, {{failed}} subscriptions failed."
 msgstr "已更新 {{nodes}} 个节点，{{failed}} 个订阅失败。"
 
-#: src/messages.js:45
+#: src/messages.js:47
 msgid "{{n}} nodes deleted."
 msgstr "已删除 {{n}} 个节点。"
 
-#: src/messages.js:46
+#: src/messages.js:48
 msgid "{{n}} rule lists updated, {{failed}} failed."
 msgstr "已更新 {{n}} 个规则列表，{{failed}} 个失败。"
 
-#: src/messages.js:47
+#: src/messages.js:49
 msgid "The backup has been restored and the services restarted."
 msgstr "备份已恢复，服务已重启。"
 
-#: src/messages.js:48
+#: src/messages.js:50
 msgid "All settings have been reset to defaults."
 msgstr "所有设置已重置为默认值。"
 
@@ -206,13 +210,17 @@ msgstr "已停止"
 msgid "No node selected"
 msgstr "未选择节点"
 
-#: src/pages/Firewall.jsx:123
+#: src/pages/Firewall.jsx:125
+msgid "Android hands out hotspot addresses without static leases, so a forward to a listed client follows its MAC address when its IP address changes."
+msgstr "Android 热点分配地址时没有静态租约，因此转发到列表中的客户端时按 MAC 地址跟随，即使其 IP 地址发生变化也能继续生效。"
+
+#: src/pages/Firewall.jsx:210
 msgid "Only traffic addressed to this device is filtered here; forwarding and NAT for hotspot clients are handled by Android tethering. Interfaces outside both zones, such as the IMS network used for SMS and VoLTE, are not filtered."
 msgstr "这里只过滤发往本机的流量；热点客户端的转发与 NAT 由 Android 网络共享负责。不属于这两个区域的接口（例如短信与 VoLTE 使用的 IMS 网络）不受过滤。"
 
-#: src/pages/Firewall.jsx:157 src/pages/Network.jsx:47
-msgid "Requires root"
-msgstr "需要 Root 权限"
+#: src/pages/Firewall.jsx:236
+msgid "Forwards apply to connections arriving from the wan zone. There is no NAT loopback: from the hotspot side, connect to the internal address directly."
+msgstr "端口转发只作用于从 wan 区域进入的连接。不支持 NAT 回环：在热点一侧请直接连接内部地址。"
 
 #: src/pages/Hotspot.jsx:32
 msgid "SSID, password and band are managed by Android. Change them in the system settings; this page shows the status and connected stations."
@@ -306,6 +314,10 @@ msgstr "DHCP 需要随附的 udhcpc 软件包；PPPoE 需要 rp-pppoe 插件。"
 msgid "Validate"
 msgstr "校验"
 
+#: src/pages/Realtime.jsx:112
+msgid "Showing the %d connections with the most traffic out of %d."
+msgstr "显示流量最多的 %d 个连接（共 %d 个）。"
+
 #: src/pages/Settings.jsx:46
 msgid "RUNNING"
 msgstr ""
@@ -358,7 +370,7 @@ msgstr "无法直连 GitHub 时，经本机 Xray 代理下载。"
 msgid "Update"
 msgstr "更新"
 
-#: src/pages/Update.jsx:57 src/pages/proxy/RuleManage.jsx:194 src/pages/proxy/Subscribe.jsx:90 src/pages/proxy/Subscribe.jsx:108
+#: src/pages/Update.jsx:57 src/pages/proxy/RuleManage.jsx:194 src/pages/proxy/Subscribe.jsx:91 src/pages/proxy/Subscribe.jsx:109
 msgid "Updating…"
 msgstr "正在更新…"
 
@@ -410,7 +422,7 @@ msgstr "规则按从上到下的顺序匹配。"
 msgid "Use default node"
 msgstr ""
 
-#: src/pages/proxy/Basic.jsx:19 src/pages/proxy/Basic.jsx:91 src/pages/proxy/Basic.jsx:121 src/pages/proxy/Subscribe.jsx:38
+#: src/pages/proxy/Basic.jsx:19 src/pages/proxy/Basic.jsx:91 src/pages/proxy/Basic.jsx:121 src/pages/proxy/Subscribe.jsx:39
 msgid "Direct Connection"
 msgstr ""
 
@@ -606,7 +618,7 @@ msgstr "传输协议"
 msgid "{{n}} nodes imported."
 msgstr "已导入 {{n}} 个节点。"
 
-#: src/pages/proxy/NodeList.jsx:101 src/pages/proxy/Subscribe.jsx:100
+#: src/pages/proxy/NodeList.jsx:101 src/pages/proxy/Subscribe.jsx:101
 msgid "Nodes"
 msgstr "节点"
 
@@ -750,15 +762,15 @@ msgstr ""
 msgid "Geosite Update URL"
 msgstr ""
 
-#: src/pages/proxy/RuleManage.jsx:176 src/pages/proxy/Subscribe.jsx:41
+#: src/pages/proxy/RuleManage.jsx:176 src/pages/proxy/Subscribe.jsx:42
 msgid "Auto Update Mode"
 msgstr ""
 
-#: src/pages/proxy/RuleManage.jsx:178 src/pages/proxy/Subscribe.jsx:45 src/pages/proxy/Subscribe.jsx:95
+#: src/pages/proxy/RuleManage.jsx:178 src/pages/proxy/Subscribe.jsx:46 src/pages/proxy/Subscribe.jsx:96
 msgid "Every day"
 msgstr ""
 
-#: src/pages/proxy/RuleManage.jsx:181 src/pages/proxy/Subscribe.jsx:49
+#: src/pages/proxy/RuleManage.jsx:181 src/pages/proxy/Subscribe.jsx:50
 msgid "Update Time"
 msgstr ""
 
@@ -782,67 +794,67 @@ msgstr ""
 msgid "Rule status"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:22
+#: src/pages/proxy/Subscribe.jsx:23
 msgid "Subscribe Remark"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:23 src/pages/proxy/Subscribe.jsx:99
+#: src/pages/proxy/Subscribe.jsx:24 src/pages/proxy/Subscribe.jsx:100
 msgid "Subscribe URL"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:24
+#: src/pages/proxy/Subscribe.jsx:25
 msgid "Filter keyword Mode"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:27 src/pages/proxy/Subscribe.jsx:33
+#: src/pages/proxy/Subscribe.jsx:28 src/pages/proxy/Subscribe.jsx:34
 msgid "Discard List"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:28 src/pages/proxy/Subscribe.jsx:34
+#: src/pages/proxy/Subscribe.jsx:29 src/pages/proxy/Subscribe.jsx:35
 msgid "Keep List"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:29
+#: src/pages/proxy/Subscribe.jsx:30
 msgid "Discard List,But Keep List First"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:30
+#: src/pages/proxy/Subscribe.jsx:31
 msgid "Keep List,But Discard List First"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:35
+#: src/pages/proxy/Subscribe.jsx:36
 msgid "User-Agent"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:36
+#: src/pages/proxy/Subscribe.jsx:37
 msgid "Subscribe URL Access Method"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:44 src/pages/proxy/Subscribe.jsx:95
+#: src/pages/proxy/Subscribe.jsx:45 src/pages/proxy/Subscribe.jsx:96
 msgid "Loop Mode"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:48
+#: src/pages/proxy/Subscribe.jsx:49
 msgid "Update Interval(hour)"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:90
+#: src/pages/proxy/Subscribe.jsx:91
 msgid "Manual subscription All"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:91
+#: src/pages/proxy/Subscribe.jsx:92
 msgid "Delete All Subscribe Node"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:100
+#: src/pages/proxy/Subscribe.jsx:101
 msgid "Subscribe Info"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:106
+#: src/pages/proxy/Subscribe.jsx:107
 msgid "Delete the subscribed node"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:108
+#: src/pages/proxy/Subscribe.jsx:109
 msgid "Manual subscription"
 msgstr ""
 

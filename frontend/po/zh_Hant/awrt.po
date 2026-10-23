@@ -6,27 +6,23 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/components/Layout.jsx:27 src/pages/Dashboard.jsx:103
+#: src/components/Layout.jsx:28 src/pages/Dashboard.jsx:103
 msgid "SmartDNS"
 msgstr "SmartDNS"
 
-#: src/components/Layout.jsx:31
+#: src/components/Layout.jsx:32
 msgid "Type-C / WAN"
 msgstr "Type-C / WAN"
 
-#: src/components/Layout.jsx:94 src/pages/Dashboard.jsx:45 src/pages/System.jsx:57
+#: src/components/Layout.jsx:96 src/pages/Dashboard.jsx:45 src/pages/System.jsx:57
 msgid "Root"
 msgstr "Root"
 
-#: src/components/Layout.jsx:94 src/pages/Dashboard.jsx:45
+#: src/components/Layout.jsx:96 src/pages/Dashboard.jsx:45
 msgid "No root"
 msgstr "無 Root"
 
-#: src/components/Layout.jsx:98
-msgid "Requires root, or VPN mode (in development)"
-msgstr "需要 Root，或 VPN 模式（開發中）"
-
-#: src/components/Layout.jsx:98
+#: src/components/Layout.jsx:100
 msgid "Transparent proxy"
 msgstr "透明代理"
 
@@ -114,47 +110,55 @@ msgstr "恢復備份失敗。"
 msgid "Failed to reset the configuration."
 msgstr "重設設定失敗。"
 
-#: src/messages.js:33
+#: src/messages.js:33 src/pages/Firewall.jsx:269 src/pages/Network.jsx:47
+msgid "Requires root"
+msgstr "需要 Root 權限"
+
+#: src/messages.js:34
+msgid "VPN mode (for devices without root) needs the AndroidWrt companion app, which is still in development."
+msgstr "VPN 模式（用於沒有 Root 權限的裝置）需要 AndroidWrt 配套應用程式，該應用程式仍在開發中。"
+
+#: src/messages.js:35
 msgid "Unable to reach the device."
 msgstr "無法連線到裝置。"
 
-#: src/messages.js:39
+#: src/messages.js:41
 msgid "Validation passed: {{iface}} will be configured as WAN using {{proto}}."
 msgstr "驗證通過：將以 {{proto}} 方式把 {{iface}} 設定為 WAN。"
 
-#: src/messages.js:40
+#: src/messages.js:42
 msgid "Static WAN is up on {{iface}}."
 msgstr "{{iface}} 上的靜態 WAN 已啟用。"
 
-#: src/messages.js:41
+#: src/messages.js:43
 msgid "PPPoE dial-up started on {{iface}}."
 msgstr "已在 {{iface}} 上開始 PPPoE 撥號。"
 
-#: src/messages.js:42
+#: src/messages.js:44
 msgid "DHCP lease obtained on {{iface}}."
 msgstr "{{iface}} 已取得 DHCP 租約。"
 
-#: src/messages.js:43
+#: src/messages.js:45
 msgid "{{component}} has been updated to {{version}}."
 msgstr "{{component}} 已更新至 {{version}}。"
 
-#: src/messages.js:44
+#: src/messages.js:46
 msgid "{{nodes}} nodes updated, {{failed}} subscriptions failed."
 msgstr "已更新 {{nodes}} 個節點，{{failed}} 個訂閱失敗。"
 
-#: src/messages.js:45
+#: src/messages.js:47
 msgid "{{n}} nodes deleted."
 msgstr "已刪除 {{n}} 個節點。"
 
-#: src/messages.js:46
+#: src/messages.js:48
 msgid "{{n}} rule lists updated, {{failed}} failed."
 msgstr "已更新 {{n}} 個規則清單，{{failed}} 個失敗。"
 
-#: src/messages.js:47
+#: src/messages.js:49
 msgid "The backup has been restored and the services restarted."
 msgstr "備份已恢復，服務已重新啟動。"
 
-#: src/messages.js:48
+#: src/messages.js:50
 msgid "All settings have been reset to defaults."
 msgstr "所有設定已重設為預設值。"
 
@@ -206,13 +210,17 @@ msgstr "已停止"
 msgid "No node selected"
 msgstr "未選擇節點"
 
-#: src/pages/Firewall.jsx:123
+#: src/pages/Firewall.jsx:125
+msgid "Android hands out hotspot addresses without static leases, so a forward to a listed client follows its MAC address when its IP address changes."
+msgstr "Android 熱點分配位址時沒有靜態租約，因此轉發到清單中的用戶端時會依 MAC 位址跟隨，即使其 IP 位址變更也能持續生效。"
+
+#: src/pages/Firewall.jsx:210
 msgid "Only traffic addressed to this device is filtered here; forwarding and NAT for hotspot clients are handled by Android tethering. Interfaces outside both zones, such as the IMS network used for SMS and VoLTE, are not filtered."
 msgstr "這裡只過濾傳往本機的流量；熱點用戶端的轉發與 NAT 由 Android 網路共用負責。不屬於這兩個區域的介面（例如簡訊與 VoLTE 使用的 IMS 網路）不受過濾。"
 
-#: src/pages/Firewall.jsx:157 src/pages/Network.jsx:47
-msgid "Requires root"
-msgstr "需要 Root 權限"
+#: src/pages/Firewall.jsx:236
+msgid "Forwards apply to connections arriving from the wan zone. There is no NAT loopback: from the hotspot side, connect to the internal address directly."
+msgstr "連接埠轉發只作用於從 wan 區域進入的連線。不支援 NAT 迴環：在熱點一側請直接連線內部位址。"
 
 #: src/pages/Hotspot.jsx:32
 msgid "SSID, password and band are managed by Android. Change them in the system settings; this page shows the status and connected stations."
@@ -306,6 +314,10 @@ msgstr "DHCP 需要隨附的 udhcpc 套件；PPPoE 需要 rp-pppoe 外掛。"
 msgid "Validate"
 msgstr "驗證"
 
+#: src/pages/Realtime.jsx:112
+msgid "Showing the %d connections with the most traffic out of %d."
+msgstr "顯示流量最多的 %d 個連線（共 %d 個）。"
+
 #: src/pages/Settings.jsx:46
 msgid "RUNNING"
 msgstr "執行中"
@@ -358,7 +370,7 @@ msgstr "無法直接連線 GitHub 時，經本機 Xray 代理下載。"
 msgid "Update"
 msgstr "更新"
 
-#: src/pages/Update.jsx:57 src/pages/proxy/RuleManage.jsx:194 src/pages/proxy/Subscribe.jsx:90 src/pages/proxy/Subscribe.jsx:108
+#: src/pages/Update.jsx:57 src/pages/proxy/RuleManage.jsx:194 src/pages/proxy/Subscribe.jsx:91 src/pages/proxy/Subscribe.jsx:109
 msgid "Updating…"
 msgstr "正在更新…"
 
@@ -410,7 +422,7 @@ msgstr "規則依由上到下的順序比對。"
 msgid "Use default node"
 msgstr "使用預設節點"
 
-#: src/pages/proxy/Basic.jsx:19 src/pages/proxy/Basic.jsx:91 src/pages/proxy/Basic.jsx:121 src/pages/proxy/Subscribe.jsx:38
+#: src/pages/proxy/Basic.jsx:19 src/pages/proxy/Basic.jsx:91 src/pages/proxy/Basic.jsx:121 src/pages/proxy/Subscribe.jsx:39
 msgid "Direct Connection"
 msgstr "直連"
 
@@ -606,7 +618,7 @@ msgstr "傳輸協定"
 msgid "{{n}} nodes imported."
 msgstr "已匯入 {{n}} 個節點。"
 
-#: src/pages/proxy/NodeList.jsx:101 src/pages/proxy/Subscribe.jsx:100
+#: src/pages/proxy/NodeList.jsx:101 src/pages/proxy/Subscribe.jsx:101
 msgid "Nodes"
 msgstr "節點"
 
@@ -750,15 +762,15 @@ msgstr "GeoIP 更新網址"
 msgid "Geosite Update URL"
 msgstr "Geosite 更新網址"
 
-#: src/pages/proxy/RuleManage.jsx:176 src/pages/proxy/Subscribe.jsx:41
+#: src/pages/proxy/RuleManage.jsx:176 src/pages/proxy/Subscribe.jsx:42
 msgid "Auto Update Mode"
 msgstr "自動更新模式"
 
-#: src/pages/proxy/RuleManage.jsx:178 src/pages/proxy/Subscribe.jsx:45 src/pages/proxy/Subscribe.jsx:95
+#: src/pages/proxy/RuleManage.jsx:178 src/pages/proxy/Subscribe.jsx:46 src/pages/proxy/Subscribe.jsx:96
 msgid "Every day"
 msgstr "每天"
 
-#: src/pages/proxy/RuleManage.jsx:181 src/pages/proxy/Subscribe.jsx:49
+#: src/pages/proxy/RuleManage.jsx:181 src/pages/proxy/Subscribe.jsx:50
 msgid "Update Time"
 msgstr "更新時間"
 
@@ -782,67 +794,67 @@ msgstr "清單中為 IPv6 的區域網路 IP，代表區域網路直連 IP。如
 msgid "Rule status"
 msgstr "規則版本"
 
-#: src/pages/proxy/Subscribe.jsx:22
+#: src/pages/proxy/Subscribe.jsx:23
 msgid "Subscribe Remark"
 msgstr "訂閱備註（機場）"
 
-#: src/pages/proxy/Subscribe.jsx:23 src/pages/proxy/Subscribe.jsx:99
+#: src/pages/proxy/Subscribe.jsx:24 src/pages/proxy/Subscribe.jsx:100
 msgid "Subscribe URL"
 msgstr "訂閱網址"
 
-#: src/pages/proxy/Subscribe.jsx:24
+#: src/pages/proxy/Subscribe.jsx:25
 msgid "Filter keyword Mode"
 msgstr "過濾關鍵字模式"
 
-#: src/pages/proxy/Subscribe.jsx:27 src/pages/proxy/Subscribe.jsx:33
+#: src/pages/proxy/Subscribe.jsx:28 src/pages/proxy/Subscribe.jsx:34
 msgid "Discard List"
 msgstr "捨棄清單"
 
-#: src/pages/proxy/Subscribe.jsx:28 src/pages/proxy/Subscribe.jsx:34
+#: src/pages/proxy/Subscribe.jsx:29 src/pages/proxy/Subscribe.jsx:35
 msgid "Keep List"
 msgstr "保留清單"
 
-#: src/pages/proxy/Subscribe.jsx:29
+#: src/pages/proxy/Subscribe.jsx:30
 msgid "Discard List,But Keep List First"
 msgstr "捨棄清單，但保留清單優先"
 
-#: src/pages/proxy/Subscribe.jsx:30
+#: src/pages/proxy/Subscribe.jsx:31
 msgid "Keep List,But Discard List First"
 msgstr "保留清單，但捨棄清單優先"
 
-#: src/pages/proxy/Subscribe.jsx:35
+#: src/pages/proxy/Subscribe.jsx:36
 msgid "User-Agent"
 msgstr "使用者代理(User-Agent)"
 
-#: src/pages/proxy/Subscribe.jsx:36
+#: src/pages/proxy/Subscribe.jsx:37
 msgid "Subscribe URL Access Method"
 msgstr "訂閱網址存取方式"
 
-#: src/pages/proxy/Subscribe.jsx:44 src/pages/proxy/Subscribe.jsx:95
+#: src/pages/proxy/Subscribe.jsx:45 src/pages/proxy/Subscribe.jsx:96
 msgid "Loop Mode"
 msgstr "循環"
 
-#: src/pages/proxy/Subscribe.jsx:48
+#: src/pages/proxy/Subscribe.jsx:49
 msgid "Update Interval(hour)"
 msgstr "更新間隔(小時)"
 
-#: src/pages/proxy/Subscribe.jsx:90
+#: src/pages/proxy/Subscribe.jsx:91
 msgid "Manual subscription All"
 msgstr "手動訂閱全部連結"
 
-#: src/pages/proxy/Subscribe.jsx:91
+#: src/pages/proxy/Subscribe.jsx:92
 msgid "Delete All Subscribe Node"
 msgstr "刪除所有訂閱節點"
 
-#: src/pages/proxy/Subscribe.jsx:100
+#: src/pages/proxy/Subscribe.jsx:101
 msgid "Subscribe Info"
 msgstr "訂閱資訊"
 
-#: src/pages/proxy/Subscribe.jsx:106
+#: src/pages/proxy/Subscribe.jsx:107
 msgid "Delete the subscribed node"
 msgstr "刪除已訂閱的節點"
 
-#: src/pages/proxy/Subscribe.jsx:108
+#: src/pages/proxy/Subscribe.jsx:109
 msgid "Manual subscription"
 msgstr "手動訂閱"
 

@@ -101,6 +101,7 @@ type Config struct {
 	DNS          DNSConfig      `json:"dns"`
 	Routing      RoutingConfig  `json:"routing"`
 	APInterface  string         `json:"apInterface"` // auto or a specific interface name
+	Intercept    string         `json:"intercept"`   // interception backend: auto | tproxy | vpn (intercept.go)
 	TproxyPort   int            `json:"tproxyPort"`
 	SocksPort    int            `json:"socksPort"`
 	Enabled      bool           `json:"enabled"` // transparent proxy master switch
@@ -153,6 +154,7 @@ func defaultConfig() *Config {
 		SSH:         SSHConfig{Enabled: true, Interface: "lan", Port: 22, PasswordAuth: true, RootPasswordAuth: true},
 		Firewall:    defaultFirewall(),
 		APInterface: "auto",
+		Intercept:   "auto",
 		TproxyPort:  12345,
 		SocksPort:   1080,
 		Enabled:     false,
@@ -213,6 +215,9 @@ func loadConfig() *Config {
 	}
 	if c.SSH.Port == 0 {
 		c.SSH.Port = 22
+	}
+	if !interModes[c.Intercept] {
+		c.Intercept = "auto"
 	}
 	migrateProxy(c)
 	normalizeLists(c)

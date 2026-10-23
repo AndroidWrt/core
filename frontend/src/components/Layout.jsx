@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
-  TbGauge, TbRouter, TbFileText,
+  TbGauge, TbRouter, TbFileText, TbChartLine,
   TbWorld, TbShieldCheck,
   TbNetwork, TbWifi, TbUsb, TbWall,
   TbSettings, TbUserShield, TbPackage, TbArchive,
@@ -12,7 +12,7 @@ import { useStatus } from '../hooks'
 import { useToast } from './Toast.jsx'
 import { api, setToken } from '../api'
 import { N_ } from '../i18n'
-import { errorText } from '../messages'
+import { errorText, ERRORS } from '../messages'
 import { useThemeMode } from '../theme'
 import { LogoIcon, Wordmark } from './Logo.jsx'
 
@@ -22,6 +22,7 @@ const MENU = [
   { to: '/', Ic: TbGauge, k: N_('Overview'), end: true },
   { to: '/status/routes', Ic: TbRouter, k: N_('Routing') },
   { to: '/status/syslog', Ic: TbFileText, k: N_('System Log') },
+  { to: '/status/realtime', Ic: TbChartLine, k: N_('Realtime Graphs') },
   { g: N_('Services') },
   { to: '/services/proxy', Ic: TbWorld, k: N_('Proxy') },
   { to: '/services/smartdns', Ic: TbShieldCheck, k: N_('SmartDNS') },
@@ -48,6 +49,7 @@ export default function Layout({ hostname, onLogout, onHostname }) {
   const [, setMode, resolved] = useThemeMode()
   const loc = useLocation()
   const enabled = status?.enabled
+  const ic = status?.intercept // interception backend (tproxy with root, VPN without); the switch needs one that can run
   const title = pageTitle(loc.pathname) ? t(pageTitle(loc.pathname)) : hostname
 
   const toggle = async (e) => {
@@ -95,8 +97,8 @@ export default function Layout({ hostname, onLogout, onHostname }) {
           <button className="iconbtn" title={t('Design')} onClick={() => setMode(resolved === 'dark' ? 'light' : 'dark')}>
             {resolved === 'dark' ? <TbSun size={18} /> : <TbMoon size={18} />}
           </button>
-          <label className="switch" title={status && !status.root ? t('Requires root, or VPN mode (in development)') : t('Transparent proxy')}>
-            <input type="checkbox" checked={!!enabled} onChange={toggle} disabled={status && !status.root} />
+          <label className="switch" title={ic && !ic.available ? t(ERRORS[ic.reason] || ic.reason) : t('Transparent proxy')}>
+            <input type="checkbox" checked={!!enabled} onChange={toggle} disabled={!!ic && !ic.available} />
             <span className="slider" />
           </label>
           <button className="iconbtn" title={t('Log out')} onClick={logout}><TbLogout size={18} /></button>

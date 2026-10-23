@@ -23,6 +23,8 @@
   --focus:rgba(50,180,45,.35);
   --sh-sm:0 1px 2px rgba(0,0,0,.4);
   --sh-md:0 10px 30px rgba(0,0,0,.45);
+  /* Chart series (categorical slots 1-3, validated for CVD separation and contrast on --surface) */
+  --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70;
 }
 :root[data-theme="light"]{
   color-scheme: only light;
@@ -45,6 +47,7 @@
   --focus:rgba(31,143,28,.25);
   --sh-sm:0 1px 2px rgba(16,24,40,.06);
   --sh-md:0 10px 30px rgba(16,24,40,.12);
+  --series-1:#2a78d6; --series-2:#eb6834; --series-3:#1baf7a;
 }
 :root{
   --r:10px; --r-sm:8px; --r-lg:14px;
@@ -234,6 +237,30 @@ tr:last-child td{border-block-end:none}
 .iface-name{font-weight:650;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .iface-head .pill{white-space:normal;max-width:48%;text-align:center}
 
+/* ---------- Realtime graphs ---------- */
+.lchart{position:relative;direction:ltr;margin-block:4px 0;touch-action:pan-y}
+.lchart svg{display:block;overflow:visible;outline:none}
+.lchart svg:focus-visible{box-shadow:0 0 0 3px var(--focus);border-radius:4px}
+.lc-grid{stroke:var(--border-soft);stroke-width:1;shape-rendering:crispEdges}
+.lc-base{stroke:var(--border);stroke-width:1;shape-rendering:crispEdges}
+.lc-cross{stroke:var(--muted);stroke-width:1;shape-rendering:crispEdges}
+.lc-ylab,.lc-xlab{fill:var(--muted);font-size:11px;font-family:var(--font);font-variant-numeric:tabular-nums}
+.lc-dot{stroke:var(--surface);stroke-width:2}
+.lc-tip{position:absolute;inset-block-start:8px;z-index:3;min-width:150px;padding:8px 10px;pointer-events:none;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);box-shadow:var(--sh-md);font-size:12px}
+.lc-tip-t{margin-block-end:4px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lc-tip-r{display:flex;align-items:center;gap:7px;white-space:nowrap;line-height:1.7}
+.lc-tip-r b{font-weight:600;font-variant-numeric:tabular-nums}
+.lc-key{flex:none;display:inline-block;width:12px;height:2px;border-radius:1px}
+.lc-window{margin:6px 0 10px;color:var(--muted);font-size:12px;text-align:end}
+.lc-stats{display:grid;gap:2px}
+.lc-srow{display:grid;grid-template-columns:minmax(140px,1.2fr) repeat(3,minmax(0,1fr));gap:4px 14px;align-items:start;line-height:1.5;
+  padding-block:7px;border-block-start:1px solid var(--border-soft);font-size:13px}
+.lc-sname{display:flex;align-items:center;gap:8px;min-height:1.5em;color:var(--text-2);font-weight:500}
+.lc-sval{font-variant-numeric:tabular-nums;unicode-bidi:plaintext;overflow-wrap:anywhere}
+.lchart-empty{padding:40px 0;text-align:center}
+select.lc-ifsel{width:auto;min-width:130px}
+
 /* ---------- Logs ---------- */
 pre.log{margin:0;padding:12px 14px;max-height:65vh;overflow:auto;background:var(--bg);color:var(--text-2);
   border:1px solid var(--border);border-radius:var(--r);font:12px/1.55 var(--mono);white-space:pre-wrap;word-break:break-all}
@@ -309,6 +336,9 @@ pre.log{margin:0;padding:12px 14px;max-height:65vh;overflow:auto;background:var(
   .rtable .rt-empty td::before,.rtable td[data-title=""]::before{content:none}
   .rtable .rt-empty td{justify-content:center}
   .card:has(> .rtable){overflow-x:visible}
+
+  .lc-srow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lc-sname{grid-column:1/-1}
 
   .node{flex-wrap:wrap}
   .node .meta{flex:1 1 calc(100% - 80px)}

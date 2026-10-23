@@ -14,7 +14,8 @@ import (
 )
 
 // Firewall (mirrors OpenWrt /etc/config/firewall and LuCI "Network → Firewall").
-// Only handles traffic "entering the device": forwarding and NAT are handled by Android tethering (tetherctrl) and are left alone here.
+// Traffic rules only handle traffic "entering the device"; forwarding and NAT stay with Android tethering (tetherctrl),
+// except for port forwards (portfwd.go), which add their DNAT and the matching forward accept.
 //
 // Zones:
 //   lan = hotspot (AP), USB tethering
@@ -41,10 +42,11 @@ type FwRule struct {
 }
 
 type FirewallConfig struct {
-	SynFlood    bool     `json:"synFlood"`
-	DropInvalid bool     `json:"dropInvalid"`
-	Zones       []FwZone `json:"zones"`
-	Rules       []FwRule `json:"rules"`
+	SynFlood    bool         `json:"synFlood"`
+	DropInvalid bool         `json:"dropInvalid"`
+	Zones       []FwZone     `json:"zones"`
+	Rules       []FwRule     `json:"rules"`
+	Redirects   []FwRedirect `json:"redirects"` // port forwards
 }
 
 // defaultFirewall matches the OpenWrt factory config (keeping only the default rules that apply to inbound traffic)
@@ -140,9 +142,10 @@ func zoneOf(name string) string {
 
 var fw struct {
 	sync.Mutex
-	sig  string // signature of the applied state (config + zone devices); no rebuild if unchanged
-	gen  string // suffix of the currently active chains, _A / _B
-	errs []string
+	sig     string // signature of the applied state (config + zone devices + port forward targets); no rebuild if unchanged
+	gen     string // suffix of the currently active chains, _A / _B
+	errs    []string
+	targets map[string]string // port forward id → internal address it currently points to
 }
 
 const fwTop = "AWRT_INPUT"
@@ -292,18 +295,73 @@ func fwBuild(t *ipt, c FirewallConfig, gen string, lan, wan []string, v6 bool) {
 	}
 }
 
+// fwActiveGen finds the chain set hooked into INPUT, including one left behind by a previous rebornd,
+// so the first apply after a restart builds the other set instead of flushing the live one
+func fwActiveGen() string {
+	out, _ := run("/system/bin/iptables", "-w", "-S", "INPUT")
+	for _, gen := range []string{"_A", "_B"} {
+		if strings.Contains(out, "-j "+fwChain(gen, "INPUT")) {
+			return gen
+		}
+	}
+	return ""
+}
+
+// unhook removes every jump from a built-in chain to chain (the same jump may have been added more than once)
+func (t *ipt) unhook(table, from, chain string) {
+	if t.dry != nil {
+		return
+	}
+	for i := 0; i < 5; i++ {
+		if _, err := run(t.bin, "-w", "-t", table, "-D", from, "-j", chain); err != nil {
+			return
+		}
+	}
+}
+
+// fwTeardown unhooks and deletes the chain set gen
+func fwTeardown(t *ipt, gen string, v6 bool) {
+	t.unhook("filter", "INPUT", fwChain(gen, "INPUT"))
+	t.unhook("filter", "FORWARD", fwChain(gen, "FWD"))
+	parts := []string{"INPUT", "LAN", "WAN", "SYN", "FWD"}
+	for _, part := range parts {
+		t.quiet("-F", fwChain(gen, part))
+	}
+	for _, part := range parts {
+		t.quiet("-X", fwChain(gen, part))
+	}
+	if v6 {
+		return
+	}
+	t.unhook("nat", "PREROUTING", fwChain(gen, "PRE"))
+	for _, op := range []string{"-F", "-X"} {
+		for _, part := range []string{"PRE", "DNAT"} {
+			t.quiet("-t", "nat", op, fwChain(gen, part))
+		}
+	}
+}
+
 // fwApply applies the firewall from config; new rules are built in the other chain set before the entry is switched, so there is never an unprotected gap
 func fwApply(c *Config, force bool) error {
 	if os.Geteuid() != 0 {
 		return nil
 	}
 	lan, wan := fwZoneDevices()
+	var neigh map[string]string
+	if followsMAC(c.Firewall.Redirects) {
+		neigh = lanNeighbors(lan)
+	}
+	targets := redirectTargets(c.Firewall.Redirects, neigh)
 	cb, _ := json.Marshal(c.Firewall)
-	sig := fmt.Sprintf("%s|%v|%v", cb, lan, wan)
+	tb, _ := json.Marshal(targets)
+	sig := fmt.Sprintf("%s|%v|%v|%s", cb, lan, wan, tb)
 	fw.Lock()
 	defer fw.Unlock()
 	if sig == fw.sig && !force {
 		return nil
+	}
+	if fw.gen == "" {
+		fw.gen = fwActiveGen()
 	}
 	gen := "_A"
 	if fw.gen == "_A" {
@@ -318,35 +376,29 @@ func fwApply(c *Config, force bool) error {
 		t := &ipt{bin: bin}
 		fwBuild(t, c.Firewall, gen, lan, wan, v6)
 		t.do("-I", "INPUT", "1", "-j", fwChain(gen, "INPUT"))
+		if !v6 && fwBuildDNAT(t, c.Firewall, gen, wan, targets) {
+			t.do("-I", "FORWARD", "1", "-j", fwChain(gen, "FWD"))
+			t.do("-t", "nat", "-I", "PREROUTING", "1", "-j", fwChain(gen, "PRE"))
+		}
 		// Tear down the other set (and chains left behind by earlier processes)
 		for _, old := range []string{"_A", "_B"} {
-			if old == gen {
-				continue
-			}
-			for i := 0; i < 5; i++ {
-				if _, err := run(bin, "-w", "-D", "INPUT", "-j", fwChain(old, "INPUT")); err != nil {
-					break
-				}
-			}
-			for _, part := range []string{"INPUT", "LAN", "WAN", "SYN"} {
-				t.quiet("-F", fwChain(old, part))
-			}
-			for _, part := range []string{"INPUT", "LAN", "WAN", "SYN"} {
-				t.quiet("-X", fwChain(old, part))
+			if old != gen {
+				fwTeardown(t, old, v6)
 			}
 		}
 		errs = append(errs, t.errs...)
 	}
-	fw.gen, fw.sig, fw.errs = gen, sig, errs
+	fw.gen, fw.sig, fw.errs, fw.targets = gen, sig, errs, targets
 	if len(errs) > 0 {
 		log.Printf("firewall: %d rule(s) failed: %s", len(errs), strings.Join(errs, "; "))
 		return fmt.Errorf("%s", strings.Join(errs, "; "))
 	}
-	log.Printf("firewall: applied (lan: %s; wan: %s)", strings.Join(lan, ","), strings.Join(wan, ","))
+	log.Printf("firewall: applied (lan: %s; wan: %s; port forwards: %d)", strings.Join(lan, ","), strings.Join(wan, ","), len(targets))
 	return nil
 }
 
 // fwWatch catches up within 5 seconds after the uplink changes (Wi-Fi ↔ cellular, hotspot on/off, Type-C plug/unplug)
+// or a client followed by a port forward gets a new address
 func fwWatch() {
 	for range time.Tick(5 * time.Second) {
 		fwApply(getConfig(), false)
@@ -401,6 +453,14 @@ func validateFirewall(c *FirewallConfig) error {
 			return fmt.Errorf("rule %q: limit %q", r.Name, r.Limit)
 		}
 	}
+	if len(c.Redirects) > 0 && !zones["wan"] {
+		return fmt.Errorf("port forwards need the wan zone")
+	}
+	for _, r := range c.Redirects {
+		if err := validateRedirect(r); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -416,6 +476,11 @@ func hFirewall(w http.ResponseWriter, r *http.Request) {
 		for i := range in.Rules {
 			if in.Rules[i].ID == "" {
 				in.Rules[i].ID = newID("r")
+			}
+		}
+		for i := range in.Redirects {
+			if in.Redirects[i].ID == "" {
+				in.Redirects[i].ID = fmt.Sprintf("%s%d", newID("f"), i)
 			}
 		}
 		if err := validateFirewall(&in); err != nil {
@@ -437,7 +502,7 @@ func hFirewall(w http.ResponseWriter, r *http.Request) {
 	}
 	lan, wan := fwZoneDevices()
 	fw.Lock()
-	errs := fw.errs
+	errs, targets := fw.errs, fw.targets
 	fw.Unlock()
 	if lan == nil {
 		lan = []string{}
@@ -445,5 +510,9 @@ func hFirewall(w http.ResponseWriter, r *http.Request) {
 	if wan == nil {
 		wan = []string{}
 	}
-	ok(w, map[string]interface{}{"config": getConfig().Firewall, "devices": map[string][]string{"lan": lan, "wan": wan}, "errors": errs})
+	if targets == nil {
+		targets = map[string]string{}
+	}
+	ok(w, map[string]interface{}{"config": getConfig().Firewall, "devices": map[string][]string{"lan": lan, "wan": wan}, "errors": errs,
+		"clients": lanClients(lan), "targets": targets})
 }

@@ -23,19 +23,19 @@ type Client struct {
 }
 
 type Status struct {
-	Enabled      bool       `json:"enabled"`
-	Root         bool       `json:"root"` // whether rebornd runs as root
-	Mode         string     `json:"mode"` // root | vpn
-	Xray         ProcStatus `json:"xray"`
-	Smartdns     ProcStatus `json:"smartdns"`
-	APIface      string     `json:"apIface"`
-	APAddr       string     `json:"apAddr"`
-	UplinkIface  string     `json:"uplinkIface"`
-	UplinkAddr   string     `json:"uplinkAddr"`
-	ActiveNode   string     `json:"activeNode"`
-	RulesApplied bool       `json:"rulesApplied"`
-	Clients      []Client   `json:"clients"`
-	Ver          CoreVers   `json:"coreVers"`
+	Enabled      bool            `json:"enabled"`
+	Root         bool            `json:"root"`      // whether rebornd runs as root
+	Intercept    InterceptStatus `json:"intercept"` // how traffic gets into xray (intercept.go)
+	Xray         ProcStatus      `json:"xray"`
+	Smartdns     ProcStatus      `json:"smartdns"`
+	APIface      string          `json:"apIface"`
+	APAddr       string          `json:"apAddr"`
+	UplinkIface  string          `json:"uplinkIface"`
+	UplinkAddr   string          `json:"uplinkAddr"`
+	ActiveNode   string          `json:"activeNode"`
+	RulesApplied bool            `json:"rulesApplied"`
+	Clients      []Client        `json:"clients"`
+	Ver          CoreVers        `json:"coreVers"`
 }
 
 type CoreVers struct {
@@ -151,16 +151,15 @@ func getStatus() Status {
 	c := getConfig()
 	s := Status{Enabled: c.Enabled}
 	s.Root = isRoot()
-	if s.Root {
-		s.Mode = "root"
-	} else {
-		s.Mode = "vpn"
-	}
+	s.Intercept = interceptStatus(c)
 
 	supMu.Lock()
 	s.Xray = procStatus(xrayP, "")
 	s.Smartdns = procStatus(smartP, "")
-	ap := curAPIf
+	ap := ""
+	if curIC != nil {
+		ap = curIC.Iface()
+	}
 	supMu.Unlock()
 
 	if ap == "" {

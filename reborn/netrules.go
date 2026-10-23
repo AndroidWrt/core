@@ -107,6 +107,10 @@ func buildChain(t *ipt, c *Config, ap string, v6 bool) {
 	t.quiet("-t", "mangle", "-N", chainMain)
 	t.quiet("-t", "mangle", "-F", chainMain)
 
+	// Replies of connections opened from outside (port forwards to a hotspot client) go back out the way they came in;
+	// TPROXY would hand them to xray, which has no socket for them
+	t.do("-t", "mangle", "-A", chainMain, "-m", "conntrack", "--ctdir", "REPLY", "-j", "RETURN")
+
 	// Let LAN / reserved addresses through
 	lan := c.Rules.LanIPv4
 	if v6 {

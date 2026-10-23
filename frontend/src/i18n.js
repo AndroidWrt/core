@@ -14,6 +14,12 @@ export const pt = (ctx, s, opts) => {
   return i18n.exists(k) ? i18n.t(k, opts) : i18n.t(s, opts)
 }
 
+/** LuCI's String.prototype.format for translated strings: %d / %s / %h are replaced by args in order */
+export const printf = (s, ...args) => {
+  let i = 0
+  return String(s).replace(/%[dsh]/g, () => (i < args.length ? String(args[i++]) : ''))
+}
+
 export const LANGUAGES = languages
 
 const catalogs = import.meta.glob(['./locales/*.json', '!./locales/languages.json'])

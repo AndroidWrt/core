@@ -20,6 +20,8 @@ func registerAPI(mux *http.ServeMux) {
 	mux.HandleFunc("/api/system", hSystem)
 	mux.HandleFunc("/api/status", hStatus)
 	mux.HandleFunc("/api/sysinfo", hSysinfo)
+	mux.HandleFunc("/api/realtime", hRealtime)
+	mux.HandleFunc("/api/realtime/conntrack", hConntrack)
 	mux.HandleFunc("/api/config", hConfig)
 	mux.HandleFunc("/api/toggle", hToggle)
 	mux.HandleFunc("/api/apply", hApply)
@@ -110,6 +112,9 @@ func hConfig(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	in.Auth = getConfig().Auth // keep auth; it must not be overwritten via config
+	if !interModes[in.Intercept] {
+		in.Intercept = "auto"
+	}
 	if err := validateFirewall(&in.Firewall); err != nil {
 		failErr(w, 400, "bad_request", err)
 		return

@@ -399,6 +399,14 @@ func normalizeLists(c *Config) {
 		nz(&r.SrcIP)
 		nz(&r.ICMPType)
 	}
+	if c.Firewall.Redirects == nil {
+		c.Firewall.Redirects = []FwRedirect{}
+	}
+	for i := range c.Firewall.Redirects {
+		r := &c.Firewall.Redirects[i]
+		nz(&r.Proto)
+		nz(&r.SrcIP)
+	}
 	for i := range c.Subscriptions {
 		nz(&c.Subscriptions[i].Discard)
 		nz(&c.Subscriptions[i].Keep)

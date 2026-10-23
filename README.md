@@ -25,6 +25,7 @@ Core features:
 
 - 🖥️ **LuCI-style panel**: four menu groups (Status / Services / Network / System), reuses the official LuCI translations, 42 languages (including RTL)
 - 🧱 **Firewall**: OpenWrt-aligned zones (lan accept / wan reject) and traffic rules; blocks access from the public network to the panel, SSH and other local services by default
+- 🔀 **Port forwards**: open a port on the uplink to a hotspot client (DNAT, TCP/UDP, port ranges); a forward can follow a client by MAC address, since Android's hotspot has no static DHCP leases
 - 🔑 **SSH**: built-in SSH server (Dropbear-like behavior: interface binding, password/public key login, port forwarding), with SFTP / scp
 - 🗂️ **Config files**: everything lives under `etc/`; edit directly over SSH/SFTP and changes apply on save; one-click backup / restore / factory reset in the panel
 - 🌐 **Transparent proxy**: hotspot (SoftAP) client traffic is routed through Xray (TPROXY) with smart split routing, no per-device setup needed
@@ -32,6 +33,7 @@ Core features:
 - 🛡️ **SmartDNS**: separate domestic and overseas upstream groups, overseas queries over the proxy to avoid DNS poisoning, speed-tested fastest IP selection, caching
 - ⇄ **Node management**: VMess / VLESS / Trojan / Shadowsocks / SOCKS, import via share links and subscriptions
 - 🔌 **Type-C WAN/LAN**: the Type-C port can act as WAN (USB Ethernet adapter, DHCP/static/PPPoE) or LAN (USB tethering)
+- 📈 **Realtime graphs**: load, per-interface bandwidth and active connections, as in LuCI (sampled only while the page is open)
 - ↻ **Online updates**: one-click update of Xray / SmartDNS / Geo data
 - 🔐 **Authentication**: panel protected by username and password
 
@@ -42,7 +44,7 @@ Core features:
 | **Root transparent gateway** | iptables TPROXY + policy routing | Yes | Device + all hotspot clients (fully transparent) | ✅ Implemented |
 | **Rootless VPN** | Android VpnService + tun2socks | No | Device traffic; hotspot clients depending on Android version/OEM | 🚧 Planned |
 
-> Both modes **share the same proxy engine** (nodes / subscriptions / routing / SmartDNS / panel); only the layer that decides "how traffic gets into Xray" differs. In code this layer is a pluggable interception backend (see [DEV.md](./DEV.md)).
+> Both modes **share the same proxy engine** (nodes / subscriptions / routing / SmartDNS / panel); only the layer that decides "how traffic gets into Xray" differs. In code this layer is a pluggable interception backend (`reborn/intercept.go`, see [DEV.md](./DEV.md)); the VPN backend is a placeholder until the companion app exists.
 
 ## Supported devices
 
@@ -123,7 +125,7 @@ DEV.md      developer handover doc (architecture / build / troubleshooting / roa
 
 ## Status
 
-The web panel, authentication, SSH, backup/restore, and proxy/routing (tested end to end over socks) are all verified. **Real-client testing of the hotspot transparent proxy, Type-C WAN, and start on boot** are still outstanding; see "Current status" in [DEV.md](./DEV.md).
+The web panel, authentication, SSH, backup/restore, and proxy/routing (tested end to end over socks) are all verified. Port forwards and realtime graphs are unit-tested and were exercised through the panel on a Linux build, but have not yet run on the device. **Real-client testing of the hotspot transparent proxy and port forwards, Type-C WAN, and start on boot** are still outstanding; see "Current status" in [DEV.md](./DEV.md).
 
 ## Acknowledgements
 

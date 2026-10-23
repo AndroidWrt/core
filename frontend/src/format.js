@@ -20,6 +20,39 @@ export function fmtBytes(n, mf = 1024, pr = 2) {
   return (i ? val.toFixed(pr) + units[i] + (mf === 1024 ? 'i' : '') : val + ' ') + 'B'
 }
 
+/** LuCI '%1024.2m' without the unit: 1536 → "1.50 Ki"; values below the first step are rounded ("512 ") */
+export function fmtPrefix(n, mf = 1024, pr = 2) {
+  const units = ['', ' K', ' M', ' G', ' T', ' P', ' E']
+  let i = 0
+  let val = +n || 0
+  for (i = 0; i < units.length - 1 && val > mf; i++) val /= mf
+  return i ? val.toFixed(pr) + units[i] + (mf === 1024 ? 'i' : '') : Math.round(val) + ' '
+}
+
+/** Bandwidth as LuCI's realtime graph shows it: "1.50 Mibit/s (192.00 KiB/s)" */
+export const fmtRate = (bytesPerSec) => `${fmtPrefix(bytesPerSec * 8)}bit/s (${fmtPrefix(bytesPerSec)}B/s)`
+
+/**
+ * Axis scale from 0 with about four clean steps (1 / 2 / 5 × 10ⁿ). base 1024 steps through Ki / Mi / Gi first,
+ * so byte and bit ticks land on round binary values the way LuCI's graphs do.
+ */
+export function niceScale(max, { base = 1000, minTop = 0, integer = false } = {}) {
+  let m = Math.max(+max || 0, minTop)
+  if (!(m > 0)) m = 1
+  let k = 0
+  if (base > 1) while (k < 6 && m / base ** (k + 1) >= 1) k++
+  const div = base > 1 ? base ** k : 1
+  const raw = m / div / 4
+  const p = 10 ** Math.floor(Math.log10(raw))
+  const f = raw / p
+  let step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p
+  if (integer && div === 1) step = Math.max(1, Math.round(step))
+  const top = Math.ceil(m / div / step - 1e-9) * step
+  const ticks = []
+  for (let i = 0; i * step <= top + step / 2; i++) ticks.push(i * step * div)
+  return { top: top * div, ticks, div, prefix: ['', 'K', 'M', 'G', 'T', 'P', 'E'][k] + (k && base === 1024 ? 'i' : '') }
+}
+
 /** Load Average in the LuCI overview: two decimals, comma-separated */
 export function fmtLoad(load) {
   return (load || []).map((v) => (+v || 0).toFixed(2)).join(', ')

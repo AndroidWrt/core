@@ -6,27 +6,23 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/components/Layout.jsx:27 src/pages/Dashboard.jsx:103
+#: src/components/Layout.jsx:28 src/pages/Dashboard.jsx:103
 msgid "SmartDNS"
 msgstr ""
 
-#: src/components/Layout.jsx:31
+#: src/components/Layout.jsx:32
 msgid "Type-C / WAN"
 msgstr ""
 
-#: src/components/Layout.jsx:94 src/pages/Dashboard.jsx:45 src/pages/System.jsx:57
+#: src/components/Layout.jsx:96 src/pages/Dashboard.jsx:45 src/pages/System.jsx:57
 msgid "Root"
 msgstr ""
 
-#: src/components/Layout.jsx:94 src/pages/Dashboard.jsx:45
+#: src/components/Layout.jsx:96 src/pages/Dashboard.jsx:45
 msgid "No root"
 msgstr ""
 
-#: src/components/Layout.jsx:98
-msgid "Requires root, or VPN mode (in development)"
-msgstr ""
-
-#: src/components/Layout.jsx:98
+#: src/components/Layout.jsx:100
 msgid "Transparent proxy"
 msgstr ""
 
@@ -114,47 +110,55 @@ msgstr ""
 msgid "Failed to reset the configuration."
 msgstr ""
 
-#: src/messages.js:33
+#: src/messages.js:33 src/pages/Firewall.jsx:269 src/pages/Network.jsx:47
+msgid "Requires root"
+msgstr ""
+
+#: src/messages.js:34
+msgid "VPN mode (for devices without root) needs the AndroidWrt companion app, which is still in development."
+msgstr ""
+
+#: src/messages.js:35
 msgid "Unable to reach the device."
 msgstr ""
 
-#: src/messages.js:39
+#: src/messages.js:41
 msgid "Validation passed: {{iface}} will be configured as WAN using {{proto}}."
 msgstr ""
 
-#: src/messages.js:40
+#: src/messages.js:42
 msgid "Static WAN is up on {{iface}}."
 msgstr ""
 
-#: src/messages.js:41
+#: src/messages.js:43
 msgid "PPPoE dial-up started on {{iface}}."
 msgstr ""
 
-#: src/messages.js:42
+#: src/messages.js:44
 msgid "DHCP lease obtained on {{iface}}."
 msgstr ""
 
-#: src/messages.js:43
+#: src/messages.js:45
 msgid "{{component}} has been updated to {{version}}."
 msgstr ""
 
-#: src/messages.js:44
+#: src/messages.js:46
 msgid "{{nodes}} nodes updated, {{failed}} subscriptions failed."
 msgstr ""
 
-#: src/messages.js:45
+#: src/messages.js:47
 msgid "{{n}} nodes deleted."
 msgstr ""
 
-#: src/messages.js:46
+#: src/messages.js:48
 msgid "{{n}} rule lists updated, {{failed}} failed."
 msgstr ""
 
-#: src/messages.js:47
+#: src/messages.js:49
 msgid "The backup has been restored and the services restarted."
 msgstr ""
 
-#: src/messages.js:48
+#: src/messages.js:50
 msgid "All settings have been reset to defaults."
 msgstr ""
 
@@ -206,12 +210,16 @@ msgstr ""
 msgid "No node selected"
 msgstr ""
 
-#: src/pages/Firewall.jsx:123
+#: src/pages/Firewall.jsx:125
+msgid "Android hands out hotspot addresses without static leases, so a forward to a listed client follows its MAC address when its IP address changes."
+msgstr ""
+
+#: src/pages/Firewall.jsx:210
 msgid "Only traffic addressed to this device is filtered here; forwarding and NAT for hotspot clients are handled by Android tethering. Interfaces outside both zones, such as the IMS network used for SMS and VoLTE, are not filtered."
 msgstr ""
 
-#: src/pages/Firewall.jsx:157 src/pages/Network.jsx:47
-msgid "Requires root"
+#: src/pages/Firewall.jsx:236
+msgid "Forwards apply to connections arriving from the wan zone. There is no NAT loopback: from the hotspot side, connect to the internal address directly."
 msgstr ""
 
 #: src/pages/Hotspot.jsx:32
@@ -306,6 +314,10 @@ msgstr ""
 msgid "Validate"
 msgstr ""
 
+#: src/pages/Realtime.jsx:112
+msgid "Showing the %d connections with the most traffic out of %d."
+msgstr ""
+
 #: src/pages/Settings.jsx:46
 msgid "RUNNING"
 msgstr ""
@@ -358,7 +370,7 @@ msgstr ""
 msgid "Update"
 msgstr ""
 
-#: src/pages/Update.jsx:57 src/pages/proxy/RuleManage.jsx:194 src/pages/proxy/Subscribe.jsx:90 src/pages/proxy/Subscribe.jsx:108
+#: src/pages/Update.jsx:57 src/pages/proxy/RuleManage.jsx:194 src/pages/proxy/Subscribe.jsx:91 src/pages/proxy/Subscribe.jsx:109
 msgid "Updating…"
 msgstr ""
 
@@ -410,7 +422,7 @@ msgstr ""
 msgid "Use default node"
 msgstr ""
 
-#: src/pages/proxy/Basic.jsx:19 src/pages/proxy/Basic.jsx:91 src/pages/proxy/Basic.jsx:121 src/pages/proxy/Subscribe.jsx:38
+#: src/pages/proxy/Basic.jsx:19 src/pages/proxy/Basic.jsx:91 src/pages/proxy/Basic.jsx:121 src/pages/proxy/Subscribe.jsx:39
 msgid "Direct Connection"
 msgstr ""
 
@@ -606,7 +618,7 @@ msgstr ""
 msgid "{{n}} nodes imported."
 msgstr ""
 
-#: src/pages/proxy/NodeList.jsx:101 src/pages/proxy/Subscribe.jsx:100
+#: src/pages/proxy/NodeList.jsx:101 src/pages/proxy/Subscribe.jsx:101
 msgid "Nodes"
 msgstr ""
 
@@ -750,15 +762,15 @@ msgstr ""
 msgid "Geosite Update URL"
 msgstr ""
 
-#: src/pages/proxy/RuleManage.jsx:176 src/pages/proxy/Subscribe.jsx:41
+#: src/pages/proxy/RuleManage.jsx:176 src/pages/proxy/Subscribe.jsx:42
 msgid "Auto Update Mode"
 msgstr ""
 
-#: src/pages/proxy/RuleManage.jsx:178 src/pages/proxy/Subscribe.jsx:45 src/pages/proxy/Subscribe.jsx:95
+#: src/pages/proxy/RuleManage.jsx:178 src/pages/proxy/Subscribe.jsx:46 src/pages/proxy/Subscribe.jsx:96
 msgid "Every day"
 msgstr ""
 
-#: src/pages/proxy/RuleManage.jsx:181 src/pages/proxy/Subscribe.jsx:49
+#: src/pages/proxy/RuleManage.jsx:181 src/pages/proxy/Subscribe.jsx:50
 msgid "Update Time"
 msgstr ""
 
@@ -782,67 +794,67 @@ msgstr ""
 msgid "Rule status"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:22
+#: src/pages/proxy/Subscribe.jsx:23
 msgid "Subscribe Remark"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:23 src/pages/proxy/Subscribe.jsx:99
+#: src/pages/proxy/Subscribe.jsx:24 src/pages/proxy/Subscribe.jsx:100
 msgid "Subscribe URL"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:24
+#: src/pages/proxy/Subscribe.jsx:25
 msgid "Filter keyword Mode"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:27 src/pages/proxy/Subscribe.jsx:33
+#: src/pages/proxy/Subscribe.jsx:28 src/pages/proxy/Subscribe.jsx:34
 msgid "Discard List"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:28 src/pages/proxy/Subscribe.jsx:34
+#: src/pages/proxy/Subscribe.jsx:29 src/pages/proxy/Subscribe.jsx:35
 msgid "Keep List"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:29
+#: src/pages/proxy/Subscribe.jsx:30
 msgid "Discard List,But Keep List First"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:30
+#: src/pages/proxy/Subscribe.jsx:31
 msgid "Keep List,But Discard List First"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:35
+#: src/pages/proxy/Subscribe.jsx:36
 msgid "User-Agent"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:36
+#: src/pages/proxy/Subscribe.jsx:37
 msgid "Subscribe URL Access Method"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:44 src/pages/proxy/Subscribe.jsx:95
+#: src/pages/proxy/Subscribe.jsx:45 src/pages/proxy/Subscribe.jsx:96
 msgid "Loop Mode"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:48
+#: src/pages/proxy/Subscribe.jsx:49
 msgid "Update Interval(hour)"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:90
+#: src/pages/proxy/Subscribe.jsx:91
 msgid "Manual subscription All"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:91
+#: src/pages/proxy/Subscribe.jsx:92
 msgid "Delete All Subscribe Node"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:100
+#: src/pages/proxy/Subscribe.jsx:101
 msgid "Subscribe Info"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:106
+#: src/pages/proxy/Subscribe.jsx:107
 msgid "Delete the subscribed node"
 msgstr ""
 
-#: src/pages/proxy/Subscribe.jsx:108
+#: src/pages/proxy/Subscribe.jsx:109
 msgid "Manual subscription"
 msgstr ""
 

@@ -20,10 +20,10 @@ type Proc struct {
 }
 
 var (
-	supMu   sync.Mutex
-	xrayP   *Proc
-	smartP  *Proc
-	curAPIf string // AP interface the rules are currently applied to
+	supMu  sync.Mutex
+	xrayP  *Proc
+	smartP *Proc
+	curIC  Interceptor // backend whose interception is currently applied; nil when off
 )
 
 func xrayBin() string     { return filepath.Join(BinDir, "xray") }
@@ -155,24 +155,29 @@ func reconcile(c *Config) error {
 	ensureDirs()
 
 	stopAll := func() {
-		clearTproxy(curAPIf)
-		teardownRouting()
+		// Every backend clears up, not just the current one: this also removes leftovers of a previous rebornd
+		for _, b := range backends {
+			b.Clear()
+		}
 		stopProc(xrayP)
 		stopProc(smartP)
 		killStray(xrayBin())
 		killStray(smartdnsBin())
-		xrayP, smartP = nil, nil
-		curAPIf = ""
+		xrayP, smartP, curIC = nil, nil, nil
 	}
 	if !c.Enabled {
 		stopAll()
 		return nil
 	}
 
-	// Turning on: DNS first, then the proxy core, rules last. If any step fails, go back to "all off" and leave no rules pointing at a dead port
+	// Turning on: DNS first, then the proxy core, interception last. If any step fails, go back to "all off" and leave no rules pointing at a dead port
 	fail := func(err error) error {
 		stopAll()
 		return err
+	}
+	ic := pickInterceptor(c)
+	if err := ic.Available(); err != nil {
+		return fail(err)
 	}
 	if err := startSmartdns(c); err != nil {
 		return fail(err)
@@ -180,11 +185,13 @@ func reconcile(c *Config) error {
 	if err := startXray(c); err != nil {
 		return fail(err)
 	}
-	ap, err := applyTproxy(c)
-	if err != nil {
+	if curIC != nil && curIC != ic {
+		curIC.Clear()
+	}
+	if err := ic.Apply(c); err != nil {
 		return fail(err)
 	}
-	curAPIf = ap
+	curIC = ic
 	return nil
 }
 

@@ -12,7 +12,8 @@ import { ListBox } from './proxy/shared.jsx'
 import { errorText, resultText } from '../messages'
 import { pt } from '../i18n'
 
-// Mirrors LuCI "Network → Firewall": General Settings (zones) / Traffic Rules. Only handles traffic entering the device
+// Mirrors LuCI "Network → Firewall": General Settings (zones) / Port Forwards / Traffic Rules.
+// Traffic rules only handle traffic entering the device; port forwards DNAT wan traffic to a hotspot client
 const POLICIES = ['ACCEPT', 'REJECT', 'DROP']
 const PROTOS = ['tcp', 'udp', 'icmp', 'igmp', 'esp']
 
@@ -66,6 +67,76 @@ function RuleForm({ initial, onSave, onCancel }) {
   )
 }
 
+const CUSTOM = '__custom'
+const isMac = (s) => /^([0-9a-f]{2}[:-]){5}[0-9a-f]{2}$/i.test(s || '')
+
+/** Internal host: a client currently on the hotspot (followed by MAC address) or a custom IPv4 address */
+function HostSelect({ clients, ip, mac, onChange }) {
+  const { t } = useTranslation()
+  const [custom, setCustom] = useState(!mac && !!ip && !clients.some((c) => c.ip === ip))
+  const known = clients.some((c) => c.mac.toLowerCase() === (mac || '').toLowerCase())
+  const value = custom ? CUSTOM : (mac || '')
+  const pick = (v) => {
+    if (v === CUSTOM) { setCustom(true); onChange({ ip, mac: '' }); return }
+    setCustom(false)
+    const c = clients.find((x) => x.mac === v)
+    onChange(c ? { ip: c.ip, mac: c.mac } : { ip, mac: v })
+  }
+  return (
+    <div className="combo">
+      <select value={value} onChange={(e) => pick(e.target.value)}>
+        {!value && <option value="">—</option>}
+        {clients.map((c) => <option key={c.mac} value={c.mac}>{c.ip}{c.name ? ` (${c.name})` : ''} · {c.mac}</option>)}
+        {mac && !known && <option value={mac}>{ip || '?'} · {mac}</option>}
+        <option value={CUSTOM}>{t('-- custom --')}</option>
+      </select>
+      {custom && <input className="mono" value={ip} placeholder="192.168.43.10" onChange={(e) => onChange({ ip: e.target.value.trim(), mac: '' })} />}
+    </div>
+  )
+}
+
+function RedirectForm({ initial, clients, onSave, onCancel }) {
+  const { t } = useTranslation()
+  const [f, setF] = useState({ name: '', enabled: true, proto: ['tcp', 'udp'], srcIp: [], srcDport: '', destIp: '', destMac: '', destPort: '', ...initial })
+  const set = (k) => (v) => setF({ ...f, [k]: v })
+  const toggleProto = (p) => set('proto')(f.proto.includes(p) ? f.proto.filter((x) => x !== p) : [...f.proto, p])
+  const valid = f.proto.length > 0 && /^\d{1,5}([-:]\d{1,5})?$/.test(f.srcDport) && (f.destIp || isMac(f.destMac))
+  return (
+    <Section title={initial?.id ? t('Edit') : t('Add')}>
+      <Check label={t('Enable')} checked={f.enabled} onChange={set('enabled')} />
+      <Field label={t('Name')}><input value={f.name} onChange={(e) => set('name')(e.target.value)} placeholder={t('Unnamed forward')} /></Field>
+      <Field label={t('Protocol')}>
+        <div className="checks">
+          {['tcp', 'udp'].map((p) => (
+            <label key={p} className="check"><input type="checkbox" checked={f.proto.includes(p)} onChange={() => toggleProto(p)} /> {p.toUpperCase()}</label>
+          ))}
+        </div>
+      </Field>
+      <Field label={t('Source zone')}><div className="cbi-static"><ZoneBadge name="wan" /></div></Field>
+      <Field label={t('Source IP address')} desc={t('Only match incoming traffic from this IP or range.')}>
+        <ListBox rows={2} className="short" value={f.srcIp} onChange={set('srcIp')} placeholder={t('any')} />
+      </Field>
+      <Field label={t('External port')} desc={t('Match incoming traffic directed at the given destination port or port range on this host')}>
+        <input className="mono" value={f.srcDport} onChange={(e) => set('srcDport')(e.target.value.trim())} placeholder="8080 / 8000-8100" />
+      </Field>
+      <Field label={t('Internal zone')}><div className="cbi-static"><ZoneBadge name="lan" /></div></Field>
+      <Field label={t('Internal IP address')} desc={<>
+        {t('Redirect matched incoming traffic to the specified internal host')}
+        {f.destMac && <><br />{t('Android hands out hotspot addresses without static leases, so a forward to a listed client follows its MAC address when its IP address changes.')}</>}
+      </>}>
+        <HostSelect clients={clients} ip={f.destIp} mac={f.destMac} onChange={({ ip, mac }) => setF({ ...f, destIp: ip, destMac: mac })} />
+      </Field>
+      <Field label={t('Internal port')} desc={t('Redirect matched incoming traffic to the given port on the internal host')}>
+        <input className="mono" value={f.destPort} onChange={(e) => set('destPort')(e.target.value.trim())} placeholder={t('any')} />
+      </Field>
+      <Actions>
+        <button className="btn ghost" onClick={onCancel}>{t('Cancel')}</button>
+        <button className="btn" disabled={!valid} onClick={() => onSave({ ...f, name: f.name.trim() || t('Unnamed forward') })}>{t('Save')}</button>
+      </Actions>
+    </Section>
+  )
+}
+
 // "Match" summary of a rule: address family · protocol (ICMP type) · source → port
 const brief = (l) => (l.length > 2 ? `${l.slice(0, 2).join(', ')} +${l.length - 2}` : l.join(', '))
 function matchText(t, r) {
@@ -75,6 +146,11 @@ function matchText(t, r) {
   const src = (r.srcIp || []).length ? `${r.src} ${brief(r.srcIp)}` : r.src
   return `${fam} · ${proto}${icmp} · ${src}${r.destPort ? ` → :${r.destPort}` : ''}`
 }
+function fwdMatchText(r) {
+  const proto = (r.proto || []).map((p) => p.toUpperCase()).join('/')
+  const src = (r.srcIp || []).length ? `wan ${brief(r.srcIp)}` : 'wan'
+  return `IPv4 · ${proto} · ${src} → :${r.srcDport}`
+}
 
 export default function Firewall() {
   const { t } = useTranslation()
@@ -83,6 +159,8 @@ export default function Firewall() {
   const [d, setD] = useState(null)
   const [cfg, setCfg] = useState(null)
   const [editing, setEditing] = useState(null)
+  const [editingFwd, setEditingFwd] = useState(null)
+  const [tab, setTab] = useState('general')
   const load = () => api.firewall().then((x) => { setD(x); setCfg(x.config) }).catch((e) => toast(errorText(t, e), 'err'))
   useEffect(() => { load() }, [])
   if (!cfg) return <div className="muted">{t('Loading view…')}</div>
@@ -105,7 +183,16 @@ export default function Firewall() {
     save({ ...cfg, rules: list })
   }
 
+  const redirects = cfg.redirects || []
+  const setRedirects = (list) => setCfg({ ...cfg, redirects: list })
+  const saveRedirect = (r) => {
+    const list = r.id ? redirects.map((x) => (x.id === r.id ? r : x)) : [...redirects, r]
+    setEditingFwd(null)
+    save({ ...cfg, redirects: list })
+  }
+
   if (editing) return <RuleForm initial={editing} onSave={saveRule} onCancel={() => setEditing(null)} />
+  if (editingFwd) return <RedirectForm initial={editingFwd} clients={d.clients || []} onSave={saveRedirect} onCancel={() => setEditingFwd(null)} />
 
   const general = () => (
     <>
@@ -122,6 +209,31 @@ export default function Firewall() {
         ]} />
         <p className="cbi-desc">{t('Only traffic addressed to this device is filtered here; forwarding and NAT for hotspot clients are handled by Android tethering. Interfaces outside both zones, such as the IMS network used for SMS and VoLTE, are not filtered.')}</p>
         {d.errors?.length > 0 && <p className="cbi-desc err-text">{d.errors.join('; ')}</p>}
+      </Section>
+      <Actions><button className="btn" onClick={() => save()}>{t('Save & Apply')}</button></Actions>
+    </>
+  )
+
+  const forwards = () => (
+    <>
+      <Section title={t('Port Forwards')} sub={t('Port forwarding allows remote computers on the Internet to connect to a specific computer or service within the private LAN.')}
+        extra={<button className="btn sm" onClick={() => setEditingFwd({})}>{t('Add')}</button>}>
+        <Table rows={redirects} rowKey={(r) => r.id || r.name} empty={t('No entries available')} cols={[
+          { title: t('Name'), render: (r) => <b>{r.name}</b> },
+          { title: t('Match'), render: (r) => <span className="muted small">{fwdMatchText(r)}</span> },
+          { title: t('Internal IP address'), mono: true, render: (r) => {
+            const ip = d.targets?.[r.id] || r.destIp || '?'
+            return <>{ip}{r.destPort ? `:${r.destPort}` : ''}{r.destMac && <span className="muted small"> · {r.destMac}</span>}</>
+          } },
+          { title: t('Enable'), render: (r) => (
+            <label className="switch sm"><input type="checkbox" checked={!!r.enabled} onChange={(e) => setRedirects(redirects.map((x) => (x === r ? { ...x, enabled: e.target.checked } : x)))} /><span className="slider" /></label>) },
+          { title: '', end: true, render: (r) => (
+            <span className="row-actions">
+              <button className="btn ghost sm" onClick={() => setEditingFwd(r)}>{t('Edit')}</button>
+              <button className="btn ghost sm" onClick={() => setRedirects(redirects.filter((x) => x !== r))}>{t('Delete')}</button>
+            </span>) },
+        ]} />
+        <p className="cbi-desc">{t('Forwards apply to connections arriving from the wan zone. There is no NAT loopback: from the hotspot side, connect to the internal address directly.')}</p>
       </Section>
       <Actions><button className="btn" onClick={() => save()}>{t('Save & Apply')}</button></Actions>
     </>
@@ -155,8 +267,9 @@ export default function Firewall() {
 
   return (
     <RootGate root={status?.root} label={t('Requires root')}>
-      <Tabs tabs={[
+      <Tabs initial={tab} onChange={setTab} tabs={[
         { id: 'general', title: t('General Settings'), render: general },
+        { id: 'forwards', title: t('Port Forwards'), render: forwards },
         { id: 'rules', title: t('Traffic Rules'), render: traffic },
       ]} />
     </RootGate>

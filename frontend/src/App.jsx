@@ -6,6 +6,7 @@ import Login from './pages/Login.jsx'
 import Overview from './pages/Dashboard.jsx'
 import Routing from './pages/Routes.jsx'
 import SystemLog from './pages/Logs.jsx'
+import Realtime from './pages/Realtime.jsx'
 import ProxyApp from './pages/proxy/ProxyApp.jsx'
 import ProxyBasic from './pages/proxy/Basic.jsx'
 import NodeList from './pages/proxy/NodeList.jsx'
@@ -73,6 +74,7 @@ export default function App() {
               <Route path="/" element={<Overview />} />
               <Route path="/status/routes" element={<Routing />} />
               <Route path="/status/syslog" element={<SystemLog />} />
+              <Route path="/status/realtime" element={<Realtime />} />
               <Route path="/services/proxy" element={<ProxyApp />}>
                 <Route index element={<Navigate to="basic" replace />} />
                 <Route path="basic" element={<ProxyBasic />} />
