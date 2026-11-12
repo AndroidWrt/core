@@ -1,0 +1,1520 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Project-Id-Version: AndroidWrt\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/components/Layout.jsx:35 src/pages/status/Overview.jsx:162
+msgid "SmartDNS"
+msgstr "SmartDNS"
+
+#: src/components/Layout.jsx:42
+msgid "SMS Messages"
+msgstr "SMS メッセージ"
+
+#: src/components/Layout.jsx:43
+msgid "Type-C / WAN"
+msgstr "Type-C / WAN"
+
+#: src/components/Layout.jsx:112 src/pages/status/Overview.jsx:100 src/pages/system/System.jsx:60
+msgid "Root"
+msgstr "Root"
+
+#: src/components/Layout.jsx:112 src/pages/status/Overview.jsx:100
+msgid "No root"
+msgstr "Root なし"
+
+#: src/components/Layout.jsx:116
+msgid "Transparent proxy"
+msgstr "透過プロキシ"
+
+#: src/lib/messages.js:12
+msgid "The old password is incorrect."
+msgstr "現在のパスワードが正しくありません。"
+
+#: src/lib/messages.js:13
+msgid "Invalid request."
+msgstr "無効なリクエストです。"
+
+#: src/lib/messages.js:14
+msgid "Failed to save the configuration."
+msgstr "設定の保存に失敗しました。"
+
+#: src/lib/messages.js:15
+msgid "Failed to apply the configuration."
+msgstr "設定の適用に失敗しました。"
+
+#: src/lib/messages.js:16
+msgid "Failed to download the subscription."
+msgstr "サブスクリプションのダウンロードに失敗しました。"
+
+#: src/lib/messages.js:17
+msgid "No valid nodes were found."
+msgstr "有効なノードが見つかりませんでした。"
+
+#: src/lib/messages.js:18
+msgid "Unknown log."
+msgstr "不明なログです。"
+
+#: src/lib/messages.js:19
+msgid "Unknown component."
+msgstr "不明なコンポーネントです。"
+
+#: src/lib/messages.js:20
+msgid "Update failed."
+msgstr "更新に失敗しました。"
+
+#: src/lib/messages.js:21
+msgid "No USB network adapter detected. Plug in a Type-C Ethernet adapter and switch the port to WAN (host) mode first."
+msgstr "USB ネットワークアダプターが検出されません。Type-C イーサネットアダプターを接続し、ポートを WAN（ホスト）モードに切り替えてください。"
+
+#: src/lib/messages.js:22
+msgid "An IPv4 address is required for the static address protocol."
+msgstr "静的アドレスプロトコルには IPv4 アドレスが必要です。"
+
+#: src/lib/messages.js:23
+msgid "Failed to set the IP address."
+msgstr "IP アドレスの設定に失敗しました。"
+
+#: src/lib/messages.js:24
+msgid "A PAP/CHAP username is required for PPPoE."
+msgstr "PPPoE には PAP/CHAP ユーザー名が必要です。"
+
+#: src/lib/messages.js:25
+msgid "The DHCP client failed."
+msgstr "DHCP クライアントが失敗しました。"
+
+#: src/lib/messages.js:26
+msgid "No DHCP client is available. Use a static address, or install the udhcpc package."
+msgstr "利用可能な DHCP クライアントがありません。静的アドレスを使用するか、udhcpc パッケージをインストールしてください。"
+
+#: src/lib/messages.js:27
+msgid "pppd failed to start; the rp-pppoe plugin may be missing."
+msgstr "pppd を起動できませんでした。rp-pppoe プラグインが不足している可能性があります。"
+
+#: src/lib/messages.js:28
+msgid "Failed to switch the Type-C data role."
+msgstr "Type-C データロールの切り替えに失敗しました。"
+
+#: src/lib/messages.js:29
+msgid "This Android build cannot switch the role of its Ethernet port: it is always WAN."
+msgstr "この Android ビルドでは Ethernet ポートの役割を切り替えられません。常に WAN です。"
+
+#: src/lib/messages.js:30
+msgid "No Ethernet port found."
+msgstr "Ethernet ポートが見つかりません。"
+
+#: src/lib/messages.js:31
+msgid "Failed to set an Android system property."
+msgstr "Android のシステムプロパティを設定できませんでした。"
+
+#: src/lib/messages.js:32
+msgid "Failed to bring the interface down or up."
+msgstr "インターフェースの停止または起動に失敗しました。"
+
+#: src/lib/messages.js:33
+msgid "The SSH service failed to start."
+msgstr "SSH サービスの起動に失敗しました。"
+
+#: src/lib/messages.js:37
+msgid "Failed to create the backup archive."
+msgstr "バックアップアーカイブを作成できませんでした。"
+
+#: src/lib/messages.js:38
+msgid "Failed to restore the backup."
+msgstr "バックアップの復元に失敗しました。"
+
+#: src/lib/messages.js:39
+msgid "Failed to reset the configuration."
+msgstr "設定のリセットに失敗しました。"
+
+#: src/lib/messages.js:40
+msgid "Requires root"
+msgstr "Root 権限が必要です"
+
+#: src/lib/messages.js:41
+msgid "VPN mode (for devices without root) needs the AndroidWrt companion app, which is still in development."
+msgstr "VPN モード（Root 権限のない端末向け）には AndroidWrt コンパニオンアプリが必要ですが、現在開発中です。"
+
+#: src/lib/messages.js:42
+msgid "Needs the AndroidWrt Lite app, which is not installed."
+msgstr "AndroidWrt Lite アプリが必要ですが、インストールされていません。"
+
+#: src/lib/messages.js:43
+msgid "The AndroidWrt Lite app did not answer."
+msgstr "AndroidWrt Lite アプリが応答しませんでした。"
+
+#: src/lib/messages.js:44
+msgid "Short messages are turned off in the settings."
+msgstr "SMS は設定でオフになっています。"
+
+#: src/lib/messages.js:45
+msgid "The AndroidWrt Lite app could not be given the SMS permissions."
+msgstr "AndroidWrt Lite アプリに SMS の権限を付与できませんでした。"
+
+#: src/lib/messages.js:46
+msgid "This device’s Android build has SMS turned off, and AndroidWrt could not turn it on."
+msgstr "このデバイスの Android では SMS が無効になっており、AndroidWrt は有効にできませんでした。"
+
+#: src/lib/messages.js:47
+msgid "This AndroidWrt Lite build lacks frida-inject, which the fix needs. Update the app."
+msgstr "この AndroidWrt Lite には修正に必要な frida-inject が含まれていません。アプリを更新してください。"
+
+#: src/lib/messages.js:48
+msgid "AndroidWrt could not get into the Android system process."
+msgstr "AndroidWrt が Android のシステムプロセスに入れませんでした。"
+
+#: src/lib/messages.js:49
+msgid "The fix does not fit this Android build."
+msgstr "この修正はこの Android ビルドに対応していません。"
+
+#: src/lib/messages.js:50
+msgid "This Android version does not let the hotspot be configured this way."
+msgstr "この Android バージョンでは、この方法でホットスポットを設定できません。"
+
+#: src/lib/messages.js:51
+msgid "This device cannot run 2.4 GHz and 5 GHz at the same time."
+msgstr "この端末は 2.4 GHz と 5 GHz を同時に使えません。"
+
+#: src/lib/messages.js:52
+msgid "The password must be 8 to 63 characters long."
+msgstr "パスワードは 8〜63 文字にしてください。"
+
+#: src/lib/messages.js:53
+msgid "This device reports no battery."
+msgstr "このデバイスはバッテリーを報告していません。"
+
+#: src/lib/messages.js:54
+msgid "No cellular modem was found."
+msgstr "セルラーモデムが見つかりません。"
+
+#: src/lib/messages.js:55
+msgid "The SIM card is not ready."
+msgstr "SIM カードの準備ができていません。"
+
+#: src/lib/messages.js:56
+msgid "The kernel does not expose the connection tracking table."
+msgstr "カーネルが接続追跡テーブルを公開していません。"
+
+#: src/lib/messages.js:57
+msgid "This tool is not available on this device."
+msgstr "このツールはこのデバイスでは利用できません。"
+
+#: src/lib/messages.js:58
+msgid "Not supported on this device."
+msgstr "このデバイスではサポートされていません。"
+
+#: src/lib/messages.js:59
+msgid "The reboot command failed."
+msgstr "再起動コマンドが失敗しました。"
+
+#: src/lib/messages.js:60
+msgid "The crontab has invalid lines."
+msgstr "crontab に無効な行があります。"
+
+#: src/lib/messages.js:61
+msgid "No update source is configured yet."
+msgstr "更新元がまだ設定されていません。"
+
+#: src/lib/messages.js:62
+msgid "The installed version is already the latest."
+msgstr "インストール済みのバージョンは最新です。"
+
+#: src/lib/messages.js:63
+msgid "An update is already running."
+msgstr "更新はすでに実行中です。"
+
+#: src/lib/messages.js:64
+msgid "Unable to reach the device."
+msgstr "デバイスに接続できません。"
+
+#: src/lib/messages.js:70
+msgid "Validation passed: {{iface}} will be configured as WAN using {{proto}}."
+msgstr "検証に成功しました：{{iface}} を {{proto}} で WAN として設定します。"
+
+#: src/lib/messages.js:71
+msgid "Static WAN is up on {{iface}}."
+msgstr "{{iface}} で静的 WAN が有効になりました。"
+
+#: src/lib/messages.js:72
+msgid "PPPoE dial-up started on {{iface}}."
+msgstr "{{iface}} で PPPoE 接続を開始しました。"
+
+#: src/lib/messages.js:73
+msgid "DHCP lease obtained on {{iface}}."
+msgstr "{{iface}} で DHCP リースを取得しました。"
+
+#: src/lib/messages.js:74
+msgid "{{component}} has been updated to {{version}}."
+msgstr "{{component}} を {{version}} に更新しました。"
+
+#: src/lib/messages.js:75
+msgid "{{nodes}} nodes updated, {{failed}} subscriptions failed."
+msgstr "{{nodes}} 個のノードを更新しました（失敗した購読: {{failed}} 件）。"
+
+#: src/lib/messages.js:76
+msgid "{{n}} nodes deleted."
+msgstr "{{n}} 個のノードを削除しました。"
+
+#: src/lib/messages.js:77
+msgid "{{n}} rule lists updated, {{failed}} failed."
+msgstr "{{n}} 個のルールリストを更新しました（失敗: {{failed}} 件）。"
+
+#: src/lib/messages.js:78
+msgid "The backup has been restored and the services restarted."
+msgstr "バックアップを復元し、サービスを再起動しました。"
+
+#: src/lib/messages.js:79
+msgid "All settings have been reset to defaults."
+msgstr "すべての設定を初期値にリセットしました。"
+
+#: src/lib/messages.js:81
+msgid "Configuration changes applied. The hotspot was restarted, so clients reconnect."
+msgstr "設定の変更を適用しました。ホットスポットを再起動したため、クライアントは再接続します。"
+
+#: src/lib/messages.js:82
+msgid "Configuration saved. Turn the hotspot off and on again to apply it."
+msgstr "設定を保存しました。反映するにはホットスポットをオフにしてから再度オンにしてください。"
+
+#: src/lib/messages.js:83
+msgid "Installing {{version}}. AndroidWrt restarts when the update is in place."
+msgstr "{{version}} をインストールしています。更新が完了すると AndroidWrt が再起動します。"
+
+#: src/pages/Login.jsx:43
+msgid "Default credentials: admin / admin. Change them under System → Administration."
+msgstr "初期アカウント：admin / admin。「システム → 管理」で変更してください。"
+
+#: src/pages/network/Cellular.jsx:32
+msgid "Excellent"
+msgstr "非常に良い"
+
+#: src/pages/network/Cellular.jsx:33
+msgid "Good"
+msgstr "良い"
+
+#: src/pages/network/Cellular.jsx:34
+msgid "Fair"
+msgstr "普通"
+
+#: src/pages/network/Cellular.jsx:35
+msgid "Poor"
+msgstr "悪い"
+
+#: src/pages/network/Cellular.jsx:55 src/pages/network/Cellular.jsx:55
+msgid "Ready"
+msgstr "準備完了"
+
+#: src/pages/network/Cellular.jsx:55 src/pages/network/Cellular.jsx:115 src/pages/network/Cellular.jsx:227 src/pages/network/Cellular.jsx:353
+msgid "No SIM card"
+msgstr "SIM カードなし"
+
+#: src/pages/network/Cellular.jsx:55
+msgid "PIN required"
+msgstr "PIN が必要"
+
+#: src/pages/network/Cellular.jsx:56
+msgid "PUK required"
+msgstr "PUK が必要"
+
+#: src/pages/network/Cellular.jsx:56
+msgid "Network locked"
+msgstr "ネットワークロック"
+
+#: src/pages/network/Cellular.jsx:56 src/pages/network/Cellular.jsx:58
+msgid "Not ready"
+msgstr "準備中"
+
+#: src/pages/network/Cellular.jsx:57
+msgid "Card error"
+msgstr "カードエラー"
+
+#: src/pages/network/Cellular.jsx:57
+msgid "Card restricted"
+msgstr "カード制限"
+
+#: src/pages/network/Cellular.jsx:60 src/pages/network/Cellular.jsx:110
+msgid "SIM {{n}}"
+msgstr "SIM {{n}}"
+
+#: src/pages/network/Cellular.jsx:78
+msgid "Roaming"
+msgstr "ローミング"
+
+#: src/pages/network/Cellular.jsx:96
+msgid "Traffic of the cellular interfaces since boot."
+msgstr "起動以降のセルラーインターフェースの通信量。"
+
+#: src/pages/network/Cellular.jsx:113
+msgid "Data SIM"
+msgstr "データ通信 SIM"
+
+#: src/pages/network/Cellular.jsx:119
+msgid "Network name"
+msgstr "ネットワーク名"
+
+#: src/pages/network/Cellular.jsx:126
+msgid "Data roaming"
+msgstr "データローミング"
+
+#: src/pages/network/Cellular.jsx:126
+msgid "Use mobile data while roaming. Your carrier may charge for it."
+msgstr "ローミング中もモバイルデータを使います。通信事業者から料金が発生する場合があります。"
+
+#: src/pages/network/Cellular.jsx:129
+msgid "Use for mobile data"
+msgstr "モバイルデータに使用"
+
+#: src/pages/network/Cellular.jsx:148
+msgid "SIM card"
+msgstr "SIM カード"
+
+#: src/pages/network/Cellular.jsx:180
+msgid "APN type"
+msgstr "APN タイプ"
+
+#: src/pages/network/Cellular.jsx:180
+msgid "Comma-separated, for example default,supl,mms"
+msgstr "カンマ区切り。例：default,supl,mms"
+
+#: src/pages/network/Cellular.jsx:182
+msgid "Roaming protocol"
+msgstr "ローミングプロトコル"
+
+#: src/pages/network/Cellular.jsx:189
+msgid "MMS proxy"
+msgstr "MMS プロキシ"
+
+#: src/pages/network/Cellular.jsx:190
+msgid "MMS port"
+msgstr "MMS ポート"
+
+#: src/pages/network/Cellular.jsx:192
+msgid "MVNO type"
+msgstr "MVNO タイプ"
+
+#: src/pages/network/Cellular.jsx:193
+msgid "MVNO value"
+msgstr "MVNO の値"
+
+#: src/pages/network/Cellular.jsx:225
+msgid "The selected APN carries mobile data."
+msgstr "選択した APN でモバイルデータ通信を行います。"
+
+#: src/pages/network/Cellular.jsx:254
+msgid "The APNs you added or changed for this SIM are removed and the carrier’s defaults restored."
+msgstr "この SIM で追加・変更した APN を削除し、通信事業者の既定値に戻します。"
+
+#: src/pages/network/Cellular.jsx:278
+msgid "Mobile data turned off"
+msgstr "モバイルデータ停止中"
+
+#: src/pages/network/Cellular.jsx:279
+msgid "Limit reached"
+msgstr "上限に到達"
+
+#: src/pages/network/Cellular.jsx:307
+msgid "Billing cycle"
+msgstr "請求期間"
+
+#: src/pages/network/Cellular.jsx:310
+msgid "Mobile data was turned off because the limit was reached. It comes back on at the start of the next cycle, or when the limit is raised."
+msgstr "上限に達したため、モバイルデータを停止しました。次の期間の開始時、または上限を引き上げると再開します。"
+
+#: src/pages/network/Cellular.jsx:311
+msgid "Turn mobile data back on"
+msgstr "モバイルデータを再開"
+
+#: src/pages/network/Cellular.jsx:315
+msgid "Data Plan"
+msgstr "データプラン"
+
+#: src/pages/network/Cellular.jsx:315
+msgid "Warnings appear here, in the system log and as a notification on the device."
+msgstr "警告はここ、システムログ、端末の通知に表示されます。"
+
+#: src/pages/network/Cellular.jsx:316
+msgid "Data limit per cycle"
+msgstr "期間あたりの上限"
+
+#: src/pages/network/Cellular.jsx:316
+msgid "Leave empty for no limit."
+msgstr "空欄にすると無制限です。"
+
+#: src/pages/network/Cellular.jsx:324
+msgid "Warn at"
+msgstr "警告のしきい値"
+
+#: src/pages/network/Cellular.jsx:324
+msgid "Percent of the limit; 0 turns the warning off."
+msgstr "上限に対する割合。0 で警告をオフにします。"
+
+#: src/pages/network/Cellular.jsx:327
+msgid "Cycle starts on"
+msgstr "期間の開始日"
+
+#: src/pages/network/Cellular.jsx:327
+msgid "Days past the end of a month count as its last day."
+msgstr "月末を超える日はその月の最終日として扱います。"
+
+#: src/pages/network/Cellular.jsx:329
+msgid "Day {{n}}"
+msgstr "{{n}} 日"
+
+#: src/pages/network/Cellular.jsx:332
+msgid "Turn off mobile data at the limit"
+msgstr "上限でモバイルデータを停止"
+
+#: src/pages/network/Cellular.jsx:332
+msgid "Mobile data comes back on at the start of the next cycle."
+msgstr "次の期間の開始時にモバイルデータを再開します。"
+
+#: src/pages/network/Cellular.jsx:336
+msgid "Correct the counter"
+msgstr "使用量の補正"
+
+#: src/pages/network/Cellular.jsx:337
+msgid "AndroidWrt counts the traffic of the cellular interfaces itself. When the carrier’s figure differs, enter it here."
+msgstr "AndroidWrt はモバイル回線インターフェースの通信量を自分で数えています。通信事業者の数値と異なる場合はここに入力してください。"
+
+#: src/pages/network/Cellular.jsx:338
+msgid "Used in this cycle"
+msgstr "今期の使用量"
+
+#: src/pages/network/Cellular.jsx:342
+msgid "Set"
+msgstr "設定"
+
+#: src/pages/network/Cellular.jsx:352 src/pages/network/Cellular.jsx:353 src/pages/network/Cellular.jsx:386
+msgid "Data Usage"
+msgstr "データ使用量"
+
+#: src/pages/network/Cellular.jsx:384
+msgid "SIM Cards"
+msgstr "SIM カード"
+
+#: src/pages/network/Diagnostics.jsx:30
+msgid "DNS server (optional)"
+msgstr "DNS サーバー（任意）"
+
+#: src/pages/network/Diagnostics.jsx:52
+msgid "Check the connection and name resolution to other hosts from this device."
+msgstr "このデバイスから他のホストへの接続と名前解決を確認します。"
+
+#: src/pages/network/Firewall.jsx:128
+msgid "Android hands out hotspot addresses without static leases, so a forward to a listed client follows its MAC address when its IP address changes."
+msgstr "Android のホットスポットは静的リースなしでアドレスを割り当てるため、一覧から選んだクライアントへの転送は、IP アドレスが変わっても MAC アドレスで追従します。"
+
+#: src/pages/network/Firewall.jsx:213
+msgid "Only traffic addressed to this device is filtered here; forwarding and NAT for hotspot clients are handled by Android tethering. Interfaces outside both zones, such as the IMS network used for SMS and VoLTE, are not filtered."
+msgstr "ここではこのデバイス宛てのトラフィックのみをフィルタリングします。ホットスポットのクライアントの転送と NAT は Android のテザリングが処理します。どちらのゾーンにも属さないインターフェース（SMS や VoLTE で使われる IMS ネットワークなど）はフィルタリングされません。"
+
+#: src/pages/network/Firewall.jsx:239
+msgid "Forwards apply to connections arriving from the wan zone. There is no NAT loopback: from the hotspot side, connect to the internal address directly."
+msgstr "転送は wan ゾーンから到着した接続に適用されます。NAT ループバックはないため、ホットスポット側からは内部アドレスに直接接続してください。"
+
+#: src/pages/network/Hotspot.jsx:33
+msgid "2.4 GHz and 5 GHz at the same time"
+msgstr "2.4 GHz と 5 GHz を同時に使用"
+
+#: src/pages/network/Hotspot.jsx:61
+msgid "This device runs the hotspot on one band at a time."
+msgstr "この端末のアクセスポイントは一度に 1 つの帯域しか使えません。"
+
+#: src/pages/network/Hotspot.jsx:74
+msgid "Both bands share the network name and the password: Android cannot set them per band."
+msgstr "2 つの帯域でネットワーク名とパスワードは共通です。Android では帯域ごとに設定できません。"
+
+#: src/pages/network/Hotspot.jsx:82
+msgid "Maximum number of clients"
+msgstr "最大クライアント数"
+
+#: src/pages/network/Hotspot.jsx:85
+msgid "Turn off when idle"
+msgstr "アイドル時にオフ"
+
+#: src/pages/network/Hotspot.jsx:85
+msgid "Android turns the hotspot off after a while without connected clients."
+msgstr "接続中のクライアントがない状態がしばらく続くと、Android はホットスポットをオフにします。"
+
+#: src/pages/network/Hotspot.jsx:90
+msgid "Changing the ESSID, encryption or band restarts the hotspot, so connected clients drop and reconnect."
+msgstr "ESSID、暗号化、帯域を変更するとホットスポットが再起動し、接続中のクライアントは切断されて再接続します。"
+
+#: src/pages/network/Hotspot.jsx:140
+msgid "Block"
+msgstr "ブロック"
+
+#: src/pages/network/Interfaces.jsx:16 src/pages/network/TypeC.jsx:72
+msgid "USB Ethernet Adapter"
+msgstr "USB イーサネットアダプター"
+
+#: src/pages/network/Interfaces.jsx:21
+msgid "Loopback"
+msgstr "ループバック"
+
+#: src/pages/network/Interfaces.jsx:43
+msgid "Live view of all physical and virtual network interfaces. A Type-C Ethernet adapter appears here as eth* or usb* once plugged in."
+msgstr "すべての物理・仮想ネットワークインターフェースをリアルタイムで表示します。Type-C イーサネットアダプターを接続すると eth* または usb* として表示されます。"
+
+#: src/pages/network/Sms.jsx:38
+msgid "The AndroidWrt Lite app could not send it."
+msgstr "AndroidWrt Lite アプリが送信できませんでした。"
+
+#: src/pages/network/Sms.jsx:39
+msgid "The modem did not report a result."
+msgstr "モデムから結果が返されませんでした。"
+
+#: src/pages/network/Sms.jsx:40
+msgid "The radio is off."
+msgstr "無線がオフです。"
+
+#: src/pages/network/Sms.jsx:41
+msgid "No cellular service."
+msgstr "モバイルネットワークのサービスがありません。"
+
+#: src/pages/network/Sms.jsx:42
+msgid "Android’s limit on sent messages was reached."
+msgstr "Android の SMS 送信数の上限に達しました。"
+
+#: src/pages/network/Sms.jsx:43
+msgid "Blocked by fixed dialing numbers."
+msgstr "発信番号制限によりブロックされました。"
+
+#: src/pages/network/Sms.jsx:44 src/pages/network/Sms.jsx:45
+msgid "Sending to short codes is not allowed."
+msgstr "短縮番号への送信は許可されていません。"
+
+#: src/pages/network/Sms.jsx:47
+msgid "Sending failed (error {{code}})."
+msgstr "送信に失敗しました（エラー {{code}}）。"
+
+#: src/pages/network/Sms.jsx:69
+msgid "Short messages are turned off in the settings below."
+msgstr "SMS は下の設定でオフになっています。"
+
+#: src/pages/network/Sms.jsx:73
+msgid "Checking this device’s SMS support…"
+msgstr "このデバイスの SMS 対応を確認しています…"
+
+#: src/pages/network/Sms.jsx:91
+msgid "Sending…"
+msgstr "送信中…"
+
+#: src/pages/network/Sms.jsx:92
+msgid "Sent"
+msgstr "送信済み"
+
+#: src/pages/network/Sms.jsx:115 src/pages/network/Sms.jsx:116
+msgid "Phone number"
+msgstr "電話番号"
+
+#: src/pages/network/Sms.jsx:118 src/pages/network/Sms.jsx:118
+msgid "Message"
+msgstr "メッセージ"
+
+#: src/pages/network/Sms.jsx:123
+msgid "Send"
+msgstr "送信"
+
+#: src/pages/network/Sms.jsx:177
+msgid "Conversations"
+msgstr "スレッド"
+
+#: src/pages/network/Sms.jsx:179 src/pages/network/Sms.jsx:211
+msgid "New message"
+msgstr "新規メッセージ"
+
+#: src/pages/network/Sms.jsx:183
+msgid "No messages"
+msgstr "メッセージはありません"
+
+#: src/pages/network/Sms.jsx:210
+msgid "Back"
+msgstr "戻る"
+
+#: src/pages/network/Sms.jsx:211
+msgid "Messages"
+msgstr "メッセージ"
+
+#: src/pages/network/Sms.jsx:215 src/pages/network/Sms.jsx:248
+msgid "Delete conversation"
+msgstr "スレッドを削除"
+
+#: src/pages/network/Sms.jsx:220
+msgid "Choose a conversation, or start a new message."
+msgstr "スレッドを選ぶか、新しいメッセージを作成してください。"
+
+#: src/pages/network/Sms.jsx:231
+msgid "Handle short messages"
+msgstr "SMS を扱う"
+
+#: src/pages/network/Sms.jsx:233
+msgid "This device’s Android build has SMS turned off. AndroidWrt turns it on in the running phone service after every boot, without restarting it. Messages that arrive before that, in the first minute or so after a boot, are lost."
+msgstr "このデバイスの Android では SMS が無効になっています。AndroidWrt は起動のたびに、動作中の電話サービスの中で再起動せずに有効にします。それまで（起動後およそ 1 分以内）に届いたメッセージは失われます。"
+
+#: src/pages/network/Sms.jsx:234
+msgid "Gives the AndroidWrt Lite app the SMS permissions and keeps the messages here."
+msgstr "AndroidWrt Lite アプリに SMS の権限を与え、メッセージをここに保存します。"
+
+#: src/pages/network/Sms.jsx:238
+msgid "A test message was handed to the device. If reception works, it appears in a few seconds."
+msgstr "テストメッセージをデバイスに渡しました。受信が機能していれば、数秒で表示されます。"
+
+#: src/pages/network/Sms.jsx:239
+msgid "Test reception"
+msgstr "受信テスト"
+
+#: src/pages/network/Sms.jsx:243
+msgid "The test puts a message from “AndroidWrt” into the device’s own incoming path. It never leaves the device; a messaging app on the device may show it too."
+msgstr "テストでは「AndroidWrt」からのメッセージをデバイス自身の受信経路に入れます。デバイスの外には出ません。デバイスのメッセージアプリにも表示されることがあります。"
+
+#: src/pages/network/TypeC.jsx:30
+msgid "Switching the Type-C port to WAN (host) immediately drops the USB/ADB connection. Make sure you are connected to this page over Wi-Fi. Continue?"
+msgstr "Type-C ポートを WAN（ホスト）に切り替えると、USB/ADB 接続は直ちに切断されます。Wi-Fi 経由でこのページに接続していることを確認してください。続行しますか？"
+
+#: src/pages/network/TypeC.jsx:36
+msgid "Switching the Ethernet port interrupts its connection for a few seconds. A device connected to this page through the port loses it when the port becomes WAN. Continue?"
+msgstr "Ethernet ポートを切り替えると、その接続が数秒間途切れます。このポート経由でこのページに接続している場合、ポートを WAN にすると接続が失われます。続行しますか？"
+
+#: src/pages/network/TypeC.jsx:42
+msgid "Host (WAN)"
+msgstr "ホスト（WAN）"
+
+#: src/pages/network/TypeC.jsx:42
+msgid "Device (LAN)"
+msgstr "デバイス（LAN）"
+
+#: src/pages/network/TypeC.jsx:47
+msgid "Ethernet port"
+msgstr "Ethernet ポート"
+
+#: src/pages/network/TypeC.jsx:51
+msgid "Link"
+msgstr "リンク"
+
+#: src/pages/network/TypeC.jsx:55 src/pages/network/TypeC.jsx:81
+msgid "Port role"
+msgstr "ポートの役割"
+
+#: src/pages/network/TypeC.jsx:55
+msgid "LAN: Android shares the connection to the port and gives its devices addresses (DHCP). WAN: the port is an uplink and gets its address from the network it is plugged into. Without a cable the new role starts when one is plugged in."
+msgstr "LAN：Android がポートに接続を共有し、接続した機器にアドレスを割り当てます（DHCP）。WAN：ポートを上り回線として使い、接続先のネットワークからアドレスを取得します。ケーブル未接続の場合、新しい役割はケーブルを接続したときに有効になります。"
+
+#: src/pages/network/TypeC.jsx:57
+msgid "LAN — share the connection to devices on the port"
+msgstr "LAN — ポートに接続した機器に接続を共有"
+
+#: src/pages/network/TypeC.jsx:58
+msgid "WAN — use the port as uplink (DHCP)"
+msgstr "WAN — ポートを上り回線として使用（DHCP）"
+
+#: src/pages/network/TypeC.jsx:67
+msgid "Type-C port"
+msgstr "Type-C ポート"
+
+#: src/pages/network/TypeC.jsx:70
+msgid "Data role"
+msgstr "データロール"
+
+#: src/pages/network/TypeC.jsx:71
+msgid "Dual-role capable"
+msgstr "デュアルロール対応"
+
+#: src/pages/network/TypeC.jsx:72
+msgid "Not detected"
+msgstr "未検出"
+
+#: src/pages/network/TypeC.jsx:76
+msgid "Switching the Type-C port to WAN (host) immediately drops the USB/ADB connection. Perform it over Wi-Fi."
+msgstr "Type-C ポートを WAN（ホスト）に切り替えると、USB/ADB 接続は直ちに切断されます。Wi-Fi 経由で操作してください。"
+
+#: src/pages/network/TypeC.jsx:80
+msgid "WAN Settings"
+msgstr "WAN 設定"
+
+#: src/pages/network/TypeC.jsx:84
+msgid "WAN — use a USB Ethernet adapter as uplink"
+msgstr "WAN — USB イーサネットアダプターをアップリンクとして使用"
+
+#: src/pages/network/TypeC.jsx:85
+msgid "LAN — share the connection to a computer over USB"
+msgstr "LAN — USB でコンピューターに接続を共有"
+
+#: src/pages/network/TypeC.jsx:114
+msgid "LAN subnet"
+msgstr "LAN サブネット"
+
+#: src/pages/network/TypeC.jsx:115
+msgid "DHCP needs the bundled udhcpc package; PPPoE needs the rp-pppoe plugin."
+msgstr "DHCP には同梱の udhcpc パッケージ、PPPoE には rp-pppoe プラグインが必要です。"
+
+#: src/pages/network/TypeC.jsx:118
+msgid "Validate"
+msgstr "検証"
+
+#: src/pages/services/Ddns.jsx:18
+msgid "API token"
+msgstr "API トークン"
+
+#: src/pages/services/Ddns.jsx:21
+msgid "Token"
+msgstr "トークン"
+
+#: src/pages/services/Ddns.jsx:50
+msgid "The registered domain (zone) that contains the host name. Leave empty to use its last two labels; set it for names like example.com.cn."
+msgstr "ホスト名を含む登録ドメイン（ゾーン）。空欄の場合は末尾の 2 ラベルを使用します。example.com.cn のような名前では指定してください。"
+
+#: src/pages/services/Ddns.jsx:59
+msgid "The current address replaces [IP]."
+msgstr "[IP] は現在のアドレスに置き換えられます。"
+
+#: src/pages/services/Ddns.jsx:85
+msgid "Send address detection and updates through the local Xray proxy (socks)."
+msgstr "アドレス検出と更新をローカルの Xray プロキシ（socks）経由で送信します。"
+
+#: src/pages/services/Ddns.jsx:90
+msgid "Minutes"
+msgstr "分"
+
+#: src/pages/services/Ddns.jsx:91
+msgid "hours; 0 = only when the address changes"
+msgstr "時間（0 = アドレスが変わったときのみ）"
+
+#: src/pages/services/Ddns.jsx:149
+msgid "Dynamic DNS keeps a host name pointing at this device’s changing public address, so port forwards and UPnP maps stay reachable by name."
+msgstr "ダイナミック DNS は、このデバイスの変化するパブリックアドレスをホスト名が常に指すようにし、ポート転送や UPnP マッピングに名前でアクセスできるようにします。"
+
+#: src/pages/services/SmartDNS.jsx:32
+msgid "Cache size"
+msgstr "キャッシュサイズ"
+
+#: src/pages/services/SmartDNS.jsx:35
+msgid "Speed check"
+msgstr "速度チェック"
+
+#: src/pages/services/SmartDNS.jsx:35
+msgid "Return the fastest IP address among the answers."
+msgstr "応答の中から最も速い IP アドレスを返します。"
+
+#: src/pages/services/SmartDNS.jsx:36
+msgid "Dual-stack IP selection"
+msgstr "デュアルスタック IP 選択"
+
+#: src/pages/services/SmartDNS.jsx:37
+msgid "Prefetch domains"
+msgstr "ドメインのプリフェッチ"
+
+#: src/pages/services/SmartDNS.jsx:41
+msgid "Upstream DNS servers are set in Proxy → Basic Settings → DNS."
+msgstr "上流 DNS サーバーは「プロキシ → 基本設定 → DNS」で設定します。"
+
+#: src/pages/services/Upnp.jsx:91
+msgid "A 900s interval will result in %s notifications with the minimum max-age of 1800s"
+msgstr "900 秒の間隔では、max-age が最小 1800 秒の %s 通知になります"
+
+#: src/pages/services/Upnp.jsx:101
+msgid "The %s protocols allow clients on the local network to configure port maps/forwards on the router autonomously."
+msgstr "%s プロトコルにより、ローカルネットワーク上のクライアントがルーターのポートマッピング/転送を自律的に設定できます。"
+
+#: src/pages/services/Upnp.jsx:103
+msgid "The uplink address {{ip}} is private (carrier-grade NAT), so port maps cannot be reached from the Internet and new ones are refused."
+msgstr "上流のアドレス {{ip}} はプライベートアドレス（キャリアグレード NAT）のため、ポートマッピングにはインターネットから到達できず、新しいマッピングは拒否されます。"
+
+#: src/pages/services/Upnp.jsx:107
+msgid "Delete all"
+msgstr "すべて削除"
+
+#: src/pages/services/proxy/ACL.jsx:22 src/pages/services/proxy/ACL.jsx:87 src/pages/services/proxy/RuleManage.jsx:73 src/pages/services/proxy/RuleManage.jsx:151
+msgid "Remarks"
+msgstr "備考"
+
+#: src/pages/services/proxy/ACL.jsx:23
+msgid "Example:"
+msgstr "例："
+
+#: src/pages/services/proxy/ACL.jsx:39 src/pages/services/proxy/ACL.jsx:89 src/pages/services/proxy/Basic.jsx:100 src/pages/services/proxy/Basic.jsx:105
+msgid "No Proxy"
+msgstr "プロキシなし"
+
+#: src/pages/services/proxy/ACL.jsx:45
+msgid "MAC addresses only take effect in No Proxy mode; use an IP address to select a node."
+msgstr "MAC アドレスは「プロキシなし」モードでのみ有効です。ノードを指定するには IP アドレスを使用してください。"
+
+#: src/pages/services/proxy/ACL.jsx:46 src/pages/services/proxy/Basic.jsx:30
+msgid "Proxy Node"
+msgstr "プロキシノード"
+
+#: src/pages/services/proxy/ACL.jsx:46
+msgid "Follows the global proxy settings when left on the global node."
+msgstr "未選択時はグローバル設定に従います。"
+
+#: src/pages/services/proxy/ACL.jsx:47 src/pages/services/proxy/ACL.jsx:66
+msgid "Use global config"
+msgstr "グローバル設定を使用"
+
+#: src/pages/services/proxy/ACL.jsx:82 src/pages/services/proxy/ProxyApp.jsx:18
+msgid "Access control"
+msgstr "アクセス制御"
+
+#: src/pages/services/proxy/ACL.jsx:82 src/pages/services/proxy/RuleManage.jsx:149
+msgid "Rules are matched from top to bottom."
+msgstr "ルールは上から順に照合されます。"
+
+#: src/pages/services/proxy/Basic.jsx:21
+msgid "Use default node"
+msgstr "デフォルトノードを使用"
+
+#: src/pages/services/proxy/Basic.jsx:22 src/pages/services/proxy/Basic.jsx:94 src/pages/services/proxy/Basic.jsx:124 src/pages/services/proxy/Subscribe.jsx:42
+msgid "Direct Connection"
+msgstr "直接接続"
+
+#: src/pages/services/proxy/Basic.jsx:23 src/pages/services/proxy/Basic.jsx:124
+msgid "Blackhole (Block)"
+msgstr "ブラックホール（ブロック）"
+
+#: src/pages/services/proxy/Basic.jsx:24 src/pages/services/proxy/Basic.jsx:93
+msgid "Close (Not use)"
+msgstr "閉じる（使用しない）"
+
+#: src/pages/services/proxy/Basic.jsx:29
+msgid "Main switch"
+msgstr "メインスイッチ"
+
+#: src/pages/services/proxy/Basic.jsx:31 src/pages/services/proxy/NodeList.jsx:107
+msgid "No proxy nodes configured yet. Add a node or a subscription first."
+msgstr "プロキシノードがまだありません。先にノードを追加するか購読を登録してください。"
+
+#: src/pages/services/proxy/Basic.jsx:33 src/pages/services/proxy/Basic.jsx:156
+msgid "Shunt"
+msgstr "振り分け"
+
+#: src/pages/services/proxy/Basic.jsx:37 src/pages/services/proxy/Basic.jsx:40 src/pages/services/proxy/Basic.jsx:122
+msgid "Node"
+msgstr "ノード"
+
+#: src/pages/services/proxy/Basic.jsx:40
+msgid "Bind Local"
+msgstr "ローカルのみで待ち受け"
+
+#: src/pages/services/proxy/Basic.jsx:40
+msgid "Listen on 127.0.0.1 only instead of all LAN interfaces."
+msgstr "すべての LAN インターフェースではなく、127.0.0.1 のみで待ち受けます。"
+
+#: src/pages/services/proxy/Basic.jsx:49 src/pages/services/proxy/Basic.jsx:74
+msgid "Direct DNS"
+msgstr "直接 DNS"
+
+#: src/pages/services/proxy/Basic.jsx:49
+msgid "One server per line. Supports https://, tls:// and quic://."
+msgstr "1 行に 1 サーバー。https://、tls://、quic:// に対応しています。"
+
+#: src/pages/services/proxy/Basic.jsx:52
+msgid "Request protocol"
+msgstr "リクエストプロトコル"
+
+#: src/pages/services/proxy/Basic.jsx:58
+msgid "Remote DNS DoH"
+msgstr "リモート DNS DoH"
+
+#: src/pages/services/proxy/Basic.jsx:59 src/pages/services/proxy/Basic.jsx:73
+msgid "Remote DNS"
+msgstr "リモート DNS"
+
+#: src/pages/services/proxy/Basic.jsx:59
+msgid "Queries are sent over TCP through the proxy, because the local SOCKS5 proxy only carries TCP."
+msgstr "ローカルの SOCKS5 プロキシは TCP のみを扱うため、クエリはプロキシ経由で TCP で送信されます。"
+
+#: src/pages/services/proxy/Basic.jsx:62
+msgid "Public client subnet sent with DNS queries for GeoDNS routing (must not be a private IP)."
+msgstr "GeoDNS ルーティング用に DNS クエリへ付与するパブリッククライアントサブネット（プライベート IP 不可）。"
+
+#: src/pages/services/proxy/Basic.jsx:65
+msgid "Default DNS"
+msgstr "デフォルト DNS"
+
+#: src/pages/services/proxy/Basic.jsx:67
+msgid "For domains not matched by any rule list:"
+msgstr "どのルールリストにも一致しないドメイン："
+
+#: src/pages/services/proxy/Basic.jsx:68
+msgid "Remote DNS: prevents DNS leaks, though unlisted domestic domains may resolve to overseas IPs."
+msgstr "リモート DNS：DNS リークを防ぎますが、リスト外の国内ドメインが海外 IP に解決される場合があります。"
+
+#: src/pages/services/proxy/Basic.jsx:69
+msgid "Direct DNS: faster domestic resolution, but queries for unlisted domains leave unproxied."
+msgstr "直接 DNS：国内ドメインの解決は高速ですが、リスト外のドメインのクエリはプロキシを経由しません。"
+
+#: src/pages/services/proxy/Basic.jsx:70
+msgid "Smart: queries both upstreams; keeps the direct answer when it is a mainland China IP, otherwise uses the remote answer."
+msgstr "スマート：双方の上流へ問い合わせ、直接応答が中国本土 IP の場合は直接応答を、それ以外はリモート応答を採用します。"
+
+#: src/pages/services/proxy/Basic.jsx:75
+msgid "Smart (ignore empty direct replies)"
+msgstr "スマート（空の直接応答を無視）"
+
+#: src/pages/services/proxy/Basic.jsx:78
+msgid "Filter Proxy Host IPv6"
+msgstr "プロキシ対象ホストの IPv6 を除外"
+
+#: src/pages/services/proxy/Basic.jsx:79
+msgid "Force HTTPS SOA"
+msgstr "HTTPS レコードに SOA を返す"
+
+#: src/pages/services/proxy/Basic.jsx:80
+msgid "DNS Redirect"
+msgstr "DNS リダイレクト"
+
+#: src/pages/services/proxy/Basic.jsx:80
+msgid "Clients on the hotspot are redirected to this port automatically."
+msgstr "ホットスポットのクライアントの DNS 要求は自動的にこのポートへリダイレクトされます。"
+
+#: src/pages/services/proxy/Basic.jsx:86 src/pages/services/proxy/RuleManage.jsx:206
+msgid "Direct List"
+msgstr "直接接続リスト"
+
+#: src/pages/services/proxy/Basic.jsx:87 src/pages/services/proxy/RuleManage.jsx:209
+msgid "Proxy List"
+msgstr "プロキシリスト"
+
+#: src/pages/services/proxy/Basic.jsx:88 src/pages/services/proxy/RuleManage.jsx:212
+msgid "Block List"
+msgstr "ブロックリスト"
+
+#: src/pages/services/proxy/Basic.jsx:89
+msgid "In shunt mode, traffic not matched by the lists above follows the shunt rules; the options below do not apply."
+msgstr "振り分けモードでは、上記のリストに一致しないトラフィックは振り分けルールに従います。以下のオプションは適用されません。"
+
+#: src/pages/services/proxy/Basic.jsx:90
+msgid "GFW List"
+msgstr "GFW リスト"
+
+#: src/pages/services/proxy/Basic.jsx:91
+msgid "China List"
+msgstr "中国リスト"
+
+#: src/pages/services/proxy/Basic.jsx:98 src/pages/services/proxy/Basic.jsx:103
+msgid "Default Proxy Mode"
+msgstr "デフォルトのプロキシモード"
+
+#: src/pages/services/proxy/Basic.jsx:108
+msgid "Client Proxy"
+msgstr "クライアントプロキシ"
+
+#: src/pages/services/proxy/Basic.jsx:109
+msgid "Localhost Proxy"
+msgstr "ルーター自身のプロキシ"
+
+#: src/pages/services/proxy/Basic.jsx:109
+msgid "Not yet supported on Android."
+msgstr "Android ではまだサポートされていません。"
+
+#: src/pages/services/proxy/Basic.jsx:110
+msgid "Need per-device proxy modes or nodes? Configure Access control."
+msgstr "端末ごとにプロキシモードやノードを指定したい場合は、アクセス制御を設定してください。"
+
+#: src/pages/services/proxy/Basic.jsx:115 src/pages/services/proxy/RuleManage.jsx:222
+msgid "Shunt Rule"
+msgstr "振り分けルール"
+
+#: src/pages/services/proxy/Basic.jsx:126
+msgid "Domain Strategy"
+msgstr "ドメイン解決ストラテジー"
+
+#: src/pages/services/proxy/Basic.jsx:128
+msgid "AsIs: match rules against the domain name only (default)."
+msgstr "AsIs：ドメイン名のみでルールを照合します（既定）。"
+
+#: src/pages/services/proxy/Basic.jsx:129
+msgid "IPIfNonMatch: resolve the domain and re-check IP rules only when no domain rule matches."
+msgstr "IPIfNonMatch：ドメインルールに一致しない場合のみ名前解決を行い、IP ルールで再照合します。"
+
+#: src/pages/services/proxy/Basic.jsx:130
+msgid "IPOnDemand: resolve the domain immediately whenever IP rules are present."
+msgstr "IPOnDemand：IP ベースのルールがある場合、直ちに名前解決して照合します。"
+
+#: src/pages/services/proxy/Basic.jsx:141
+msgid "Enable Node Log"
+msgstr "ノードログを有効化"
+
+#: src/pages/services/proxy/Basic.jsx:142
+msgid "Log Level"
+msgstr "ログレベル"
+
+#: src/pages/services/proxy/Basic.jsx:152
+msgid "Main"
+msgstr "メイン"
+
+#: src/pages/services/proxy/NodeList.jsx:26
+msgid "Node Remarks"
+msgstr "ノード名"
+
+#: src/pages/services/proxy/NodeList.jsx:40
+msgid "Transport"
+msgstr "トランスポート"
+
+#: src/pages/services/proxy/NodeList.jsx:91
+msgid "{{n}} nodes imported."
+msgstr "{{n}} 件のノードをインポートしました。"
+
+#: src/pages/services/proxy/NodeList.jsx:103 src/pages/system/Software.jsx:79 src/pages/system/Software.jsx:140
+msgid "Checking…"
+msgstr "確認中…"
+
+#: src/pages/services/proxy/NodeList.jsx:104 src/pages/services/proxy/Subscribe.jsx:104
+msgid "Nodes"
+msgstr "ノード"
+
+#: src/pages/services/proxy/NodeList.jsx:109 src/pages/services/proxy/shared.jsx:21
+msgid "default"
+msgstr "デフォルト"
+
+#: src/pages/services/proxy/NodeList.jsx:120
+msgid "Use"
+msgstr "使用"
+
+#: src/pages/services/proxy/NodeList.jsx:129 src/pages/services/proxy/NodeList.jsx:130
+msgid "Share links"
+msgstr "共有リンク"
+
+#: src/pages/services/proxy/NodeList.jsx:131
+msgid "Paste vmess://, vless://, trojan:// or ss:// links, one per line, or a base64 subscription."
+msgstr "vmess://、vless://、trojan://、ss:// のリンクを 1 行に 1 つずつ、または base64 のサブスクリプションを貼り付けてください。"
+
+#: src/pages/services/proxy/NodeList.jsx:134
+msgid "Import"
+msgstr "インポート"
+
+#: src/pages/services/proxy/Other.jsx:19
+msgid "No patterns are used"
+msgstr "使用しない"
+
+#: src/pages/services/proxy/Other.jsx:24
+msgid "Forwarding Settings"
+msgstr "転送設定"
+
+#: src/pages/services/proxy/Other.jsx:25
+msgid "TCP No Redir Ports"
+msgstr "TCP 非転送ポート"
+
+#: src/pages/services/proxy/Other.jsx:26
+msgid "UDP No Redir Ports"
+msgstr "UDP 非転送ポート"
+
+#: src/pages/services/proxy/Other.jsx:27
+msgid "Ports that bypass transparent redirection completely (highest priority)."
+msgstr "透過リダイレクトを完全にバイパスするポート（最優先）。"
+
+#: src/pages/services/proxy/Other.jsx:30
+msgid "TCP Proxy Drop Ports"
+msgstr "TCP 破棄ポート"
+
+#: src/pages/services/proxy/Other.jsx:31
+msgid "UDP Proxy Drop Ports"
+msgstr "UDP 破棄ポート"
+
+#: src/pages/services/proxy/Other.jsx:32
+msgid "QUIC"
+msgstr "QUIC"
+
+#: src/pages/services/proxy/Other.jsx:34
+msgid "TCP Redir Ports"
+msgstr "TCP 転送ポート"
+
+#: src/pages/services/proxy/Other.jsx:36
+msgid "Common Use"
+msgstr "一般的なポート"
+
+#: src/pages/services/proxy/Other.jsx:36
+msgid "Only Web"
+msgstr "Web のみ"
+
+#: src/pages/services/proxy/Other.jsx:38
+msgid "UDP Redir Ports"
+msgstr "UDP 転送ポート"
+
+#: src/pages/services/proxy/Other.jsx:41
+msgid "Accepts single ports and ranges separated by commas.<br>Example: 21,80,443,1000:2000."
+msgstr "単一ポートおよび範囲をカンマ区切りで指定します。<br>例：21,80,443,1000:2000。"
+
+#: src/pages/services/proxy/Other.jsx:42
+msgid "IPv6 TProxy"
+msgstr "IPv6 TProxy"
+
+#: src/pages/services/proxy/Other.jsx:42
+msgid "Experimental; requires IPv6 connectivity on the selected node."
+msgstr "実験的機能です。選択中のノードが IPv6 に対応している必要があります。"
+
+#: src/pages/services/proxy/Other.jsx:47
+msgid "Override the connection destination address"
+msgstr "接続先アドレスを上書き"
+
+#: src/pages/services/proxy/Other.jsx:48
+msgid "Replace the target IP with the sniffed domain name.<br />When off, sniffed domains are used only for routing decisions."
+msgstr "スニッフィングで検出したドメイン名で宛先 IP を上書きします。<br />オフの場合、検出されたドメインはルーティング判定にのみ使用されます。"
+
+#: src/pages/services/proxy/Other.jsx:51
+msgid "Excluded Domains"
+msgstr "除外ドメイン"
+
+#: src/pages/services/proxy/Other.jsx:51
+msgid "Sniffed domains in this list keep their original destination IP."
+msgstr "スニッフィング結果がこのリストに含まれる場合、元の宛先 IP を維持します。"
+
+#: src/pages/services/proxy/ProxyApp.jsx:15
+msgid "Node List"
+msgstr "ノードリスト"
+
+#: src/pages/services/proxy/ProxyApp.jsx:16
+msgid "Node Subscribe"
+msgstr "ノード購読"
+
+#: src/pages/services/proxy/ProxyApp.jsx:17
+msgid "Rule Manage"
+msgstr "ルール管理"
+
+#: src/pages/services/proxy/ProxyApp.jsx:19
+msgid "Other Settings"
+msgstr "詳細設定"
+
+#: src/pages/services/proxy/RuleManage.jsx:88
+msgid "One entry per line. Supports domain:, full:, regexp: and geosite: prefixes."
+msgstr "1 行に 1 エントリ。domain:、full:、regexp:、geosite: の接頭辞に対応しています。"
+
+#: src/pages/services/proxy/RuleManage.jsx:174
+msgid "Enable adblock"
+msgstr "広告ブロックを有効化"
+
+#: src/pages/services/proxy/RuleManage.jsx:175
+msgid "GFW domains(gfwlist) Update URL"
+msgstr "GFW ドメインリスト (gfwlist) 更新 URL"
+
+#: src/pages/services/proxy/RuleManage.jsx:176
+msgid "China IPs(chnroute) Update URL"
+msgstr "中国 IP 範囲 (chnroute) 更新 URL"
+
+#: src/pages/services/proxy/RuleManage.jsx:177
+msgid "China List(Chnlist) Update URL"
+msgstr "中国ドメインリスト (Chnlist) 更新 URL"
+
+#: src/pages/services/proxy/RuleManage.jsx:178
+msgid "GeoIP Update URL"
+msgstr "GeoIP 更新 URL"
+
+#: src/pages/services/proxy/RuleManage.jsx:179
+msgid "Geosite Update URL"
+msgstr "Geosite 更新 URL"
+
+#: src/pages/services/proxy/RuleManage.jsx:180 src/pages/services/proxy/Subscribe.jsx:45
+msgid "Auto Update Mode"
+msgstr "自動更新モード"
+
+#: src/pages/services/proxy/RuleManage.jsx:182 src/pages/services/proxy/Subscribe.jsx:49 src/pages/services/proxy/Subscribe.jsx:99
+msgid "Every day"
+msgstr "毎日"
+
+#: src/pages/services/proxy/RuleManage.jsx:185 src/pages/services/proxy/Subscribe.jsx:53
+msgid "Update Time"
+msgstr "更新時刻"
+
+#: src/pages/services/proxy/RuleManage.jsx:197 src/pages/system/Software.jsx:73 src/pages/system/Software.jsx:128
+msgid "Download via proxy"
+msgstr "プロキシ経由でダウンロード"
+
+#: src/pages/services/proxy/RuleManage.jsx:198 src/pages/services/proxy/Subscribe.jsx:94 src/pages/services/proxy/Subscribe.jsx:112 src/pages/system/Software.jsx:82 src/pages/system/Software.jsx:136
+msgid "Updating…"
+msgstr "更新中…"
+
+#: src/pages/services/proxy/RuleManage.jsx:198
+msgid "Manually update"
+msgstr "手動更新"
+
+#: src/pages/services/proxy/RuleManage.jsx:207
+msgid "Domains that always connect directly, one per line."
+msgstr "常に直接接続するドメイン（1 行に 1 つ）。"
+
+#: src/pages/services/proxy/RuleManage.jsx:208
+msgid "IP addresses or CIDR ranges that always connect directly, one per line (e.g. 192.168.0.0/24 or 223.5.5.5)."
+msgstr "常に直接接続する IP アドレスまたは CIDR 範囲（1 行に 1 つ、例：192.168.0.0/24、223.5.5.5）。"
+
+#: src/pages/services/proxy/RuleManage.jsx:210
+msgid "Domains that always go through the proxy, one per line (e.g. example.com)."
+msgstr "常にプロキシ経由で接続するドメイン（1 行に 1 つ、例：example.com）。"
+
+#: src/pages/services/proxy/RuleManage.jsx:211
+msgid "IP addresses or CIDR ranges that always go through the proxy, one per line (e.g. 8.8.4.4 or 35.24.0.0/16)."
+msgstr "常にプロキシ経由で接続する IP アドレスまたは CIDR 範囲（1 行に 1 つ、例：8.8.4.4、35.24.0.0/16）。"
+
+#: src/pages/services/proxy/RuleManage.jsx:213
+msgid "Domains to block, one per line."
+msgstr "ブロックするドメイン（1 行に 1 つ）。"
+
+#: src/pages/services/proxy/RuleManage.jsx:214
+msgid "IP addresses or CIDR ranges to block, one per line."
+msgstr "ブロックする IP アドレスまたは CIDR 範囲（1 行に 1 つ）。"
+
+#: src/pages/services/proxy/RuleManage.jsx:215
+msgid "Lan IP List"
+msgstr "LAN IP リスト"
+
+#: src/pages/services/proxy/RuleManage.jsx:217
+msgid "Private and reserved IPv4 ranges that bypass the proxy. Remove a subnet here only if you intend to proxy LAN traffic."
+msgstr "プロキシを経由せず直接接続するプライベートおよび予約済み IPv4 範囲。LAN 通信をプロキシする場合のみここから削除してください。"
+
+#: src/pages/services/proxy/RuleManage.jsx:219
+msgid "Private and reserved IPv6 ranges that bypass the proxy. Remove a prefix here only if you intend to proxy LAN traffic."
+msgstr "プロキシを経由せず直接接続するプライベートおよび予約済み IPv6 プレフィックス。LAN 通信をプロキシする場合のみここから削除してください。"
+
+#: src/pages/services/proxy/RuleManage.jsx:223
+msgid "Rule status"
+msgstr "ルールの状態"
+
+#: src/pages/services/proxy/Subscribe.jsx:26
+msgid "Subscribe Remark"
+msgstr "購読名"
+
+#: src/pages/services/proxy/Subscribe.jsx:27 src/pages/services/proxy/Subscribe.jsx:103
+msgid "Subscribe URL"
+msgstr "購読 URL"
+
+#: src/pages/services/proxy/Subscribe.jsx:28
+msgid "Filter keyword Mode"
+msgstr "キーワードフィルターモード"
+
+#: src/pages/services/proxy/Subscribe.jsx:31 src/pages/services/proxy/Subscribe.jsx:37
+msgid "Discard List"
+msgstr "除外リスト"
+
+#: src/pages/services/proxy/Subscribe.jsx:32 src/pages/services/proxy/Subscribe.jsx:38
+msgid "Keep List"
+msgstr "保持リスト"
+
+#: src/pages/services/proxy/Subscribe.jsx:33
+msgid "Discard List, Keep List First"
+msgstr "除外リスト（保持リスト優先）"
+
+#: src/pages/services/proxy/Subscribe.jsx:34
+msgid "Keep List, Discard List First"
+msgstr "保持リスト（除外リスト優先）"
+
+#: src/pages/services/proxy/Subscribe.jsx:39
+msgid "User-Agent"
+msgstr "User-Agent"
+
+#: src/pages/services/proxy/Subscribe.jsx:40
+msgid "Subscribe URL Access Method"
+msgstr "購読 URL へのアクセス方法"
+
+#: src/pages/services/proxy/Subscribe.jsx:48 src/pages/services/proxy/Subscribe.jsx:99
+msgid "Loop Mode"
+msgstr "一定間隔"
+
+#: src/pages/services/proxy/Subscribe.jsx:52
+msgid "Update Interval(hour)"
+msgstr "更新間隔（時間）"
+
+#: src/pages/services/proxy/Subscribe.jsx:94
+msgid "Manual subscription All"
+msgstr "すべて手動で購読更新"
+
+#: src/pages/services/proxy/Subscribe.jsx:95
+msgid "Delete All Subscribe Node"
+msgstr "すべての購読ノードを削除"
+
+#: src/pages/services/proxy/Subscribe.jsx:104
+msgid "Subscribe Info"
+msgstr "購読情報"
+
+#: src/pages/services/proxy/Subscribe.jsx:110
+msgid "Delete the subscribed node"
+msgstr "購読したノードを削除"
+
+#: src/pages/services/proxy/Subscribe.jsx:112
+msgid "Manual subscription"
+msgstr "手動で購読更新"
+
+#: src/pages/status/FirewallStatus.jsx:61
+msgid "Only AndroidWrt chains"
+msgstr "AndroidWrt のチェーンのみ"
+
+#: src/pages/status/Logs.jsx:34
+msgid "Access log"
+msgstr "アクセスログ"
+
+#: src/pages/status/Logs.jsx:39
+msgid "Auto refresh"
+msgstr "自動更新"
+
+#: src/pages/status/Overview.jsx:35
+msgid "Charging"
+msgstr "充電中"
+
+#: src/pages/status/Overview.jsx:35
+msgid "Discharging"
+msgstr "放電中"
+
+#: src/pages/status/Overview.jsx:35
+msgid "Full"
+msgstr "満充電"
+
+#: src/pages/status/Overview.jsx:35
+msgid "Not charging"
+msgstr "充電していません"
+
+#: src/pages/status/Overview.jsx:36
+msgid "AC adapter"
+msgstr "AC アダプター"
+
+#: src/pages/status/Overview.jsx:36
+msgid "Wireless charger"
+msgstr "ワイヤレス充電器"
+
+#: src/pages/status/Overview.jsx:42 src/pages/status/Overview.jsx:50
+msgid "Battery"
+msgstr "バッテリー"
+
+#: src/pages/status/Overview.jsx:45
+msgid "Level"
+msgstr "残量"
+
+#: src/pages/status/Overview.jsx:50
+msgid "Power source"
+msgstr "電源"
+
+#: src/pages/status/Overview.jsx:51
+msgid "Temperature"
+msgstr "温度"
+
+#: src/pages/status/Overview.jsx:52
+msgid "Voltage"
+msgstr "電圧"
+
+#: src/pages/status/Overview.jsx:159
+msgid "No node selected"
+msgstr "ノード未選択"
+
+#: src/pages/status/Processes.jsx:44
+msgid "Kill"
+msgstr "強制終了"
+
+#: src/pages/status/Realtime.jsx:115
+msgid "Showing the %d connections with the most traffic out of %d."
+msgstr "通信量の多い上位 %d 件の接続を表示しています（全 %d 件）。"
+
+#: src/pages/system/Administration.jsx:49
+msgid "RUNNING"
+msgstr "実行中"
+
+#: src/pages/system/Administration.jsx:49
+msgid "NOT RUNNING"
+msgstr "停止中"
+
+#: src/pages/system/Administration.jsx:70
+msgid "Log in as root with the router password. The configuration files are in {{dir}}; changes saved there are applied automatically."
+msgstr "root ユーザーとルーターのパスワードでログインします。設定ファイルは {{dir}} にあり、保存すると自動的に適用されます。"
+
+#: src/pages/system/Administration.jsx:152
+msgid "Changes the administrator password for accessing this web interface."
+msgstr "この Web インターフェースにアクセスするための管理者パスワードを変更します。"
+
+#: src/pages/system/Backup.jsx:53
+msgid "To restore configuration files, you can upload a previously generated backup archive here. To reset the system to its initial state, click \"Perform reset\"."
+msgstr "設定を復元するには、以前に生成したバックアップアーカイブをアップロードしてください。システムを初期状態にリセットする場合、\"初期化する\"をクリックしてください。"
+
+#: src/pages/system/Backup.jsx:66
+msgid "Core components are updated on the Software page."
+msgstr "コアコンポーネントは「ソフトウェア」ページで更新します。"
+
+#: src/pages/system/Backup.jsx:72
+msgid "The uploaded backup archive appears to be valid and contains the files listed below. Press \"Continue\" to restore the backup and restart the services, or \"Cancel\" to abort the operation."
+msgstr "アップロードされたバックアップアーカイブは有効であり、以下のファイルを含んでいます。\"続行\"をクリックするとバックアップを復元し、サービスを再起動します。\"キャンセル\"をクリックすると復元処理を中止します。"
+
+#: src/pages/system/Crontab.jsx:16
+msgid "Jobs run as root through /system/bin/sh. Their output goes to the cron log in %s."
+msgstr "ジョブは root として /system/bin/sh で実行され、出力は %s の cron ログに記録されます。"
+
+#: src/pages/system/Reboot.jsx:47
+msgid "Root on this device is temporary (it is lost on every reboot). After the reboot, AndroidWrt only comes back once root has been obtained again; with the AndroidWrt Lite app installed that happens automatically."
+msgstr "このデバイスの root は一時的です（再起動のたびに失われます）。再起動後、root を再取得するまで AndroidWrt は復帰しません。AndroidWrt Lite アプリがインストールされていれば自動で行われます。"
+
+#: src/pages/system/Reboot.jsx:61
+msgid "Reboot the device now? Hotspot clients lose their connection until it is back."
+msgstr "今すぐデバイスを再起動しますか？復帰するまでホットスポットのクライアントは接続を失います。"
+
+#: src/pages/system/Software.jsx:42
+msgid "Version {{version}} is available."
+msgstr "バージョン {{version}} が利用可能です。"
+
+#: src/pages/system/Software.jsx:52
+msgid "The app that installs AndroidWrt on this device and starts it after boot."
+msgstr "このデバイスに AndroidWrt をインストールし、起動後に開始するアプリです。"
+
+#: src/pages/system/Software.jsx:57 src/pages/system/Software.jsx:133 src/pages/system/Software.jsx:136
+msgid "Update"
+msgstr "更新"
+
+#: src/pages/system/Software.jsx:58
+msgid "Last check"
+msgstr "最終確認"
+
+#: src/pages/system/Software.jsx:61
+msgid "Release notes"
+msgstr "リリースノート"
+
+#: src/pages/system/Software.jsx:63
+msgid "Downloading…"
+msgstr "ダウンロード中…"
+
+#: src/pages/system/Software.jsx:68
+msgid "Update source"
+msgstr "更新元"
+
+#: src/pages/system/Software.jsx:68
+msgid "URL of the update manifest (androidwrt-lite.json, written by android/build.sh next to the APK)."
+msgstr "更新マニフェストの URL（androidwrt-lite.json。android/build.sh が APK と同じ場所に出力します）。"
+
+#: src/pages/system/Software.jsx:71
+msgid "Install updates automatically"
+msgstr "更新を自動でインストール"
+
+#: src/pages/system/Software.jsx:71
+msgid "Checked once a day. AndroidWrt restarts for a few seconds after an update."
+msgstr "1 日 1 回確認します。更新後、AndroidWrt は数秒間再起動します。"
+
+#: src/pages/system/Software.jsx:79 src/pages/system/Software.jsx:140
+msgid "Check for updates"
+msgstr "更新を確認"
+
+#: src/pages/system/Software.jsx:82
+msgid "Install update"
+msgstr "更新をインストール"
+
+#: src/pages/system/Software.jsx:114
+msgid "GeoIP / GeoSite data"
+msgstr "GeoIP / GeoSite データ"
+
+#: src/pages/system/Software.jsx:127
+msgid "Core components are downloaded from their official GitHub releases (arm64)."
+msgstr "コアコンポーネントは各公式 GitHub リリース（arm64）からダウンロードされます。"
+
+#: src/pages/system/Software.jsx:128
+msgid "Use the local Xray proxy when GitHub is not reachable directly."
+msgstr "GitHub に直接接続できない場合は、ローカルの Xray プロキシを使用します。"
+
+#: src/pages/system/System.jsx:44
+msgid "{{method}} (temporary, lost on reboot)"
+msgstr "{{method}}（一時的、再起動で無効）"
+
+#: src/pages/system/System.jsx:72
+msgid "Stored in this browser only."
+msgstr "このブラウザーにのみ保存されます。"
+
+#: src/pages/system/System.jsx:75
+msgid "Light"
+msgstr "ライト"
+
+#: src/pages/system/System.jsx:76
+msgid "Dark"
+msgstr "ダーク"
+

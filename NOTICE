@@ -1,0 +1,62 @@
+AndroidWrt
+Copyright (C) 2026 AndroidWrt Foundation & Hikaru (i@rua.moe)
+https://androidwrt.org
+
+AndroidWrt is licensed under the AndroidWrt License (see LICENSE). It includes,
+ships or is built with the following components, which are covered by their
+own licenses.
+
+Shipped in the AndroidWrt Lite app (android/build.sh) and installed on the device
+----------------------------------------------------------------------------------
+
+Xray-core
+  https://github.com/XTLS/Xray-core
+  Mozilla Public License 2.0. Shipped unmodified as a separate program; its
+  source code is available at the address above.
+
+SmartDNS
+  https://github.com/pymumu/smartdns
+  GNU General Public License v3.0. Shipped unmodified as a separate program
+  that rebornd starts and talks to over the network. The corresponding source
+  code of the shipped release (cores/MANIFEST.md lists the version) is available
+  at https://github.com/pymumu/smartdns/releases.
+
+frida-inject (Frida)
+  https://frida.re, https://github.com/frida/frida
+  wxWindows Library Licence, Version 3.1. Shipped unmodified as a separate
+  program that rebornd runs to apply its in-process patches (cores/MANIFEST.md
+  lists the version); its source code is available at the address above.
+
+geoip.dat / geosite.dat (as published with Xray-core)
+  https://github.com/v2fly/geoip (CC BY-SA 4.0; contains GeoLite2 data created
+  by MaxMind, https://www.maxmind.com) and
+  https://github.com/v2fly/domain-list-community (MIT License)
+
+Built into rebornd (Go modules)
+-------------------------------
+
+golang.org/x/crypto, golang.org/x/sys       BSD 3-Clause License, The Go Authors
+github.com/kr/fs                             BSD 3-Clause License, The Go Authors
+github.com/pkg/sftp                          BSD 2-Clause License, Dave Cheney
+github.com/creack/pty                        MIT License, Keith Rarick
+The Go standard library                      BSD 3-Clause License, The Go Authors
+
+Built into the web panel (frontend/)
+------------------------------------
+
+React, React DOM, scheduler                  MIT License, Meta Platforms, Inc. and affiliates
+React Router, @remix-run/router              MIT License, Remix Software Inc.
+i18next, react-i18next                       MIT License, i18next contributors
+react-icons                                  MIT License; icons from Tabler Icons (MIT License)
+
+Translations and text
+---------------------
+
+OpenWrt LuCI
+  https://github.com/openwrt/luci
+  Apache License 2.0. The panel reuses LuCI's interface texts and their
+  translations (scripts/i18n.mjs, frontend/src/locales/), and
+  frontend/src/lib/format.js ports String.prototype.format from LuCI's cbi.js.
+
+The full license texts are included with each component's source code at the
+addresses above.

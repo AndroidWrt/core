@@ -1,0 +1,1520 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Project-Id-Version: AndroidWrt\n"
+"Language: yua\n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/components/Layout.jsx:35 src/pages/status/Overview.jsx:162
+msgid "SmartDNS"
+msgstr ""
+
+#: src/components/Layout.jsx:42
+msgid "SMS Messages"
+msgstr ""
+
+#: src/components/Layout.jsx:43
+msgid "Type-C / WAN"
+msgstr ""
+
+#: src/components/Layout.jsx:112 src/pages/status/Overview.jsx:100 src/pages/system/System.jsx:60
+msgid "Root"
+msgstr ""
+
+#: src/components/Layout.jsx:112 src/pages/status/Overview.jsx:100
+msgid "No root"
+msgstr ""
+
+#: src/components/Layout.jsx:116
+msgid "Transparent proxy"
+msgstr ""
+
+#: src/lib/messages.js:12
+msgid "The old password is incorrect."
+msgstr ""
+
+#: src/lib/messages.js:13
+msgid "Invalid request."
+msgstr ""
+
+#: src/lib/messages.js:14
+msgid "Failed to save the configuration."
+msgstr ""
+
+#: src/lib/messages.js:15
+msgid "Failed to apply the configuration."
+msgstr ""
+
+#: src/lib/messages.js:16
+msgid "Failed to download the subscription."
+msgstr ""
+
+#: src/lib/messages.js:17
+msgid "No valid nodes were found."
+msgstr ""
+
+#: src/lib/messages.js:18
+msgid "Unknown log."
+msgstr ""
+
+#: src/lib/messages.js:19
+msgid "Unknown component."
+msgstr ""
+
+#: src/lib/messages.js:20
+msgid "Update failed."
+msgstr ""
+
+#: src/lib/messages.js:21
+msgid "No USB network adapter detected. Plug in a Type-C Ethernet adapter and switch the port to WAN (host) mode first."
+msgstr ""
+
+#: src/lib/messages.js:22
+msgid "An IPv4 address is required for the static address protocol."
+msgstr ""
+
+#: src/lib/messages.js:23
+msgid "Failed to set the IP address."
+msgstr ""
+
+#: src/lib/messages.js:24
+msgid "A PAP/CHAP username is required for PPPoE."
+msgstr ""
+
+#: src/lib/messages.js:25
+msgid "The DHCP client failed."
+msgstr ""
+
+#: src/lib/messages.js:26
+msgid "No DHCP client is available. Use a static address, or install the udhcpc package."
+msgstr ""
+
+#: src/lib/messages.js:27
+msgid "pppd failed to start; the rp-pppoe plugin may be missing."
+msgstr ""
+
+#: src/lib/messages.js:28
+msgid "Failed to switch the Type-C data role."
+msgstr ""
+
+#: src/lib/messages.js:29
+msgid "This Android build cannot switch the role of its Ethernet port: it is always WAN."
+msgstr ""
+
+#: src/lib/messages.js:30
+msgid "No Ethernet port found."
+msgstr ""
+
+#: src/lib/messages.js:31
+msgid "Failed to set an Android system property."
+msgstr ""
+
+#: src/lib/messages.js:32
+msgid "Failed to bring the interface down or up."
+msgstr ""
+
+#: src/lib/messages.js:33
+msgid "The SSH service failed to start."
+msgstr ""
+
+#: src/lib/messages.js:37
+msgid "Failed to create the backup archive."
+msgstr ""
+
+#: src/lib/messages.js:38
+msgid "Failed to restore the backup."
+msgstr ""
+
+#: src/lib/messages.js:39
+msgid "Failed to reset the configuration."
+msgstr ""
+
+#: src/lib/messages.js:40
+msgid "Requires root"
+msgstr ""
+
+#: src/lib/messages.js:41
+msgid "VPN mode (for devices without root) needs the AndroidWrt companion app, which is still in development."
+msgstr ""
+
+#: src/lib/messages.js:42
+msgid "Needs the AndroidWrt Lite app, which is not installed."
+msgstr ""
+
+#: src/lib/messages.js:43
+msgid "The AndroidWrt Lite app did not answer."
+msgstr ""
+
+#: src/lib/messages.js:44
+msgid "Short messages are turned off in the settings."
+msgstr ""
+
+#: src/lib/messages.js:45
+msgid "The AndroidWrt Lite app could not be given the SMS permissions."
+msgstr ""
+
+#: src/lib/messages.js:46
+msgid "This device’s Android build has SMS turned off, and AndroidWrt could not turn it on."
+msgstr ""
+
+#: src/lib/messages.js:47
+msgid "This AndroidWrt Lite build lacks frida-inject, which the fix needs. Update the app."
+msgstr ""
+
+#: src/lib/messages.js:48
+msgid "AndroidWrt could not get into the Android system process."
+msgstr ""
+
+#: src/lib/messages.js:49
+msgid "The fix does not fit this Android build."
+msgstr ""
+
+#: src/lib/messages.js:50
+msgid "This Android version does not let the hotspot be configured this way."
+msgstr ""
+
+#: src/lib/messages.js:51
+msgid "This device cannot run 2.4 GHz and 5 GHz at the same time."
+msgstr ""
+
+#: src/lib/messages.js:52
+msgid "The password must be 8 to 63 characters long."
+msgstr ""
+
+#: src/lib/messages.js:53
+msgid "This device reports no battery."
+msgstr ""
+
+#: src/lib/messages.js:54
+msgid "No cellular modem was found."
+msgstr ""
+
+#: src/lib/messages.js:55
+msgid "The SIM card is not ready."
+msgstr ""
+
+#: src/lib/messages.js:56
+msgid "The kernel does not expose the connection tracking table."
+msgstr ""
+
+#: src/lib/messages.js:57
+msgid "This tool is not available on this device."
+msgstr ""
+
+#: src/lib/messages.js:58
+msgid "Not supported on this device."
+msgstr ""
+
+#: src/lib/messages.js:59
+msgid "The reboot command failed."
+msgstr ""
+
+#: src/lib/messages.js:60
+msgid "The crontab has invalid lines."
+msgstr ""
+
+#: src/lib/messages.js:61
+msgid "No update source is configured yet."
+msgstr ""
+
+#: src/lib/messages.js:62
+msgid "The installed version is already the latest."
+msgstr ""
+
+#: src/lib/messages.js:63
+msgid "An update is already running."
+msgstr ""
+
+#: src/lib/messages.js:64
+msgid "Unable to reach the device."
+msgstr ""
+
+#: src/lib/messages.js:70
+msgid "Validation passed: {{iface}} will be configured as WAN using {{proto}}."
+msgstr ""
+
+#: src/lib/messages.js:71
+msgid "Static WAN is up on {{iface}}."
+msgstr ""
+
+#: src/lib/messages.js:72
+msgid "PPPoE dial-up started on {{iface}}."
+msgstr ""
+
+#: src/lib/messages.js:73
+msgid "DHCP lease obtained on {{iface}}."
+msgstr ""
+
+#: src/lib/messages.js:74
+msgid "{{component}} has been updated to {{version}}."
+msgstr ""
+
+#: src/lib/messages.js:75
+msgid "{{nodes}} nodes updated, {{failed}} subscriptions failed."
+msgstr ""
+
+#: src/lib/messages.js:76
+msgid "{{n}} nodes deleted."
+msgstr ""
+
+#: src/lib/messages.js:77
+msgid "{{n}} rule lists updated, {{failed}} failed."
+msgstr ""
+
+#: src/lib/messages.js:78
+msgid "The backup has been restored and the services restarted."
+msgstr ""
+
+#: src/lib/messages.js:79
+msgid "All settings have been reset to defaults."
+msgstr ""
+
+#: src/lib/messages.js:81
+msgid "Configuration changes applied. The hotspot was restarted, so clients reconnect."
+msgstr ""
+
+#: src/lib/messages.js:82
+msgid "Configuration saved. Turn the hotspot off and on again to apply it."
+msgstr ""
+
+#: src/lib/messages.js:83
+msgid "Installing {{version}}. AndroidWrt restarts when the update is in place."
+msgstr ""
+
+#: src/pages/Login.jsx:43
+msgid "Default credentials: admin / admin. Change them under System → Administration."
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:32
+msgid "Excellent"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:33
+msgid "Good"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:34
+msgid "Fair"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:35
+msgid "Poor"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:55 src/pages/network/Cellular.jsx:55
+msgid "Ready"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:55 src/pages/network/Cellular.jsx:115 src/pages/network/Cellular.jsx:227 src/pages/network/Cellular.jsx:353
+msgid "No SIM card"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:55
+msgid "PIN required"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:56
+msgid "PUK required"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:56
+msgid "Network locked"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:56 src/pages/network/Cellular.jsx:58
+msgid "Not ready"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:57
+msgid "Card error"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:57
+msgid "Card restricted"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:60 src/pages/network/Cellular.jsx:110
+msgid "SIM {{n}}"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:78
+msgid "Roaming"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:96
+msgid "Traffic of the cellular interfaces since boot."
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:113
+msgid "Data SIM"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:119
+msgid "Network name"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:126
+msgid "Data roaming"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:126
+msgid "Use mobile data while roaming. Your carrier may charge for it."
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:129
+msgid "Use for mobile data"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:148
+msgid "SIM card"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:180
+msgid "APN type"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:180
+msgid "Comma-separated, for example default,supl,mms"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:182
+msgid "Roaming protocol"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:189
+msgid "MMS proxy"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:190
+msgid "MMS port"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:192
+msgid "MVNO type"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:193
+msgid "MVNO value"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:225
+msgid "The selected APN carries mobile data."
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:254
+msgid "The APNs you added or changed for this SIM are removed and the carrier’s defaults restored."
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:278
+msgid "Mobile data turned off"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:279
+msgid "Limit reached"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:307
+msgid "Billing cycle"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:310
+msgid "Mobile data was turned off because the limit was reached. It comes back on at the start of the next cycle, or when the limit is raised."
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:311
+msgid "Turn mobile data back on"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:315
+msgid "Data Plan"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:315
+msgid "Warnings appear here, in the system log and as a notification on the device."
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:316
+msgid "Data limit per cycle"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:316
+msgid "Leave empty for no limit."
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:324
+msgid "Warn at"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:324
+msgid "Percent of the limit; 0 turns the warning off."
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:327
+msgid "Cycle starts on"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:327
+msgid "Days past the end of a month count as its last day."
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:329
+msgid "Day {{n}}"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:332
+msgid "Turn off mobile data at the limit"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:332
+msgid "Mobile data comes back on at the start of the next cycle."
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:336
+msgid "Correct the counter"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:337
+msgid "AndroidWrt counts the traffic of the cellular interfaces itself. When the carrier’s figure differs, enter it here."
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:338
+msgid "Used in this cycle"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:342
+msgid "Set"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:352 src/pages/network/Cellular.jsx:353 src/pages/network/Cellular.jsx:386
+msgid "Data Usage"
+msgstr ""
+
+#: src/pages/network/Cellular.jsx:384
+msgid "SIM Cards"
+msgstr ""
+
+#: src/pages/network/Diagnostics.jsx:30
+msgid "DNS server (optional)"
+msgstr ""
+
+#: src/pages/network/Diagnostics.jsx:52
+msgid "Check the connection and name resolution to other hosts from this device."
+msgstr ""
+
+#: src/pages/network/Firewall.jsx:128
+msgid "Android hands out hotspot addresses without static leases, so a forward to a listed client follows its MAC address when its IP address changes."
+msgstr ""
+
+#: src/pages/network/Firewall.jsx:213
+msgid "Only traffic addressed to this device is filtered here; forwarding and NAT for hotspot clients are handled by Android tethering. Interfaces outside both zones, such as the IMS network used for SMS and VoLTE, are not filtered."
+msgstr ""
+
+#: src/pages/network/Firewall.jsx:239
+msgid "Forwards apply to connections arriving from the wan zone. There is no NAT loopback: from the hotspot side, connect to the internal address directly."
+msgstr ""
+
+#: src/pages/network/Hotspot.jsx:33
+msgid "2.4 GHz and 5 GHz at the same time"
+msgstr ""
+
+#: src/pages/network/Hotspot.jsx:61
+msgid "This device runs the hotspot on one band at a time."
+msgstr ""
+
+#: src/pages/network/Hotspot.jsx:74
+msgid "Both bands share the network name and the password: Android cannot set them per band."
+msgstr ""
+
+#: src/pages/network/Hotspot.jsx:82
+msgid "Maximum number of clients"
+msgstr ""
+
+#: src/pages/network/Hotspot.jsx:85
+msgid "Turn off when idle"
+msgstr ""
+
+#: src/pages/network/Hotspot.jsx:85
+msgid "Android turns the hotspot off after a while without connected clients."
+msgstr ""
+
+#: src/pages/network/Hotspot.jsx:90
+msgid "Changing the ESSID, encryption or band restarts the hotspot, so connected clients drop and reconnect."
+msgstr ""
+
+#: src/pages/network/Hotspot.jsx:140
+msgid "Block"
+msgstr ""
+
+#: src/pages/network/Interfaces.jsx:16 src/pages/network/TypeC.jsx:72
+msgid "USB Ethernet Adapter"
+msgstr ""
+
+#: src/pages/network/Interfaces.jsx:21
+msgid "Loopback"
+msgstr ""
+
+#: src/pages/network/Interfaces.jsx:43
+msgid "Live view of all physical and virtual network interfaces. A Type-C Ethernet adapter appears here as eth* or usb* once plugged in."
+msgstr ""
+
+#: src/pages/network/Sms.jsx:38
+msgid "The AndroidWrt Lite app could not send it."
+msgstr ""
+
+#: src/pages/network/Sms.jsx:39
+msgid "The modem did not report a result."
+msgstr ""
+
+#: src/pages/network/Sms.jsx:40
+msgid "The radio is off."
+msgstr ""
+
+#: src/pages/network/Sms.jsx:41
+msgid "No cellular service."
+msgstr ""
+
+#: src/pages/network/Sms.jsx:42
+msgid "Android’s limit on sent messages was reached."
+msgstr ""
+
+#: src/pages/network/Sms.jsx:43
+msgid "Blocked by fixed dialing numbers."
+msgstr ""
+
+#: src/pages/network/Sms.jsx:44 src/pages/network/Sms.jsx:45
+msgid "Sending to short codes is not allowed."
+msgstr ""
+
+#: src/pages/network/Sms.jsx:47
+msgid "Sending failed (error {{code}})."
+msgstr ""
+
+#: src/pages/network/Sms.jsx:69
+msgid "Short messages are turned off in the settings below."
+msgstr ""
+
+#: src/pages/network/Sms.jsx:73
+msgid "Checking this device’s SMS support…"
+msgstr ""
+
+#: src/pages/network/Sms.jsx:91
+msgid "Sending…"
+msgstr ""
+
+#: src/pages/network/Sms.jsx:92
+msgid "Sent"
+msgstr ""
+
+#: src/pages/network/Sms.jsx:115 src/pages/network/Sms.jsx:116
+msgid "Phone number"
+msgstr ""
+
+#: src/pages/network/Sms.jsx:118 src/pages/network/Sms.jsx:118
+msgid "Message"
+msgstr ""
+
+#: src/pages/network/Sms.jsx:123
+msgid "Send"
+msgstr ""
+
+#: src/pages/network/Sms.jsx:177
+msgid "Conversations"
+msgstr ""
+
+#: src/pages/network/Sms.jsx:179 src/pages/network/Sms.jsx:211
+msgid "New message"
+msgstr ""
+
+#: src/pages/network/Sms.jsx:183
+msgid "No messages"
+msgstr ""
+
+#: src/pages/network/Sms.jsx:210
+msgid "Back"
+msgstr ""
+
+#: src/pages/network/Sms.jsx:211
+msgid "Messages"
+msgstr ""
+
+#: src/pages/network/Sms.jsx:215 src/pages/network/Sms.jsx:248
+msgid "Delete conversation"
+msgstr ""
+
+#: src/pages/network/Sms.jsx:220
+msgid "Choose a conversation, or start a new message."
+msgstr ""
+
+#: src/pages/network/Sms.jsx:231
+msgid "Handle short messages"
+msgstr ""
+
+#: src/pages/network/Sms.jsx:233
+msgid "This device’s Android build has SMS turned off. AndroidWrt turns it on in the running phone service after every boot, without restarting it. Messages that arrive before that, in the first minute or so after a boot, are lost."
+msgstr ""
+
+#: src/pages/network/Sms.jsx:234
+msgid "Gives the AndroidWrt Lite app the SMS permissions and keeps the messages here."
+msgstr ""
+
+#: src/pages/network/Sms.jsx:238
+msgid "A test message was handed to the device. If reception works, it appears in a few seconds."
+msgstr ""
+
+#: src/pages/network/Sms.jsx:239
+msgid "Test reception"
+msgstr ""
+
+#: src/pages/network/Sms.jsx:243
+msgid "The test puts a message from “AndroidWrt” into the device’s own incoming path. It never leaves the device; a messaging app on the device may show it too."
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:30
+msgid "Switching the Type-C port to WAN (host) immediately drops the USB/ADB connection. Make sure you are connected to this page over Wi-Fi. Continue?"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:36
+msgid "Switching the Ethernet port interrupts its connection for a few seconds. A device connected to this page through the port loses it when the port becomes WAN. Continue?"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:42
+msgid "Host (WAN)"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:42
+msgid "Device (LAN)"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:47
+msgid "Ethernet port"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:51
+msgid "Link"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:55 src/pages/network/TypeC.jsx:81
+msgid "Port role"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:55
+msgid "LAN: Android shares the connection to the port and gives its devices addresses (DHCP). WAN: the port is an uplink and gets its address from the network it is plugged into. Without a cable the new role starts when one is plugged in."
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:57
+msgid "LAN — share the connection to devices on the port"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:58
+msgid "WAN — use the port as uplink (DHCP)"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:67
+msgid "Type-C port"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:70
+msgid "Data role"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:71
+msgid "Dual-role capable"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:72
+msgid "Not detected"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:76
+msgid "Switching the Type-C port to WAN (host) immediately drops the USB/ADB connection. Perform it over Wi-Fi."
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:80
+msgid "WAN Settings"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:84
+msgid "WAN — use a USB Ethernet adapter as uplink"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:85
+msgid "LAN — share the connection to a computer over USB"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:114
+msgid "LAN subnet"
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:115
+msgid "DHCP needs the bundled udhcpc package; PPPoE needs the rp-pppoe plugin."
+msgstr ""
+
+#: src/pages/network/TypeC.jsx:118
+msgid "Validate"
+msgstr ""
+
+#: src/pages/services/Ddns.jsx:18
+msgid "API token"
+msgstr ""
+
+#: src/pages/services/Ddns.jsx:21
+msgid "Token"
+msgstr ""
+
+#: src/pages/services/Ddns.jsx:50
+msgid "The registered domain (zone) that contains the host name. Leave empty to use its last two labels; set it for names like example.com.cn."
+msgstr ""
+
+#: src/pages/services/Ddns.jsx:59
+msgid "The current address replaces [IP]."
+msgstr ""
+
+#: src/pages/services/Ddns.jsx:85
+msgid "Send address detection and updates through the local Xray proxy (socks)."
+msgstr ""
+
+#: src/pages/services/Ddns.jsx:90
+msgid "Minutes"
+msgstr ""
+
+#: src/pages/services/Ddns.jsx:91
+msgid "hours; 0 = only when the address changes"
+msgstr ""
+
+#: src/pages/services/Ddns.jsx:149
+msgid "Dynamic DNS keeps a host name pointing at this device’s changing public address, so port forwards and UPnP maps stay reachable by name."
+msgstr ""
+
+#: src/pages/services/SmartDNS.jsx:32
+msgid "Cache size"
+msgstr ""
+
+#: src/pages/services/SmartDNS.jsx:35
+msgid "Speed check"
+msgstr ""
+
+#: src/pages/services/SmartDNS.jsx:35
+msgid "Return the fastest IP address among the answers."
+msgstr ""
+
+#: src/pages/services/SmartDNS.jsx:36
+msgid "Dual-stack IP selection"
+msgstr ""
+
+#: src/pages/services/SmartDNS.jsx:37
+msgid "Prefetch domains"
+msgstr ""
+
+#: src/pages/services/SmartDNS.jsx:41
+msgid "Upstream DNS servers are set in Proxy → Basic Settings → DNS."
+msgstr ""
+
+#: src/pages/services/Upnp.jsx:91
+msgid "A 900s interval will result in %s notifications with the minimum max-age of 1800s"
+msgstr ""
+
+#: src/pages/services/Upnp.jsx:101
+msgid "The %s protocols allow clients on the local network to configure port maps/forwards on the router autonomously."
+msgstr ""
+
+#: src/pages/services/Upnp.jsx:103
+msgid "The uplink address {{ip}} is private (carrier-grade NAT), so port maps cannot be reached from the Internet and new ones are refused."
+msgstr ""
+
+#: src/pages/services/Upnp.jsx:107
+msgid "Delete all"
+msgstr ""
+
+#: src/pages/services/proxy/ACL.jsx:22 src/pages/services/proxy/ACL.jsx:87 src/pages/services/proxy/RuleManage.jsx:73 src/pages/services/proxy/RuleManage.jsx:151
+msgid "Remarks"
+msgstr ""
+
+#: src/pages/services/proxy/ACL.jsx:23
+msgid "Example:"
+msgstr ""
+
+#: src/pages/services/proxy/ACL.jsx:39 src/pages/services/proxy/ACL.jsx:89 src/pages/services/proxy/Basic.jsx:100 src/pages/services/proxy/Basic.jsx:105
+msgid "No Proxy"
+msgstr ""
+
+#: src/pages/services/proxy/ACL.jsx:45
+msgid "MAC addresses only take effect in No Proxy mode; use an IP address to select a node."
+msgstr ""
+
+#: src/pages/services/proxy/ACL.jsx:46 src/pages/services/proxy/Basic.jsx:30
+msgid "Proxy Node"
+msgstr ""
+
+#: src/pages/services/proxy/ACL.jsx:46
+msgid "Follows the global proxy settings when left on the global node."
+msgstr ""
+
+#: src/pages/services/proxy/ACL.jsx:47 src/pages/services/proxy/ACL.jsx:66
+msgid "Use global config"
+msgstr ""
+
+#: src/pages/services/proxy/ACL.jsx:82 src/pages/services/proxy/ProxyApp.jsx:18
+msgid "Access control"
+msgstr ""
+
+#: src/pages/services/proxy/ACL.jsx:82 src/pages/services/proxy/RuleManage.jsx:149
+msgid "Rules are matched from top to bottom."
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:21
+msgid "Use default node"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:22 src/pages/services/proxy/Basic.jsx:94 src/pages/services/proxy/Basic.jsx:124 src/pages/services/proxy/Subscribe.jsx:42
+msgid "Direct Connection"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:23 src/pages/services/proxy/Basic.jsx:124
+msgid "Blackhole (Block)"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:24 src/pages/services/proxy/Basic.jsx:93
+msgid "Close (Not use)"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:29
+msgid "Main switch"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:31 src/pages/services/proxy/NodeList.jsx:107
+msgid "No proxy nodes configured yet. Add a node or a subscription first."
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:33 src/pages/services/proxy/Basic.jsx:156
+msgid "Shunt"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:37 src/pages/services/proxy/Basic.jsx:40 src/pages/services/proxy/Basic.jsx:122
+msgid "Node"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:40
+msgid "Bind Local"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:40
+msgid "Listen on 127.0.0.1 only instead of all LAN interfaces."
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:49 src/pages/services/proxy/Basic.jsx:74
+msgid "Direct DNS"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:49
+msgid "One server per line. Supports https://, tls:// and quic://."
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:52
+msgid "Request protocol"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:58
+msgid "Remote DNS DoH"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:59 src/pages/services/proxy/Basic.jsx:73
+msgid "Remote DNS"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:59
+msgid "Queries are sent over TCP through the proxy, because the local SOCKS5 proxy only carries TCP."
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:62
+msgid "Public client subnet sent with DNS queries for GeoDNS routing (must not be a private IP)."
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:65
+msgid "Default DNS"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:67
+msgid "For domains not matched by any rule list:"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:68
+msgid "Remote DNS: prevents DNS leaks, though unlisted domestic domains may resolve to overseas IPs."
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:69
+msgid "Direct DNS: faster domestic resolution, but queries for unlisted domains leave unproxied."
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:70
+msgid "Smart: queries both upstreams; keeps the direct answer when it is a mainland China IP, otherwise uses the remote answer."
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:75
+msgid "Smart (ignore empty direct replies)"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:78
+msgid "Filter Proxy Host IPv6"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:79
+msgid "Force HTTPS SOA"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:80
+msgid "DNS Redirect"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:80
+msgid "Clients on the hotspot are redirected to this port automatically."
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:86 src/pages/services/proxy/RuleManage.jsx:206
+msgid "Direct List"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:87 src/pages/services/proxy/RuleManage.jsx:209
+msgid "Proxy List"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:88 src/pages/services/proxy/RuleManage.jsx:212
+msgid "Block List"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:89
+msgid "In shunt mode, traffic not matched by the lists above follows the shunt rules; the options below do not apply."
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:90
+msgid "GFW List"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:91
+msgid "China List"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:98 src/pages/services/proxy/Basic.jsx:103
+msgid "Default Proxy Mode"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:108
+msgid "Client Proxy"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:109
+msgid "Localhost Proxy"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:109
+msgid "Not yet supported on Android."
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:110
+msgid "Need per-device proxy modes or nodes? Configure Access control."
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:115 src/pages/services/proxy/RuleManage.jsx:222
+msgid "Shunt Rule"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:126
+msgid "Domain Strategy"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:128
+msgid "AsIs: match rules against the domain name only (default)."
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:129
+msgid "IPIfNonMatch: resolve the domain and re-check IP rules only when no domain rule matches."
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:130
+msgid "IPOnDemand: resolve the domain immediately whenever IP rules are present."
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:141
+msgid "Enable Node Log"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:142
+msgid "Log Level"
+msgstr ""
+
+#: src/pages/services/proxy/Basic.jsx:152
+msgid "Main"
+msgstr ""
+
+#: src/pages/services/proxy/NodeList.jsx:26
+msgid "Node Remarks"
+msgstr ""
+
+#: src/pages/services/proxy/NodeList.jsx:40
+msgid "Transport"
+msgstr ""
+
+#: src/pages/services/proxy/NodeList.jsx:91
+msgid "{{n}} nodes imported."
+msgstr ""
+
+#: src/pages/services/proxy/NodeList.jsx:103 src/pages/system/Software.jsx:79 src/pages/system/Software.jsx:140
+msgid "Checking…"
+msgstr ""
+
+#: src/pages/services/proxy/NodeList.jsx:104 src/pages/services/proxy/Subscribe.jsx:104
+msgid "Nodes"
+msgstr ""
+
+#: src/pages/services/proxy/NodeList.jsx:109 src/pages/services/proxy/shared.jsx:21
+msgid "default"
+msgstr ""
+
+#: src/pages/services/proxy/NodeList.jsx:120
+msgid "Use"
+msgstr ""
+
+#: src/pages/services/proxy/NodeList.jsx:129 src/pages/services/proxy/NodeList.jsx:130
+msgid "Share links"
+msgstr ""
+
+#: src/pages/services/proxy/NodeList.jsx:131
+msgid "Paste vmess://, vless://, trojan:// or ss:// links, one per line, or a base64 subscription."
+msgstr ""
+
+#: src/pages/services/proxy/NodeList.jsx:134
+msgid "Import"
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:19
+msgid "No patterns are used"
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:24
+msgid "Forwarding Settings"
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:25
+msgid "TCP No Redir Ports"
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:26
+msgid "UDP No Redir Ports"
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:27
+msgid "Ports that bypass transparent redirection completely (highest priority)."
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:30
+msgid "TCP Proxy Drop Ports"
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:31
+msgid "UDP Proxy Drop Ports"
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:32
+msgid "QUIC"
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:34
+msgid "TCP Redir Ports"
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:36
+msgid "Common Use"
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:36
+msgid "Only Web"
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:38
+msgid "UDP Redir Ports"
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:41
+msgid "Accepts single ports and ranges separated by commas.<br>Example: 21,80,443,1000:2000."
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:42
+msgid "IPv6 TProxy"
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:42
+msgid "Experimental; requires IPv6 connectivity on the selected node."
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:47
+msgid "Override the connection destination address"
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:48
+msgid "Replace the target IP with the sniffed domain name.<br />When off, sniffed domains are used only for routing decisions."
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:51
+msgid "Excluded Domains"
+msgstr ""
+
+#: src/pages/services/proxy/Other.jsx:51
+msgid "Sniffed domains in this list keep their original destination IP."
+msgstr ""
+
+#: src/pages/services/proxy/ProxyApp.jsx:15
+msgid "Node List"
+msgstr ""
+
+#: src/pages/services/proxy/ProxyApp.jsx:16
+msgid "Node Subscribe"
+msgstr ""
+
+#: src/pages/services/proxy/ProxyApp.jsx:17
+msgid "Rule Manage"
+msgstr ""
+
+#: src/pages/services/proxy/ProxyApp.jsx:19
+msgid "Other Settings"
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:88
+msgid "One entry per line. Supports domain:, full:, regexp: and geosite: prefixes."
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:174
+msgid "Enable adblock"
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:175
+msgid "GFW domains(gfwlist) Update URL"
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:176
+msgid "China IPs(chnroute) Update URL"
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:177
+msgid "China List(Chnlist) Update URL"
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:178
+msgid "GeoIP Update URL"
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:179
+msgid "Geosite Update URL"
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:180 src/pages/services/proxy/Subscribe.jsx:45
+msgid "Auto Update Mode"
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:182 src/pages/services/proxy/Subscribe.jsx:49 src/pages/services/proxy/Subscribe.jsx:99
+msgid "Every day"
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:185 src/pages/services/proxy/Subscribe.jsx:53
+msgid "Update Time"
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:197 src/pages/system/Software.jsx:73 src/pages/system/Software.jsx:128
+msgid "Download via proxy"
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:198 src/pages/services/proxy/Subscribe.jsx:94 src/pages/services/proxy/Subscribe.jsx:112 src/pages/system/Software.jsx:82 src/pages/system/Software.jsx:136
+msgid "Updating…"
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:198
+msgid "Manually update"
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:207
+msgid "Domains that always connect directly, one per line."
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:208
+msgid "IP addresses or CIDR ranges that always connect directly, one per line (e.g. 192.168.0.0/24 or 223.5.5.5)."
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:210
+msgid "Domains that always go through the proxy, one per line (e.g. example.com)."
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:211
+msgid "IP addresses or CIDR ranges that always go through the proxy, one per line (e.g. 8.8.4.4 or 35.24.0.0/16)."
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:213
+msgid "Domains to block, one per line."
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:214
+msgid "IP addresses or CIDR ranges to block, one per line."
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:215
+msgid "Lan IP List"
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:217
+msgid "Private and reserved IPv4 ranges that bypass the proxy. Remove a subnet here only if you intend to proxy LAN traffic."
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:219
+msgid "Private and reserved IPv6 ranges that bypass the proxy. Remove a prefix here only if you intend to proxy LAN traffic."
+msgstr ""
+
+#: src/pages/services/proxy/RuleManage.jsx:223
+msgid "Rule status"
+msgstr ""
+
+#: src/pages/services/proxy/Subscribe.jsx:26
+msgid "Subscribe Remark"
+msgstr ""
+
+#: src/pages/services/proxy/Subscribe.jsx:27 src/pages/services/proxy/Subscribe.jsx:103
+msgid "Subscribe URL"
+msgstr ""
+
+#: src/pages/services/proxy/Subscribe.jsx:28
+msgid "Filter keyword Mode"
+msgstr ""
+
+#: src/pages/services/proxy/Subscribe.jsx:31 src/pages/services/proxy/Subscribe.jsx:37
+msgid "Discard List"
+msgstr ""
+
+#: src/pages/services/proxy/Subscribe.jsx:32 src/pages/services/proxy/Subscribe.jsx:38
+msgid "Keep List"
+msgstr ""
+
+#: src/pages/services/proxy/Subscribe.jsx:33
+msgid "Discard List, Keep List First"
+msgstr ""
+
+#: src/pages/services/proxy/Subscribe.jsx:34
+msgid "Keep List, Discard List First"
+msgstr ""
+
+#: src/pages/services/proxy/Subscribe.jsx:39
+msgid "User-Agent"
+msgstr ""
+
+#: src/pages/services/proxy/Subscribe.jsx:40
+msgid "Subscribe URL Access Method"
+msgstr ""
+
+#: src/pages/services/proxy/Subscribe.jsx:48 src/pages/services/proxy/Subscribe.jsx:99
+msgid "Loop Mode"
+msgstr ""
+
+#: src/pages/services/proxy/Subscribe.jsx:52
+msgid "Update Interval(hour)"
+msgstr ""
+
+#: src/pages/services/proxy/Subscribe.jsx:94
+msgid "Manual subscription All"
+msgstr ""
+
+#: src/pages/services/proxy/Subscribe.jsx:95
+msgid "Delete All Subscribe Node"
+msgstr ""
+
+#: src/pages/services/proxy/Subscribe.jsx:104
+msgid "Subscribe Info"
+msgstr ""
+
+#: src/pages/services/proxy/Subscribe.jsx:110
+msgid "Delete the subscribed node"
+msgstr ""
+
+#: src/pages/services/proxy/Subscribe.jsx:112
+msgid "Manual subscription"
+msgstr ""
+
+#: src/pages/status/FirewallStatus.jsx:61
+msgid "Only AndroidWrt chains"
+msgstr ""
+
+#: src/pages/status/Logs.jsx:34
+msgid "Access log"
+msgstr ""
+
+#: src/pages/status/Logs.jsx:39
+msgid "Auto refresh"
+msgstr ""
+
+#: src/pages/status/Overview.jsx:35
+msgid "Charging"
+msgstr ""
+
+#: src/pages/status/Overview.jsx:35
+msgid "Discharging"
+msgstr ""
+
+#: src/pages/status/Overview.jsx:35
+msgid "Full"
+msgstr ""
+
+#: src/pages/status/Overview.jsx:35
+msgid "Not charging"
+msgstr ""
+
+#: src/pages/status/Overview.jsx:36
+msgid "AC adapter"
+msgstr ""
+
+#: src/pages/status/Overview.jsx:36
+msgid "Wireless charger"
+msgstr ""
+
+#: src/pages/status/Overview.jsx:42 src/pages/status/Overview.jsx:50
+msgid "Battery"
+msgstr ""
+
+#: src/pages/status/Overview.jsx:45
+msgid "Level"
+msgstr ""
+
+#: src/pages/status/Overview.jsx:50
+msgid "Power source"
+msgstr ""
+
+#: src/pages/status/Overview.jsx:51
+msgid "Temperature"
+msgstr ""
+
+#: src/pages/status/Overview.jsx:52
+msgid "Voltage"
+msgstr ""
+
+#: src/pages/status/Overview.jsx:159
+msgid "No node selected"
+msgstr ""
+
+#: src/pages/status/Processes.jsx:44
+msgid "Kill"
+msgstr ""
+
+#: src/pages/status/Realtime.jsx:115
+msgid "Showing the %d connections with the most traffic out of %d."
+msgstr ""
+
+#: src/pages/system/Administration.jsx:49
+msgid "RUNNING"
+msgstr ""
+
+#: src/pages/system/Administration.jsx:49
+msgid "NOT RUNNING"
+msgstr ""
+
+#: src/pages/system/Administration.jsx:70
+msgid "Log in as root with the router password. The configuration files are in {{dir}}; changes saved there are applied automatically."
+msgstr ""
+
+#: src/pages/system/Administration.jsx:152
+msgid "Changes the administrator password for accessing this web interface."
+msgstr ""
+
+#: src/pages/system/Backup.jsx:53
+msgid "To restore configuration files, you can upload a previously generated backup archive here. To reset the system to its initial state, click \"Perform reset\"."
+msgstr ""
+
+#: src/pages/system/Backup.jsx:66
+msgid "Core components are updated on the Software page."
+msgstr ""
+
+#: src/pages/system/Backup.jsx:72
+msgid "The uploaded backup archive appears to be valid and contains the files listed below. Press \"Continue\" to restore the backup and restart the services, or \"Cancel\" to abort the operation."
+msgstr ""
+
+#: src/pages/system/Crontab.jsx:16
+msgid "Jobs run as root through /system/bin/sh. Their output goes to the cron log in %s."
+msgstr ""
+
+#: src/pages/system/Reboot.jsx:47
+msgid "Root on this device is temporary (it is lost on every reboot). After the reboot, AndroidWrt only comes back once root has been obtained again; with the AndroidWrt Lite app installed that happens automatically."
+msgstr ""
+
+#: src/pages/system/Reboot.jsx:61
+msgid "Reboot the device now? Hotspot clients lose their connection until it is back."
+msgstr ""
+
+#: src/pages/system/Software.jsx:42
+msgid "Version {{version}} is available."
+msgstr ""
+
+#: src/pages/system/Software.jsx:52
+msgid "The app that installs AndroidWrt on this device and starts it after boot."
+msgstr ""
+
+#: src/pages/system/Software.jsx:57 src/pages/system/Software.jsx:133 src/pages/system/Software.jsx:136
+msgid "Update"
+msgstr ""
+
+#: src/pages/system/Software.jsx:58
+msgid "Last check"
+msgstr ""
+
+#: src/pages/system/Software.jsx:61
+msgid "Release notes"
+msgstr ""
+
+#: src/pages/system/Software.jsx:63
+msgid "Downloading…"
+msgstr ""
+
+#: src/pages/system/Software.jsx:68
+msgid "Update source"
+msgstr ""
+
+#: src/pages/system/Software.jsx:68
+msgid "URL of the update manifest (androidwrt-lite.json, written by android/build.sh next to the APK)."
+msgstr ""
+
+#: src/pages/system/Software.jsx:71
+msgid "Install updates automatically"
+msgstr ""
+
+#: src/pages/system/Software.jsx:71
+msgid "Checked once a day. AndroidWrt restarts for a few seconds after an update."
+msgstr ""
+
+#: src/pages/system/Software.jsx:79 src/pages/system/Software.jsx:140
+msgid "Check for updates"
+msgstr ""
+
+#: src/pages/system/Software.jsx:82
+msgid "Install update"
+msgstr ""
+
+#: src/pages/system/Software.jsx:114
+msgid "GeoIP / GeoSite data"
+msgstr ""
+
+#: src/pages/system/Software.jsx:127
+msgid "Core components are downloaded from their official GitHub releases (arm64)."
+msgstr ""
+
+#: src/pages/system/Software.jsx:128
+msgid "Use the local Xray proxy when GitHub is not reachable directly."
+msgstr ""
+
+#: src/pages/system/System.jsx:44
+msgid "{{method}} (temporary, lost on reboot)"
+msgstr ""
+
+#: src/pages/system/System.jsx:72
+msgid "Stored in this browser only."
+msgstr ""
+
+#: src/pages/system/System.jsx:75
+msgid "Light"
+msgstr ""
+
+#: src/pages/system/System.jsx:76
+msgid "Dark"
+msgstr ""
+

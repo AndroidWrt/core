@@ -1,0 +1,26 @@
+{
+  "name": "androidwrt-ui",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AndroidWrt web panel",
+  "license": "SEE LICENSE IN ../LICENSE",
+  "author": "AndroidWrt Foundation & Hikaru <i@rua.moe>",
+  "homepage": "https://androidwrt.org",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "i18next": "^23.15.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-i18next": "^15.0.2",
+    "react-icons": "^5.3.0",
+    "react-router-dom": "6.26.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.3.2",
+    "vite": "5.4.8"
+  }
+}

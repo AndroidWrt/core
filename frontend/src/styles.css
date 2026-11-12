@@ -1,0 +1,489 @@
+/* SPDX-License-Identifier: LicenseRef-AndroidWrt
+ * Copyright (C) 2026 AndroidWrt Foundation & Hikaru (i@rua.moe) - https://androidwrt.org
+ * Keep this notice in copies and derivative works; commercial use requires written permission (LICENSE). */
+/* AndroidWrt · Aurora-inspired theme (Apple / Vercel)
+   Layout always uses CSS logical properties (inline-start/end), so RTL languages are mirrored automatically. */
+:root,
+:root[data-theme="dark"]{
+  color-scheme: only dark;   /* only: prevent the browser from force-darkening/lightening (Samsung Internet etc.) */
+  --bg:#05070e;
+  --surface:#0b0f18;
+  --surface-2:#131925;
+  --surface-hover:#111722;
+  --border:#1c2432;
+  --border-soft:#151b26;
+  --text:#e7ecf4;
+  --text-2:#aeb8c7;
+  --muted:#6f7a8c;
+  --accent:#4cc646;            /* brand green (text/icons/highlights, brightened on dark backgrounds) */
+  --accent-bg:#1f8f1c;         /* button/switch background (contrast with white text ≥4.4:1) */
+  --accent-weak:rgba(50,180,45,.14);
+  --accent-fg:#fff;
+  --logo-green:#32B42D; --logo-ink:#d9e0e8; --logo-paper:var(--surface);
+  --success:#3fb950; --success-bg:rgba(63,185,80,.13);
+  --warn:#d29922;    --warn-bg:rgba(210,153,34,.13);
+  --danger:#f85149;  --danger-bg:rgba(248,81,73,.13);
+  /* stronger translucent tones: fallbacks for color-mix() fills in WebViews before Chrome 111 (vite.config.js) */
+  --accent-mid:rgba(76,198,70,.35); --success-mid:rgba(63,185,80,.4); --warn-mid:rgba(210,153,34,.4); --danger-mid:rgba(248,81,73,.4);
+  --focus:rgba(50,180,45,.35);
+  --sh-sm:0 1px 2px rgba(0,0,0,.4);
+  --sh-md:0 10px 30px rgba(0,0,0,.45);
+  /* Chart series (categorical slots 1-3, validated for CVD separation and contrast on --surface) */
+  --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70;
+}
+:root[data-theme="light"]{
+  color-scheme: only light;
+  --bg:#ffffff;                /* white background; cards are white too, separated by thin borders (Vercel style) */
+  --surface:#ffffff;
+  --surface-2:#f6f8fa;
+  --surface-hover:#f2f4f7;
+  --border:#e4e7ec;
+  --border-soft:#eef0f3;
+  --text:#101828;
+  --text-2:#475067;
+  --muted:#7d8799;
+  --accent:#1f8f1c;
+  --accent-bg:#1f8f1c;
+  --accent-weak:rgba(50,180,45,.1);
+  --logo-green:#32B42D; --logo-ink:#273036; --logo-paper:#fff;
+  --success:#1a8f3c; --success-bg:rgba(26,143,60,.1);
+  --warn:#a86d14;    --warn-bg:rgba(183,121,31,.12);
+  --danger:#d83b34;  --danger-bg:rgba(216,59,52,.1);
+  --accent-mid:rgba(31,143,28,.35); --success-mid:rgba(26,143,60,.4); --warn-mid:rgba(168,109,20,.4); --danger-mid:rgba(216,59,52,.4);
+  --focus:rgba(31,143,28,.25);
+  --sh-sm:0 1px 2px rgba(16,24,40,.06);
+  --sh-md:0 10px 30px rgba(16,24,40,.12);
+  --series-1:#2a78d6; --series-2:#eb6834; --series-3:#1baf7a;
+}
+:root{
+  --r:10px; --r-sm:8px; --r-lg:14px;
+  --side-w:240px; --top-h:56px; --gutter:20px;
+  --font: -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,"Noto Sans","PingFang SC","Hiragino Sans","Microsoft YaHei",sans-serif;
+  --mono: ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{-webkit-tap-highlight-color:transparent}
+html,body,#root{height:100%}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+button{font:inherit;color:inherit}
+.mono{font-family:var(--mono);font-size:12.5px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.ta-end{text-align:end}
+.boot{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted)}
+
+/* ---------- Frame ---------- */
+.app{display:flex;min-height:100%}
+.sidebar{position:fixed;inset-block:0;inset-inline-start:0;width:var(--side-w);z-index:40;
+  display:flex;flex-direction:column;background:var(--surface);border-inline-end:1px solid var(--border);
+  transition:transform .22s ease}
+.brand{display:flex;align-items:center;gap:10px;height:var(--top-h);padding-inline:18px;border-block-end:1px solid var(--border)}
+.brand .logo-icon{flex:none;display:block}
+.brand .logo-word{flex:none;display:block}
+.menu{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 10px 16px} /* min-height:0 lets a column flex item shrink, and so scroll */
+.menu .group{padding:14px 10px 6px;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.menu a{display:flex;align-items:center;gap:10px;min-height:36px;padding:7px 10px;margin-block-end:1px;border-radius:8px;
+  color:var(--text-2);font-weight:500;line-height:1.3;transition:background .12s,color .12s}
+.menu a .ic{display:flex;flex:none;color:var(--muted);transition:color .12s}
+.menu a:hover{background:var(--surface-hover);color:var(--text)}
+.menu a.active{background:var(--accent-weak);color:var(--accent)}
+.menu a.active .ic{color:var(--accent)}
+.sidebar .foot{display:flex;align-items:center;gap:8px;padding:12px 18px;border-block-start:1px solid var(--border);
+  color:var(--muted);font-size:12px;min-width:0}
+.sidebar .foot .dot{width:7px;height:7px;flex:none;border-radius:50%}
+.sidebar .foot .host{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.content{flex:1;min-width:0;margin-inline-start:var(--side-w);display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;height:var(--top-h);padding-inline:var(--gutter);
+  background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);
+  border-block-end:1px solid var(--border)}
+.topbar .title{flex:1;min-width:0;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spacer{flex:1}
+.topbar .spacer{display:none}
+.hamburger{display:none;flex:none;width:36px;height:36px;align-items:center;justify-content:center;border-radius:8px;
+  background:var(--surface);border:1px solid var(--border);cursor:pointer}
+.iconbtn{flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;
+  background:var(--surface);border:1px solid var(--border);color:var(--text-2);cursor:pointer;transition:background .12s,color .12s}
+.iconbtn:hover{background:var(--surface-hover);color:var(--text)}
+.page{width:100%;max-width:1080px;margin-inline:auto;padding:var(--gutter)}
+.pagedesc{margin:0 0 14px;color:var(--muted);font-size:13px}
+.backdrop{display:none}
+
+/* ---------- Cards / sections ---------- */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px 18px;margin-block-end:14px;min-width:0}
+.card>h3,.card-h h3{margin:0 0 12px;font-size:14.5px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-block-end:12px}
+.card-h h3{margin:0}
+.card-x{display:flex;align-items:center;gap:8px;flex:none}
+.card h3 .sub{color:var(--muted);font-weight:400;font-size:12.5px;letter-spacing:0}
+.empty{padding:18px 4px;color:var(--muted);text-align:center}
+
+/* ---------- Forms (LuCI cbi-value) ---------- */
+.cbi-row{display:grid;grid-template-columns:minmax(150px,32%) minmax(0,1fr);gap:6px 18px;align-items:start;
+  padding-block:9px;border-block-start:1px solid var(--border-soft)}
+.cbi-row:first-child,.card-h+.cbi-row{border-block-start:none}
+.cbi-title{padding-block-start:8px;color:var(--text-2);font-weight:500;font-size:13.5px;line-height:1.35;overflow-wrap:anywhere}
+.cbi-field{min-width:0}
+.cbi-desc{margin-block-start:6px;color:var(--muted);font-size:12px;line-height:1.5}
+.cbi-static{padding-block:8px;line-height:1.4;overflow-wrap:anywhere}
+.cbi-check{display:inline-flex;align-items:center;min-height:36px}
+.cbi-row.wide{grid-template-columns:minmax(0,1fr)}
+.cbi-row.wide .cbi-title{padding-block-start:0}
+.cbi-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-block:4px 18px}
+
+input,select,textarea{width:100%;min-width:0;min-height:36px;padding:7px 11px;background:var(--surface-2);color:var(--text);
+  border:1px solid var(--border);border-radius:var(--r-sm);font:inherit;font-size:14px;line-height:1.4;
+  transition:border-color .12s,box-shadow .12s}
+select{appearance:none;-webkit-appearance:none;padding-inline-end:32px;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+[dir="rtl"] select{background-position:17px 50%,12px 50%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.8}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--focus)}
+textarea{min-height:96px;resize:vertical;font-family:var(--mono);font-size:12.5px;line-height:1.55}
+input[type=checkbox],input[type=radio]{width:16px;height:16px;min-height:0;padding:0;accent-color:var(--accent);flex:none}
+.check{display:inline-flex;align-items:center;gap:7px;min-height:36px;color:var(--text-2);font-size:13px;cursor:pointer;white-space:nowrap}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block-end:12px}
+.toolbar select{flex:1 1 180px;width:auto;max-width:280px}
+.toolbar .btn,.toolbar .check{flex:none}
+
+/* ---------- Switch ---------- */
+.switch{position:relative;display:inline-block;flex:none;width:40px;height:23px;cursor:pointer}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;transition:background .18s,border-color .18s}
+.slider::before{content:"";position:absolute;width:17px;height:17px;inset-block-start:2px;inset-inline-start:2px;background:#fff;border-radius:50%;
+  box-shadow:var(--sh-sm);transition:transform .18s ease}
+/* In the light theme the off-state track needs enough contrast, otherwise it is nearly invisible on white cards */
+:root[data-theme="light"] .slider{background:#dfe3e8;border-color:#cdd3db}
+.switch input:checked+.slider{background:var(--accent-bg);border-color:var(--accent-bg)}
+.switch input:checked+.slider::before{transform:translateX(17px)}
+[dir="rtl"] .switch input:checked+.slider::before{transform:translateX(-17px)}
+.switch input:focus-visible+.slider{box-shadow:0 0 0 3px var(--focus)}
+.switch input:disabled+.slider{opacity:.45;cursor:not-allowed}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:7px 15px;
+  background:var(--accent-bg);color:var(--accent-fg);border:1px solid transparent;border-radius:var(--r-sm);
+  font-weight:600;font-size:13.5px;line-height:1.2;cursor:pointer;white-space:nowrap;transition:filter .12s,background .12s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{filter:brightness(.95)}
+.btn:disabled{opacity:.5;cursor:default;filter:none}
+.btn.sec{background:var(--surface-2);color:var(--text);border-color:var(--border)}
+.btn.sec:hover{background:var(--surface-hover);filter:none}
+.btn.ghost{background:transparent;color:var(--text-2);border-color:var(--border)}
+.btn.ghost:hover{background:var(--surface-hover);color:var(--text);filter:none}
+.btn.danger{background:var(--danger)}
+.btn.sm{min-height:30px;padding:4px 11px;font-size:12.5px}
+
+/* ---------- Badges ---------- */
+.pill{display:inline-flex;align-items:center;flex:none;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.5;
+  border:1px solid transparent;white-space:nowrap}
+.pill.on{background:var(--success-bg);color:var(--success);border-color:color-mix(in srgb,var(--success) 28%,transparent)}
+.pill.off{background:var(--surface-2);color:var(--muted);border-color:var(--border)}
+.pill.warn{background:var(--warn-bg);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 28%,transparent)}
+.pill.err{background:var(--danger-bg);color:var(--danger);border-color:color-mix(in srgb,var(--danger) 28%,transparent)}
+/* Firewall zone colors: same as LuCI (lan green / wan red) */
+.pill.zone-lan{background:var(--success-bg);color:var(--success);border-color:color-mix(in srgb,var(--success) 28%,transparent)}
+.pill.zone-wan{background:var(--danger-bg);color:var(--danger);border-color:color-mix(in srgb,var(--danger) 28%,transparent)}
+.tag{flex:none;padding:2px 7px;border-radius:5px;background:var(--surface-2);border:1px solid var(--border);
+  color:var(--text-2);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;gap:2px;margin-block-end:12px;border-block-end:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:9px 14px;margin-block-end:-1px;background:none;border:none;border-block-end:2px solid transparent;
+  color:var(--muted);font-weight:500;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--accent);border-block-end-color:var(--accent)}
+
+/* ---------- Tables ---------- */
+.tablewrap{overflow-x:auto;margin-inline:-4px;padding-inline:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 10px;text-align:start;vertical-align:top;border-block-end:1px solid var(--border-soft)}
+th{color:var(--muted);font-weight:600;font-size:12px;white-space:nowrap}
+tr:last-child td{border-block-end:none}
+.kv td{padding:8px 4px}
+.kv td:first-child{width:36%;color:var(--text-2);font-weight:500;padding-inline-end:14px}
+.kv td:last-child{overflow-wrap:anywhere}
+/* Bidirectional text: numbers/addresses/versions take their direction from their content so they are not reordered in RTL languages (e.g. dates, "272 MiB / 2 GiB") */
+.v,.kv td:last-child,.cbi-static,.bar>span,.node .sub{unicode-bidi:plaintext}
+[dir="rtl"] .kv td:last-child,[dir="rtl"] .cbi-static,[dir="rtl"] .bar>span{text-align:right}
+.cbi-desc,.login-hint,.pagedesc,.card h3 .sub,.warnbox{text-wrap:pretty}
+.kv.compact td{padding-block:5px}
+
+/* ---------- Progress bars (LuCI overview memory bars) ---------- */
+.barrow{display:grid;grid-template-columns:minmax(120px,32%) minmax(0,1fr);gap:6px 18px;align-items:center;padding-block:6px}
+.barlabel{color:var(--text-2);font-weight:500;font-size:13.5px}
+.bar{position:relative;height:24px;border-radius:7px;background:var(--surface-2);border:1px solid var(--border-soft);overflow:hidden}
+.bar>div{position:absolute;inset-block:0;inset-inline-start:0;background:color-mix(in srgb,var(--accent) 35%,transparent)}
+.bar.near>div{background:color-mix(in srgb,var(--warn) 40%,transparent)}
+.bar.over>div{background:color-mix(in srgb,var(--danger) 40%,transparent)}
+.bar>span{position:relative;display:block;padding-inline:9px;line-height:22px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Nodes ---------- */
+.node{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-block-end:8px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface-2)}
+.node.active{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:var(--accent-weak)}
+.node .meta{flex:1;min-width:0}
+.node .name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node .sub{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node-x{display:flex;align-items:center;gap:6px;flex:none}
+
+/* ---------- Responsive tables (LuCI data-title) ---------- */
+.rtable td{white-space:nowrap}
+.rtable td.mono{white-space:nowrap}
+.rtable .rt-empty td{white-space:normal;color:var(--muted);text-align:center;padding-block:16px}
+.card:has(> .rtable){overflow-x:auto}
+
+/* ---------- Interfaces ---------- */
+.ifgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.ifgrid .card{margin:0}
+.iface-head{display:flex;align-items:center;gap:12px;margin-block-end:10px}
+.iface-ic{width:38px;height:38px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:9px;
+  background:var(--surface-2);border:1px solid var(--border);color:var(--text-2)}
+.iface-t{flex:1;min-width:0}
+.iface-name{font-weight:650;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iface-head .pill{white-space:normal;max-width:48%;text-align:center}
+
+/* ---------- Realtime graphs ---------- */
+.lchart{position:relative;direction:ltr;margin-block:4px 0;touch-action:pan-y}
+.lchart svg{display:block;overflow:visible;outline:none}
+.lchart svg:focus-visible{box-shadow:0 0 0 3px var(--focus);border-radius:4px}
+.lc-grid{stroke:var(--border-soft);stroke-width:1;shape-rendering:crispEdges}
+.lc-base{stroke:var(--border);stroke-width:1;shape-rendering:crispEdges}
+.lc-cross{stroke:var(--muted);stroke-width:1;shape-rendering:crispEdges}
+.lc-ylab,.lc-xlab{fill:var(--muted);font-size:11px;font-family:var(--font);font-variant-numeric:tabular-nums}
+.lc-dot{stroke:var(--surface);stroke-width:2}
+.lc-tip{position:absolute;inset-block-start:8px;z-index:3;min-width:150px;padding:8px 10px;pointer-events:none;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);box-shadow:var(--sh-md);font-size:12px}
+.lc-tip-t{margin-block-end:4px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lc-tip-r{display:flex;align-items:center;gap:7px;white-space:nowrap;line-height:1.7}
+.lc-tip-r b{font-weight:600;font-variant-numeric:tabular-nums}
+.lc-key{flex:none;display:inline-block;width:12px;height:2px;border-radius:1px}
+.lc-window{margin:6px 0 10px;color:var(--muted);font-size:12px;text-align:end}
+.lc-stats{display:grid;gap:2px}
+.lc-srow{display:grid;grid-template-columns:minmax(140px,1.2fr) repeat(3,minmax(0,1fr));gap:4px 14px;align-items:start;line-height:1.5;
+  padding-block:7px;border-block-start:1px solid var(--border-soft);font-size:13px}
+.lc-sname{display:flex;align-items:center;gap:8px;min-height:1.5em;color:var(--text-2);font-weight:500}
+.lc-sval{font-variant-numeric:tabular-nums;unicode-bidi:plaintext;overflow-wrap:anywhere}
+.lchart-empty{padding:40px 0;text-align:center}
+select.lc-ifsel{width:auto;min-width:130px}
+
+/* ---------- Signal bars (cellular) ---------- */
+.sigbars{display:inline-flex;align-items:flex-end;gap:2px;height:16px;margin-inline-end:6px;vertical-align:middle}
+.sigbars i{display:block;width:4px;border-radius:1px;background:var(--border)}
+.sigbars i.on{background:var(--text-2)}
+
+/* ---------- Diagnostics / processes / firewall status / crontab ---------- */
+.diag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.diag-title{margin-block-end:6px;color:var(--text-2);font-weight:600;font-size:13px}
+.diag-tool .combo>select{flex:0 0 90px}
+.proc-search{width:180px;min-height:30px;padding:4px 10px;font-size:13px}
+.proc-cmd{display:inline-block;max-width:340px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.row-actions.nowrap{flex-wrap:nowrap}
+.acl-table input{min-width:7em}
+.acl-table select{width:auto;min-width:6.5em}
+.fw-chain{margin-block-end:12px}
+.fw-chain-h{margin-block-end:4px}
+.fw-chain pre.log{max-height:none;font-size:11.5px;white-space:pre;word-break:normal}
+textarea.crontab{min-height:240px}
+
+/* ---------- Logs ---------- */
+pre.log{margin:0;padding:12px 14px;max-height:65vh;overflow:auto;background:var(--bg);color:var(--text-2);
+  border:1px solid var(--border);border-radius:var(--r);font:12px/1.55 var(--mono);white-space:pre-wrap;word-break:break-all}
+
+/* ---------- SMS ---------- */
+.badge{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:18px;height:18px;padding:0 5px;
+  border-radius:999px;background:var(--accent-bg);color:var(--accent-fg);font-size:11px;font-weight:700;line-height:1}
+.menu a .badge{margin-inline-start:auto}
+.sms{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:14px;align-items:start;margin-block:12px 14px}
+.sms>.card{margin:0}
+.sms-list{padding-inline:8px;padding-block-end:8px}
+.sms-list>.card-h{padding-inline:8px}
+.sms-threads{list-style:none;margin:0;padding:0;max-height:62vh;overflow:auto}
+.sms-threads button{display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;padding:9px 10px;border:0;
+  border-radius:var(--r-sm);background:none;color:var(--text);font:inherit;text-align:start;cursor:pointer}
+.sms-threads button:hover{background:var(--surface-hover)}
+.sms-threads button.active{background:var(--accent-weak)}
+.sms-threads .top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.sms-threads .num,.sms-thread .num{font-weight:600;unicode-bidi:plaintext}
+.sms-threads .when{flex:none;color:var(--muted);font-size:11.5px}
+.sms-threads .prev{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--text-2);font-size:12.5px}
+.sms-threads .prev.err{color:var(--danger)}
+.sms-thread{display:flex;flex-direction:column;min-height:420px}
+.sms-thread .card-h h3{align-items:center}
+.sms-back{display:none}
+.sms-msgs{flex:1;display:flex;flex-direction:column;gap:8px;max-height:56vh;min-height:160px;overflow:auto;padding:4px 2px 12px}
+.sms-day{align-self:center;padding-block:6px 2px;color:var(--muted);font-size:11.5px}
+.bubble{align-self:flex-start;max-width:78%;padding:8px 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);
+  font-size:13.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.bubble.out{align-self:flex-end;background:var(--accent-weak);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.bubble.failed{border-color:color-mix(in srgb,var(--danger) 45%,transparent)}
+.bubble .meta{display:flex;align-items:center;gap:8px;margin-block-start:4px;color:var(--muted);font-size:11px;white-space:normal}
+.bubble .meta .err{color:var(--danger)}
+.bubble .del{display:inline-flex;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;opacity:0;transition:opacity .12s}
+.bubble:hover .del{opacity:1}
+.bubble .del:focus-visible{opacity:1} /* its own rule: Chromium 83 (the Lite app's WebView) drops a list with :focus-visible */
+@media (hover:none){.bubble .del{opacity:1}}
+.sms-compose{display:flex;flex-direction:column;gap:8px;padding-block-start:12px;border-block-start:1px solid var(--border)}
+.sms-compose textarea{min-height:72px;font-family:var(--font);font-size:13.5px}
+.sms-compose .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sms-compose .count{color:var(--muted);font-size:12px}
+@media (max-width:899px){
+  .sms{grid-template-columns:minmax(0,1fr)}
+  .sms.has-sel>.sms-list,.sms:not(.has-sel)>.sms-thread{display:none}
+  .sms-back{display:inline-flex}
+}
+
+/* ---------- Notices ---------- */
+.warnbox{margin-block-start:12px;padding:10px 12px;border-radius:var(--r);background:var(--warn-bg);color:var(--warn);
+  border:1px solid color-mix(in srgb,var(--warn) 28%,transparent);font-size:12.5px;line-height:1.5}
+.toast{position:fixed;inset-block-end:20px;inset-inline-start:50%;transform:translateX(-50%);z-index:100;max-width:min(92vw,560px);
+  padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-md);
+  font-size:13px;font-weight:500;animation:pop .2s ease}
+[dir="rtl"] .toast{transform:translateX(50%)}
+.toast.err{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}
+.toast.ok{color:var(--success);border-color:color-mix(in srgb,var(--success) 45%,transparent)}
+@keyframes pop{from{opacity:0;margin-block-end:-8px}to{opacity:1;margin-block-end:0}}
+
+/* ---------- Root gating (greyed out) ---------- */
+.disabled-overlay{position:relative}
+.disabled-overlay.on>.mask{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;
+  background:color-mix(in srgb,var(--bg) 50%,transparent);border-radius:var(--r-lg)}
+.disabled-overlay .masktag{padding:9px 16px;background:var(--surface);color:var(--warn);border:1px solid var(--border);
+  border-radius:var(--r-sm);font-weight:600;font-size:13px;box-shadow:var(--sh-sm)}
+.disabled-overlay.on .inner{opacity:.4;pointer-events:none;user-select:none}
+
+/* ---------- Login ---------- */
+.login-wrap{min-height:100%;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:24px 16px;
+  background:radial-gradient(900px 480px at 50% -10%,var(--accent-weak),transparent),var(--bg)}
+.login-card{--logo-paper:var(--surface)}
+.login-card{width:100%;max-width:380px;display:flex;flex-direction:column;gap:8px;padding:28px 24px;
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--sh-md)}
+.login-logo{display:flex;flex-direction:column;align-items:center;gap:12px;margin-block-end:6px}
+.login-logo .logo-icon,.login-logo .logo-word{display:block}
+.login-sub{text-align:center;color:var(--muted);font-size:12.5px;margin-block-end:10px}
+.login-title{font-weight:600;font-size:15px}
+.login-desc{color:var(--muted);font-size:12.5px;margin-block-end:4px}
+.login-label{margin-block-start:6px;color:var(--text-2);font-size:12.5px;font-weight:500}
+.login-btn{margin-block-start:12px;min-height:40px}
+.login-err{padding:8px 10px;border-radius:var(--r-sm);background:var(--danger-bg);color:var(--danger);font-size:12.5px}
+.login-hint{margin-block-start:8px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.5}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px){
+  .sidebar{transform:translateX(-100%);box-shadow:var(--sh-md)}
+  [dir="rtl"] .sidebar{transform:translateX(100%)}
+  .sidebar.open{transform:none}
+  .content{margin-inline-start:0}
+  .hamburger{display:flex}
+  .backdrop.show{display:block;position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.5)}
+}
+@media (max-width: 640px){
+  :root{--gutter:12px;--top-h:52px}
+  .card{padding:14px 14px;border-radius:12px}
+  .cbi-row{grid-template-columns:minmax(0,1fr);gap:6px;padding-block:10px}
+  .cbi-title{padding-block-start:0}
+  .barrow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .kv td:first-child{width:42%}
+  .cbi-actions .btn{flex:1}
+  .ifgrid{grid-template-columns:minmax(0,1fr)}
+  .topbar{gap:6px}
+  .topbar .pill{display:none}
+  .iconbtn,.hamburger{width:34px;height:34px}
+  /* Tabs: share the width equally when they fit, scroll horizontally when they don't; never break inside a word */
+  .tab{flex:1 0 auto;padding:8px 10px;white-space:nowrap;text-align:center}
+
+  /* Tables: one block per row, column title before each cell */
+  .rtable,.rtable tbody,.rtable tr,.rtable td{display:block;width:100%}
+  .rtable thead{display:none}
+  .rtable tr{padding-block:8px;border-block-end:1px solid var(--border-soft)}
+  .rtable tr:last-child{border-block-end:none}
+  .rtable td,.rtable td.mono{display:flex;gap:12px;align-items:baseline;padding:3px 0;border:none;white-space:normal;overflow-wrap:anywhere}
+  .rtable td>.v{flex:1 1 auto;min-width:0}
+  .rtable td::before{content:attr(data-title);flex:0 0 40%;color:var(--muted);font-size:12px;font-family:var(--font);white-space:normal}
+  .rtable td.ta-end{justify-content:flex-start;text-align:start}
+  .rtable .rt-empty td::before,.rtable td[data-title=""]::before{content:none}
+  .rtable .rt-empty td{justify-content:center}
+  .card:has(> .rtable){overflow-x:visible}
+
+  .lc-srow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lc-sname{grid-column:1/-1}
+
+  .node{flex-wrap:wrap}
+  .node .meta{flex:1 1 calc(100% - 80px)}
+  .node-x{width:100%;justify-content:flex-end}
+}
+
+/* ---------- In-app sub-page navigation (Passwall top sub-pages) ---------- */
+.subnav{display:flex;gap:4px;margin-block-end:14px;padding:4px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);overflow-x:auto;scrollbar-width:none}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{flex:none;padding:7px 13px;border-radius:var(--r-sm);color:var(--text-2);font-weight:500;font-size:13.5px;white-space:nowrap;
+  transition:background .12s,color .12s}
+.subnav a:hover{background:var(--surface-hover);color:var(--text)}
+.subnav a.active{background:var(--accent-weak);color:var(--accent);font-weight:600}
+
+/* ---------- Form extras ---------- */
+.combo{display:flex;flex-wrap:wrap;gap:8px}
+.combo>select{flex:1 1 200px;width:auto}
+.combo>input{flex:1 1 200px;width:auto}
+.checks{display:flex;flex-wrap:wrap;gap:0 18px}
+.mt{margin-block-start:8px}
+.warn-text{color:var(--warn)}
+.err-text{color:var(--danger)}
+.small{font-size:12px}
+.desc-list{margin:0;padding-inline-start:16px}
+.desc-list li+li{margin-block-start:2px}
+.ellipsis{overflow-wrap:anywhere}
+.ta-end{text-align:end}
+.row-actions{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px}
+.iconbtn.sm{width:30px;height:30px}
+.iconbtn:disabled{opacity:.4;cursor:default}
+.toolbar.end{justify-content:flex-end;margin-block:12px 0}
+.cbi-desc abbr{text-decoration:underline dotted;cursor:help}
+.cbi-desc code,.card h3 .sub code{font-family:var(--mono);font-size:.95em}
+
+/* ---------- Dialog (LuCI ui.showModal) ---------- */
+.modal-back{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.5)}
+.modal{width:100%;max-width:520px;max-height:85vh;overflow:auto;padding:18px 20px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-md);animation:pop .15s ease}
+.modal h3{margin:0 0 10px;font-size:15px;font-weight:600}
+.modal p{margin:0 0 10px;color:var(--text-2);line-height:1.55;text-wrap:pretty}
+.modal ul.files{margin:0 0 4px;padding:8px 12px;max-height:40vh;overflow:auto;list-style:none;background:var(--surface-2);
+  border:1px solid var(--border);border-radius:var(--r-sm);font:12px/1.7 var(--mono);overflow-wrap:anywhere}
+.modal pre.log{max-height:30vh}
+.modal .cbi-actions{margin-block:14px 0}
+
+@media (max-width: 640px){
+  /* Passwall sub-pages: 6 items laid out 3×2, all visible (must come after the base .subnav styles) */
+  .subnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+  .subnav a{padding:7px 4px;text-align:center;font-size:13px;white-space:normal;line-height:1.3;overflow-wrap:anywhere}
+  .row-actions{justify-content:flex-start}
+  .modal{padding:16px}
+}
+.urllist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 14px;margin-block-end:6px}
+.urllist .check{white-space:normal;line-height:1.3;overflow-wrap:anywhere}
+textarea.short{min-height:58px}
+
+/* ---------- Cellular: value with a unit or a button beside it; row actions ---------- */
+.inline{display:flex;align-items:center;gap:8px}
+.inline input{flex:1 1 auto}
+.inline select{flex:none;width:auto}
+.btns{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.btn.ghost.danger{background:transparent;color:var(--danger);border-color:color-mix(in srgb,var(--danger) 35%,transparent)}
+.warnbox p{margin:0 0 8px}
+
+/* ---------- Copyright notice (LICENSE, section 3b) ---------- */
+.copyright{color:var(--muted);font-size:11px;line-height:1.5}
+.copyright a{color:inherit;text-decoration:underline dotted}
+.sidebar .copyright{padding:0 18px 12px}
+.login-foot{text-align:center;max-width:380px}
+
+/* ---------- Old WebViews (no flexbox gap) ---------- */
+/* Items next to bare text, which the generated .no-flex-gap fallbacks (vite.config.js) cannot reach */
+.no-flex-gap .menu a .ic{margin-inline-end:10px}
+.no-flex-gap .check>input{margin-inline-end:7px}
+.no-flex-gap .btn>svg:not(:last-child){margin-inline-end:6px}
+.no-flex-gap .card>h3 .sub,.no-flex-gap .card-h h3 .sub{margin-inline-start:10px}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: LicenseRef-AndroidWrt
+  Copyright (C) 2026 AndroidWrt Foundation & Hikaru (i@rua.moe) - https://androidwrt.org
+  Keep this notice in copies and derivative works; commercial use requires written permission (LICENSE).
+-->
+<!-- Monochrome notification icon: the router chassis and antennae of the logo -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="870" android:viewportHeight="615">
+    <group android:translateX="-65" android:translateY="-125">
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="45" android:strokeLineCap="round" android:pathData="M385,246 L331,153 M615,246 L669,153" />
+        <path android:fillColor="#FFFFFF" android:pathData="M229,461 C238,321 341,230 500,230 C659,230 762,321 771,461 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M239,481 H762 C791,481 810,501 810,526 V645 Q810,679 777,679 H223 Q190,679 190,645 V526 C190,501 210,481 239,481 Z" />
+    </group>
+</vector>

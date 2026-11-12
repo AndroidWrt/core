@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: LicenseRef-AndroidWrt
+  Copyright (C) 2026 AndroidWrt Foundation & Hikaru (i@rua.moe) - https://androidwrt.org
+  Keep this notice in copies and derivative works; commercial use requires written permission (LICENSE).
+-->
+<resources>
+    <string name="status_running">AndroidWrt 正在运行</string>
+    <string name="status_stopped">AndroidWrt 未运行</string>
+    <string name="status_checking">正在检查…</string>
+    <string name="start">启动 AndroidWrt</string>
+    <string name="restart">重启 AndroidWrt</string>
+    <string name="open_panel">打开管理面板</string>
+    <string name="autostart">开机自启</string>
+    <string name="autostart_desc">等待 root 可用后（SCRoot 大约在开机一分钟后获取 root）启动 AndroidWrt。</string>
+    <string name="root_note">KernelSU 不会弹出授权请求：请打开 KernelSU-Next → 超级用户 → AndroidWrt Lite，开启超级用户。Magisk 会在 AndroidWrt 首次启动时询问。</string>
+    <string name="notif_waiting_root">正在等待 root…</string>
+    <string name="notif_starting">正在启动 AndroidWrt…</string>
+    <string name="notif_no_root">root 不可用，未启动 AndroidWrt。</string>
+    <string name="notif_failed">AndroidWrt 启动失败：%1$s</string>
+    <string name="version">版本 %1$s</string>
+    <string name="status_running_desc">在管理面板中管理路由。</string>
+    <string name="status_stopped_desc">启动路由服务后即可使用管理面板。</string>
+    <string name="root_ok">已授予 root</string>
+    <string name="root_missing">没有 root</string>
+    <string name="root_title">需要 root 权限</string>
+    <string name="open_root_manager">打开 root 管理器</string>
+    <string name="section_settings">设置</string>
+    <string name="channel_alerts">流量告警</string>
+    <string name="alert_data_warn">移动数据用量提醒</string>
+    <string name="alert_data_limit">移动数据已达上限</string>
+    <string name="alert_data_cut">移动数据已断开</string>
+    <string name="alert_data_text">%1$s：本周期已用 %2$s，共 %3$s。</string>
+    <string name="retry">重试</string>
+    <string name="saved">已保存</string>
+    <string name="saved_to">已保存到 %1$s</string>
+    <string name="channel_sms">短信</string>
+    <string name="sms_new">新短信</string>
+</resources>

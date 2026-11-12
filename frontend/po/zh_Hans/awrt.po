@@ -1,0 +1,1520 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Project-Id-Version: AndroidWrt\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/components/Layout.jsx:35 src/pages/status/Overview.jsx:162
+msgid "SmartDNS"
+msgstr "SmartDNS"
+
+#: src/components/Layout.jsx:42
+msgid "SMS Messages"
+msgstr "短信"
+
+#: src/components/Layout.jsx:43
+msgid "Type-C / WAN"
+msgstr "Type-C / WAN"
+
+#: src/components/Layout.jsx:112 src/pages/status/Overview.jsx:100 src/pages/system/System.jsx:60
+msgid "Root"
+msgstr "Root"
+
+#: src/components/Layout.jsx:112 src/pages/status/Overview.jsx:100
+msgid "No root"
+msgstr "无 Root"
+
+#: src/components/Layout.jsx:116
+msgid "Transparent proxy"
+msgstr "透明代理"
+
+#: src/lib/messages.js:12
+msgid "The old password is incorrect."
+msgstr "旧密码不正确。"
+
+#: src/lib/messages.js:13
+msgid "Invalid request."
+msgstr "无效的请求。"
+
+#: src/lib/messages.js:14
+msgid "Failed to save the configuration."
+msgstr "保存配置失败。"
+
+#: src/lib/messages.js:15
+msgid "Failed to apply the configuration."
+msgstr "应用配置失败。"
+
+#: src/lib/messages.js:16
+msgid "Failed to download the subscription."
+msgstr "下载订阅失败。"
+
+#: src/lib/messages.js:17
+msgid "No valid nodes were found."
+msgstr "未找到有效的节点。"
+
+#: src/lib/messages.js:18
+msgid "Unknown log."
+msgstr "未知的日志。"
+
+#: src/lib/messages.js:19
+msgid "Unknown component."
+msgstr "未知的组件。"
+
+#: src/lib/messages.js:20
+msgid "Update failed."
+msgstr "更新失败。"
+
+#: src/lib/messages.js:21
+msgid "No USB network adapter detected. Plug in a Type-C Ethernet adapter and switch the port to WAN (host) mode first."
+msgstr "未检测到 USB 网卡。请先插入 Type-C 以太网转接器，并将端口切换为 WAN（host）模式。"
+
+#: src/lib/messages.js:22
+msgid "An IPv4 address is required for the static address protocol."
+msgstr "静态地址协议需要填写 IPv4 地址。"
+
+#: src/lib/messages.js:23
+msgid "Failed to set the IP address."
+msgstr "设置 IP 地址失败。"
+
+#: src/lib/messages.js:24
+msgid "A PAP/CHAP username is required for PPPoE."
+msgstr "PPPoE 需要填写 PAP/CHAP 用户名。"
+
+#: src/lib/messages.js:25
+msgid "The DHCP client failed."
+msgstr "DHCP 客户端执行失败。"
+
+#: src/lib/messages.js:26
+msgid "No DHCP client is available. Use a static address, or install the udhcpc package."
+msgstr "没有可用的 DHCP 客户端。请改用静态地址，或安装 udhcpc 软件包。"
+
+#: src/lib/messages.js:27
+msgid "pppd failed to start; the rp-pppoe plugin may be missing."
+msgstr "pppd 启动失败，可能缺少 rp-pppoe 插件。"
+
+#: src/lib/messages.js:28
+msgid "Failed to switch the Type-C data role."
+msgstr "切换 Type-C 数据角色失败。"
+
+#: src/lib/messages.js:29
+msgid "This Android build cannot switch the role of its Ethernet port: it is always WAN."
+msgstr "此 Android 版本无法切换网口的角色：网口始终为 WAN。"
+
+#: src/lib/messages.js:30
+msgid "No Ethernet port found."
+msgstr "未找到网口。"
+
+#: src/lib/messages.js:31
+msgid "Failed to set an Android system property."
+msgstr "设置 Android 系统属性失败。"
+
+#: src/lib/messages.js:32
+msgid "Failed to bring the interface down or up."
+msgstr "关闭或启用接口失败。"
+
+#: src/lib/messages.js:33
+msgid "The SSH service failed to start."
+msgstr "SSH 服务启动失败。"
+
+#: src/lib/messages.js:37
+msgid "Failed to create the backup archive."
+msgstr "无法生成备份归档。"
+
+#: src/lib/messages.js:38
+msgid "Failed to restore the backup."
+msgstr "恢复备份失败。"
+
+#: src/lib/messages.js:39
+msgid "Failed to reset the configuration."
+msgstr "重置配置失败。"
+
+#: src/lib/messages.js:40
+msgid "Requires root"
+msgstr "需要 Root 权限"
+
+#: src/lib/messages.js:41
+msgid "VPN mode (for devices without root) needs the AndroidWrt companion app, which is still in development."
+msgstr "VPN 模式（用于没有 Root 权限的设备）需要 AndroidWrt 配套应用，该应用仍在开发中。"
+
+#: src/lib/messages.js:42
+msgid "Needs the AndroidWrt Lite app, which is not installed."
+msgstr "需要 AndroidWrt Lite 应用，但尚未安装。"
+
+#: src/lib/messages.js:43
+msgid "The AndroidWrt Lite app did not answer."
+msgstr "AndroidWrt Lite 应用没有响应。"
+
+#: src/lib/messages.js:44
+msgid "Short messages are turned off in the settings."
+msgstr "短信功能已在设置中关闭。"
+
+#: src/lib/messages.js:45
+msgid "The AndroidWrt Lite app could not be given the SMS permissions."
+msgstr "无法授予 AndroidWrt Lite 应用短信权限。"
+
+#: src/lib/messages.js:46
+msgid "This device’s Android build has SMS turned off, and AndroidWrt could not turn it on."
+msgstr "此设备的 Android 系统关闭了短信功能，AndroidWrt 无法将其开启。"
+
+#: src/lib/messages.js:47
+msgid "This AndroidWrt Lite build lacks frida-inject, which the fix needs. Update the app."
+msgstr "此版本的 AndroidWrt Lite 缺少修复所需的 frida-inject，请更新应用。"
+
+#: src/lib/messages.js:48
+msgid "AndroidWrt could not get into the Android system process."
+msgstr "AndroidWrt 无法进入 Android 系统进程。"
+
+#: src/lib/messages.js:49
+msgid "The fix does not fit this Android build."
+msgstr "该修复不适用于此 Android 系统版本。"
+
+#: src/lib/messages.js:50
+msgid "This Android version does not let the hotspot be configured this way."
+msgstr "此 Android 版本不支持以这种方式配置热点。"
+
+#: src/lib/messages.js:51
+msgid "This device cannot run 2.4 GHz and 5 GHz at the same time."
+msgstr "此设备无法同时开启 2.4 GHz 和 5 GHz。"
+
+#: src/lib/messages.js:52
+msgid "The password must be 8 to 63 characters long."
+msgstr "密码长度必须为 8 到 63 个字符。"
+
+#: src/lib/messages.js:53
+msgid "This device reports no battery."
+msgstr "此设备未报告电池。"
+
+#: src/lib/messages.js:54
+msgid "No cellular modem was found."
+msgstr "未找到蜂窝调制解调器。"
+
+#: src/lib/messages.js:55
+msgid "The SIM card is not ready."
+msgstr "SIM 卡尚未就绪。"
+
+#: src/lib/messages.js:56
+msgid "The kernel does not expose the connection tracking table."
+msgstr "内核未提供连接跟踪表。"
+
+#: src/lib/messages.js:57
+msgid "This tool is not available on this device."
+msgstr "此设备上没有该工具。"
+
+#: src/lib/messages.js:58
+msgid "Not supported on this device."
+msgstr "此设备不支持。"
+
+#: src/lib/messages.js:59
+msgid "The reboot command failed."
+msgstr "重启命令执行失败。"
+
+#: src/lib/messages.js:60
+msgid "The crontab has invalid lines."
+msgstr "crontab 中有无效的行。"
+
+#: src/lib/messages.js:61
+msgid "No update source is configured yet."
+msgstr "尚未配置更新源。"
+
+#: src/lib/messages.js:62
+msgid "The installed version is already the latest."
+msgstr "已安装的版本已是最新。"
+
+#: src/lib/messages.js:63
+msgid "An update is already running."
+msgstr "已有更新正在进行。"
+
+#: src/lib/messages.js:64
+msgid "Unable to reach the device."
+msgstr "无法连接到设备。"
+
+#: src/lib/messages.js:70
+msgid "Validation passed: {{iface}} will be configured as WAN using {{proto}}."
+msgstr "校验通过：将以 {{proto}} 方式把 {{iface}} 配置为 WAN。"
+
+#: src/lib/messages.js:71
+msgid "Static WAN is up on {{iface}}."
+msgstr "{{iface}} 上的静态 WAN 已启用。"
+
+#: src/lib/messages.js:72
+msgid "PPPoE dial-up started on {{iface}}."
+msgstr "已在 {{iface}} 上发起 PPPoE 拨号。"
+
+#: src/lib/messages.js:73
+msgid "DHCP lease obtained on {{iface}}."
+msgstr "{{iface}} 已获取 DHCP 租约。"
+
+#: src/lib/messages.js:74
+msgid "{{component}} has been updated to {{version}}."
+msgstr "{{component}} 已更新到 {{version}}。"
+
+#: src/lib/messages.js:75
+msgid "{{nodes}} nodes updated, {{failed}} subscriptions failed."
+msgstr "已更新 {{nodes}} 个节点，{{failed}} 个订阅失败。"
+
+#: src/lib/messages.js:76
+msgid "{{n}} nodes deleted."
+msgstr "已删除 {{n}} 个节点。"
+
+#: src/lib/messages.js:77
+msgid "{{n}} rule lists updated, {{failed}} failed."
+msgstr "已更新 {{n}} 个规则列表，{{failed}} 个失败。"
+
+#: src/lib/messages.js:78
+msgid "The backup has been restored and the services restarted."
+msgstr "备份已恢复，服务已重启。"
+
+#: src/lib/messages.js:79
+msgid "All settings have been reset to defaults."
+msgstr "所有设置已重置为默认值。"
+
+#: src/lib/messages.js:81
+msgid "Configuration changes applied. The hotspot was restarted, so clients reconnect."
+msgstr "配置更改已应用。热点已重启，客户端会重新连接。"
+
+#: src/lib/messages.js:82
+msgid "Configuration saved. Turn the hotspot off and on again to apply it."
+msgstr "配置已保存。请关闭并重新打开热点以使其生效。"
+
+#: src/lib/messages.js:83
+msgid "Installing {{version}}. AndroidWrt restarts when the update is in place."
+msgstr "正在安装 {{version}}。更新就绪后 AndroidWrt 将重启。"
+
+#: src/pages/Login.jsx:43
+msgid "Default credentials: admin / admin. Change them under System → Administration."
+msgstr "默认账号：admin / admin。请在「系统 → 管理权」中修改。"
+
+#: src/pages/network/Cellular.jsx:32
+msgid "Excellent"
+msgstr "极好"
+
+#: src/pages/network/Cellular.jsx:33
+msgid "Good"
+msgstr "良好"
+
+#: src/pages/network/Cellular.jsx:34
+msgid "Fair"
+msgstr "一般"
+
+#: src/pages/network/Cellular.jsx:35
+msgid "Poor"
+msgstr "差"
+
+#: src/pages/network/Cellular.jsx:55 src/pages/network/Cellular.jsx:55
+msgid "Ready"
+msgstr "就绪"
+
+#: src/pages/network/Cellular.jsx:55 src/pages/network/Cellular.jsx:115 src/pages/network/Cellular.jsx:227 src/pages/network/Cellular.jsx:353
+msgid "No SIM card"
+msgstr "无 SIM 卡"
+
+#: src/pages/network/Cellular.jsx:55
+msgid "PIN required"
+msgstr "需要 PIN 码"
+
+#: src/pages/network/Cellular.jsx:56
+msgid "PUK required"
+msgstr "需要 PUK 码"
+
+#: src/pages/network/Cellular.jsx:56
+msgid "Network locked"
+msgstr "网络锁定"
+
+#: src/pages/network/Cellular.jsx:56 src/pages/network/Cellular.jsx:58
+msgid "Not ready"
+msgstr "未就绪"
+
+#: src/pages/network/Cellular.jsx:57
+msgid "Card error"
+msgstr "卡错误"
+
+#: src/pages/network/Cellular.jsx:57
+msgid "Card restricted"
+msgstr "卡受限"
+
+#: src/pages/network/Cellular.jsx:60 src/pages/network/Cellular.jsx:110
+msgid "SIM {{n}}"
+msgstr "SIM 卡 {{n}}"
+
+#: src/pages/network/Cellular.jsx:78
+msgid "Roaming"
+msgstr "漫游"
+
+#: src/pages/network/Cellular.jsx:96
+msgid "Traffic of the cellular interfaces since boot."
+msgstr "开机以来蜂窝网络接口的流量。"
+
+#: src/pages/network/Cellular.jsx:113
+msgid "Data SIM"
+msgstr "数据卡"
+
+#: src/pages/network/Cellular.jsx:119
+msgid "Network name"
+msgstr "网络名称"
+
+#: src/pages/network/Cellular.jsx:126
+msgid "Data roaming"
+msgstr "数据漫游"
+
+#: src/pages/network/Cellular.jsx:126
+msgid "Use mobile data while roaming. Your carrier may charge for it."
+msgstr "漫游时使用移动数据，运营商可能另行收费。"
+
+#: src/pages/network/Cellular.jsx:129
+msgid "Use for mobile data"
+msgstr "用于移动数据"
+
+#: src/pages/network/Cellular.jsx:148
+msgid "SIM card"
+msgstr "SIM 卡"
+
+#: src/pages/network/Cellular.jsx:180
+msgid "APN type"
+msgstr "APN 类型"
+
+#: src/pages/network/Cellular.jsx:180
+msgid "Comma-separated, for example default,supl,mms"
+msgstr "用逗号分隔，例如 default,supl,mms"
+
+#: src/pages/network/Cellular.jsx:182
+msgid "Roaming protocol"
+msgstr "漫游协议"
+
+#: src/pages/network/Cellular.jsx:189
+msgid "MMS proxy"
+msgstr "彩信代理"
+
+#: src/pages/network/Cellular.jsx:190
+msgid "MMS port"
+msgstr "彩信端口"
+
+#: src/pages/network/Cellular.jsx:192
+msgid "MVNO type"
+msgstr "MVNO 类型"
+
+#: src/pages/network/Cellular.jsx:193
+msgid "MVNO value"
+msgstr "MVNO 值"
+
+#: src/pages/network/Cellular.jsx:225
+msgid "The selected APN carries mobile data."
+msgstr "选中的 APN 用于移动数据连接。"
+
+#: src/pages/network/Cellular.jsx:254
+msgid "The APNs you added or changed for this SIM are removed and the carrier’s defaults restored."
+msgstr "将删除你为这张 SIM 卡添加或修改过的 APN，并恢复运营商默认设置。"
+
+#: src/pages/network/Cellular.jsx:278
+msgid "Mobile data turned off"
+msgstr "移动数据已断开"
+
+#: src/pages/network/Cellular.jsx:279
+msgid "Limit reached"
+msgstr "已达上限"
+
+#: src/pages/network/Cellular.jsx:307
+msgid "Billing cycle"
+msgstr "计费周期"
+
+#: src/pages/network/Cellular.jsx:310
+msgid "Mobile data was turned off because the limit was reached. It comes back on at the start of the next cycle, or when the limit is raised."
+msgstr "流量已达上限，移动数据已断开。下个周期开始或调高上限后会自动恢复。"
+
+#: src/pages/network/Cellular.jsx:311
+msgid "Turn mobile data back on"
+msgstr "恢复移动数据"
+
+#: src/pages/network/Cellular.jsx:315
+msgid "Data Plan"
+msgstr "流量套餐"
+
+#: src/pages/network/Cellular.jsx:315
+msgid "Warnings appear here, in the system log and as a notification on the device."
+msgstr "告警会显示在这里、系统日志中，并在设备上弹出通知。"
+
+#: src/pages/network/Cellular.jsx:316
+msgid "Data limit per cycle"
+msgstr "每周期流量上限"
+
+#: src/pages/network/Cellular.jsx:316
+msgid "Leave empty for no limit."
+msgstr "留空表示不限量。"
+
+#: src/pages/network/Cellular.jsx:324
+msgid "Warn at"
+msgstr "提醒阈值"
+
+#: src/pages/network/Cellular.jsx:324
+msgid "Percent of the limit; 0 turns the warning off."
+msgstr "上限的百分比；0 表示关闭提醒。"
+
+#: src/pages/network/Cellular.jsx:327
+msgid "Cycle starts on"
+msgstr "周期起始日"
+
+#: src/pages/network/Cellular.jsx:327
+msgid "Days past the end of a month count as its last day."
+msgstr "超出当月天数的日期按当月最后一天计算。"
+
+#: src/pages/network/Cellular.jsx:329
+msgid "Day {{n}}"
+msgstr "{{n}} 日"
+
+#: src/pages/network/Cellular.jsx:332
+msgid "Turn off mobile data at the limit"
+msgstr "达到上限时断开移动数据"
+
+#: src/pages/network/Cellular.jsx:332
+msgid "Mobile data comes back on at the start of the next cycle."
+msgstr "下个周期开始时自动恢复移动数据。"
+
+#: src/pages/network/Cellular.jsx:336
+msgid "Correct the counter"
+msgstr "校正用量"
+
+#: src/pages/network/Cellular.jsx:337
+msgid "AndroidWrt counts the traffic of the cellular interfaces itself. When the carrier’s figure differs, enter it here."
+msgstr "AndroidWrt 自行统计蜂窝接口的流量。与运营商的数据不一致时，可在此填入运营商的数值。"
+
+#: src/pages/network/Cellular.jsx:338
+msgid "Used in this cycle"
+msgstr "本周期已用"
+
+#: src/pages/network/Cellular.jsx:342
+msgid "Set"
+msgstr "设置"
+
+#: src/pages/network/Cellular.jsx:352 src/pages/network/Cellular.jsx:353 src/pages/network/Cellular.jsx:386
+msgid "Data Usage"
+msgstr "流量统计"
+
+#: src/pages/network/Cellular.jsx:384
+msgid "SIM Cards"
+msgstr "SIM 卡"
+
+#: src/pages/network/Diagnostics.jsx:30
+msgid "DNS server (optional)"
+msgstr "DNS 服务器（可选）"
+
+#: src/pages/network/Diagnostics.jsx:52
+msgid "Check the connection and name resolution to other hosts from this device."
+msgstr "从本设备检查到其他主机的连通性和域名解析。"
+
+#: src/pages/network/Firewall.jsx:128
+msgid "Android hands out hotspot addresses without static leases, so a forward to a listed client follows its MAC address when its IP address changes."
+msgstr "Android 热点分配地址时没有静态租约，因此转发到列表中的客户端时按 MAC 地址跟随，即使其 IP 地址发生变化也能继续生效。"
+
+#: src/pages/network/Firewall.jsx:213
+msgid "Only traffic addressed to this device is filtered here; forwarding and NAT for hotspot clients are handled by Android tethering. Interfaces outside both zones, such as the IMS network used for SMS and VoLTE, are not filtered."
+msgstr "这里只过滤发往本机的流量；热点客户端的转发与 NAT 由 Android 网络共享负责。不属于这两个区域的接口（例如短信与 VoLTE 使用的 IMS 网络）不受过滤。"
+
+#: src/pages/network/Firewall.jsx:239
+msgid "Forwards apply to connections arriving from the wan zone. There is no NAT loopback: from the hotspot side, connect to the internal address directly."
+msgstr "端口转发只作用于从 wan 区域进入的连接。不支持 NAT 回环：在热点一侧请直接连接内部地址。"
+
+#: src/pages/network/Hotspot.jsx:33
+msgid "2.4 GHz and 5 GHz at the same time"
+msgstr "2.4 GHz 和 5 GHz 同时开启"
+
+#: src/pages/network/Hotspot.jsx:61
+msgid "This device runs the hotspot on one band at a time."
+msgstr "此设备的热点同一时间只能使用一个频段。"
+
+#: src/pages/network/Hotspot.jsx:74
+msgid "Both bands share the network name and the password: Android cannot set them per band."
+msgstr "两个频段共用同一个网络名称和密码：Android 不支持为每个频段单独设置。"
+
+#: src/pages/network/Hotspot.jsx:82
+msgid "Maximum number of clients"
+msgstr "最大客户端数"
+
+#: src/pages/network/Hotspot.jsx:85
+msgid "Turn off when idle"
+msgstr "空闲时关闭"
+
+#: src/pages/network/Hotspot.jsx:85
+msgid "Android turns the hotspot off after a while without connected clients."
+msgstr "一段时间内没有客户端连接时，Android 会关闭热点。"
+
+#: src/pages/network/Hotspot.jsx:90
+msgid "Changing the ESSID, encryption or band restarts the hotspot, so connected clients drop and reconnect."
+msgstr "修改 ESSID、加密方式或频段会重启热点，已连接的客户端会断开并重新连接。"
+
+#: src/pages/network/Hotspot.jsx:140
+msgid "Block"
+msgstr "屏蔽"
+
+#: src/pages/network/Interfaces.jsx:16 src/pages/network/TypeC.jsx:72
+msgid "USB Ethernet Adapter"
+msgstr "USB 以太网适配器"
+
+#: src/pages/network/Interfaces.jsx:21
+msgid "Loopback"
+msgstr "回环"
+
+#: src/pages/network/Interfaces.jsx:43
+msgid "Live view of all physical and virtual network interfaces. A Type-C Ethernet adapter appears here as eth* or usb* once plugged in."
+msgstr "实时显示所有物理和虚拟网络接口。插入 Type-C 以太网转接器后，会以 eth* 或 usb* 出现在这里。"
+
+#: src/pages/network/Sms.jsx:38
+msgid "The AndroidWrt Lite app could not send it."
+msgstr "AndroidWrt Lite 应用无法发送。"
+
+#: src/pages/network/Sms.jsx:39
+msgid "The modem did not report a result."
+msgstr "调制解调器未返回结果。"
+
+#: src/pages/network/Sms.jsx:40
+msgid "The radio is off."
+msgstr "无线电已关闭。"
+
+#: src/pages/network/Sms.jsx:41
+msgid "No cellular service."
+msgstr "无蜂窝网络服务。"
+
+#: src/pages/network/Sms.jsx:42
+msgid "Android’s limit on sent messages was reached."
+msgstr "已达到 Android 的短信发送数量限制。"
+
+#: src/pages/network/Sms.jsx:43
+msgid "Blocked by fixed dialing numbers."
+msgstr "被固定拨号限制阻止。"
+
+#: src/pages/network/Sms.jsx:44 src/pages/network/Sms.jsx:45
+msgid "Sending to short codes is not allowed."
+msgstr "不允许发送到短号码。"
+
+#: src/pages/network/Sms.jsx:47
+msgid "Sending failed (error {{code}})."
+msgstr "发送失败（错误 {{code}}）。"
+
+#: src/pages/network/Sms.jsx:69
+msgid "Short messages are turned off in the settings below."
+msgstr "短信功能已在下方设置中关闭。"
+
+#: src/pages/network/Sms.jsx:73
+msgid "Checking this device’s SMS support…"
+msgstr "正在检查此设备的短信支持…"
+
+#: src/pages/network/Sms.jsx:91
+msgid "Sending…"
+msgstr "正在发送…"
+
+#: src/pages/network/Sms.jsx:92
+msgid "Sent"
+msgstr "已发送"
+
+#: src/pages/network/Sms.jsx:115 src/pages/network/Sms.jsx:116
+msgid "Phone number"
+msgstr "电话号码"
+
+#: src/pages/network/Sms.jsx:118 src/pages/network/Sms.jsx:118
+msgid "Message"
+msgstr "消息"
+
+#: src/pages/network/Sms.jsx:123
+msgid "Send"
+msgstr "发送"
+
+#: src/pages/network/Sms.jsx:177
+msgid "Conversations"
+msgstr "会话"
+
+#: src/pages/network/Sms.jsx:179 src/pages/network/Sms.jsx:211
+msgid "New message"
+msgstr "新短信"
+
+#: src/pages/network/Sms.jsx:183
+msgid "No messages"
+msgstr "没有短信"
+
+#: src/pages/network/Sms.jsx:210
+msgid "Back"
+msgstr "返回"
+
+#: src/pages/network/Sms.jsx:211
+msgid "Messages"
+msgstr "短信"
+
+#: src/pages/network/Sms.jsx:215 src/pages/network/Sms.jsx:248
+msgid "Delete conversation"
+msgstr "删除会话"
+
+#: src/pages/network/Sms.jsx:220
+msgid "Choose a conversation, or start a new message."
+msgstr "选择一个会话，或新建短信。"
+
+#: src/pages/network/Sms.jsx:231
+msgid "Handle short messages"
+msgstr "处理短信"
+
+#: src/pages/network/Sms.jsx:233
+msgid "This device’s Android build has SMS turned off. AndroidWrt turns it on in the running phone service after every boot, without restarting it. Messages that arrive before that, in the first minute or so after a boot, are lost."
+msgstr "此设备的 Android 系统关闭了短信功能。AndroidWrt 会在每次开机后直接在运行中的电话服务里将其开启，不会重启电话服务。在此之前（开机后大约一分钟内）收到的短信会丢失。"
+
+#: src/pages/network/Sms.jsx:234
+msgid "Gives the AndroidWrt Lite app the SMS permissions and keeps the messages here."
+msgstr "授予 AndroidWrt Lite 应用短信权限，并在此保存短信。"
+
+#: src/pages/network/Sms.jsx:238
+msgid "A test message was handed to the device. If reception works, it appears in a few seconds."
+msgstr "已向设备注入一条测试短信。如果接收正常，几秒后会出现在这里。"
+
+#: src/pages/network/Sms.jsx:239
+msgid "Test reception"
+msgstr "测试接收"
+
+#: src/pages/network/Sms.jsx:243
+msgid "The test puts a message from “AndroidWrt” into the device’s own incoming path. It never leaves the device; a messaging app on the device may show it too."
+msgstr "测试会把一条来自“AndroidWrt”的短信放入设备自身的接收流程。它不会离开设备；设备上的短信应用也可能显示它。"
+
+#: src/pages/network/TypeC.jsx:30
+msgid "Switching the Type-C port to WAN (host) immediately drops the USB/ADB connection. Make sure you are connected to this page over Wi-Fi. Continue?"
+msgstr "将 Type-C 端口切换为 WAN（host）会立即断开 USB/ADB 连接。请确认你正通过 Wi-Fi 访问本页面。是否继续？"
+
+#: src/pages/network/TypeC.jsx:36
+msgid "Switching the Ethernet port interrupts its connection for a few seconds. A device connected to this page through the port loses it when the port becomes WAN. Continue?"
+msgstr "切换网口会使其连接中断几秒钟。如果你是通过这个网口访问本页面的，网口切换为 WAN 后将失去连接。是否继续？"
+
+#: src/pages/network/TypeC.jsx:42
+msgid "Host (WAN)"
+msgstr "主机（WAN）"
+
+#: src/pages/network/TypeC.jsx:42
+msgid "Device (LAN)"
+msgstr "设备（LAN）"
+
+#: src/pages/network/TypeC.jsx:47
+msgid "Ethernet port"
+msgstr "网口"
+
+#: src/pages/network/TypeC.jsx:51
+msgid "Link"
+msgstr "链路"
+
+#: src/pages/network/TypeC.jsx:55 src/pages/network/TypeC.jsx:81
+msgid "Port role"
+msgstr "端口角色"
+
+#: src/pages/network/TypeC.jsx:55
+msgid "LAN: Android shares the connection to the port and gives its devices addresses (DHCP). WAN: the port is an uplink and gets its address from the network it is plugged into. Without a cable the new role starts when one is plugged in."
+msgstr "LAN：Android 将网络共享给网口，并为接入的设备分配地址（DHCP）。WAN：网口作为上行链路，从所接入的网络获取地址。未插网线时，新角色会在插入网线后生效。"
+
+#: src/pages/network/TypeC.jsx:57
+msgid "LAN — share the connection to devices on the port"
+msgstr "LAN — 将网络共享给网口上的设备"
+
+#: src/pages/network/TypeC.jsx:58
+msgid "WAN — use the port as uplink (DHCP)"
+msgstr "WAN — 将网口作为上行链路（DHCP）"
+
+#: src/pages/network/TypeC.jsx:67
+msgid "Type-C port"
+msgstr "Type-C 端口"
+
+#: src/pages/network/TypeC.jsx:70
+msgid "Data role"
+msgstr "数据角色"
+
+#: src/pages/network/TypeC.jsx:71
+msgid "Dual-role capable"
+msgstr "支持双角色"
+
+#: src/pages/network/TypeC.jsx:72
+msgid "Not detected"
+msgstr "未检测到"
+
+#: src/pages/network/TypeC.jsx:76
+msgid "Switching the Type-C port to WAN (host) immediately drops the USB/ADB connection. Perform it over Wi-Fi."
+msgstr "将 Type-C 端口切换为 WAN（host）会立即断开 USB/ADB 连接，请通过 Wi-Fi 操作。"
+
+#: src/pages/network/TypeC.jsx:80
+msgid "WAN Settings"
+msgstr "WAN 设置"
+
+#: src/pages/network/TypeC.jsx:84
+msgid "WAN — use a USB Ethernet adapter as uplink"
+msgstr "WAN — 使用 USB 以太网适配器作为上行"
+
+#: src/pages/network/TypeC.jsx:85
+msgid "LAN — share the connection to a computer over USB"
+msgstr "LAN — 通过 USB 将网络共享给电脑"
+
+#: src/pages/network/TypeC.jsx:114
+msgid "LAN subnet"
+msgstr "LAN 网段"
+
+#: src/pages/network/TypeC.jsx:115
+msgid "DHCP needs the bundled udhcpc package; PPPoE needs the rp-pppoe plugin."
+msgstr "DHCP 需要随附的 udhcpc 软件包；PPPoE 需要 rp-pppoe 插件。"
+
+#: src/pages/network/TypeC.jsx:118
+msgid "Validate"
+msgstr "校验"
+
+#: src/pages/services/Ddns.jsx:18
+msgid "API token"
+msgstr "API 令牌"
+
+#: src/pages/services/Ddns.jsx:21
+msgid "Token"
+msgstr "令牌"
+
+#: src/pages/services/Ddns.jsx:50
+msgid "The registered domain (zone) that contains the host name. Leave empty to use its last two labels; set it for names like example.com.cn."
+msgstr "包含该主机名的注册域名（区域）。留空则取其最后两级；对于 example.com.cn 这类域名请手动填写。"
+
+#: src/pages/services/Ddns.jsx:59
+msgid "The current address replaces [IP]."
+msgstr "[IP] 会被替换为当前地址。"
+
+#: src/pages/services/Ddns.jsx:85
+msgid "Send address detection and updates through the local Xray proxy (socks)."
+msgstr "地址检测和更新请求经由本机 Xray 代理（socks）发送。"
+
+#: src/pages/services/Ddns.jsx:90
+msgid "Minutes"
+msgstr "分钟"
+
+#: src/pages/services/Ddns.jsx:91
+msgid "hours; 0 = only when the address changes"
+msgstr "小时；0 = 仅在地址变化时"
+
+#: src/pages/services/Ddns.jsx:149
+msgid "Dynamic DNS keeps a host name pointing at this device’s changing public address, so port forwards and UPnP maps stay reachable by name."
+msgstr "动态 DNS 让主机名始终指向本设备不断变化的公网地址，端口转发和 UPnP 映射因此可以通过名称访问。"
+
+#: src/pages/services/SmartDNS.jsx:32
+msgid "Cache size"
+msgstr "缓存大小"
+
+#: src/pages/services/SmartDNS.jsx:35
+msgid "Speed check"
+msgstr "测速优选"
+
+#: src/pages/services/SmartDNS.jsx:35
+msgid "Return the fastest IP address among the answers."
+msgstr "在解析结果中返回速度最快的 IP 地址。"
+
+#: src/pages/services/SmartDNS.jsx:36
+msgid "Dual-stack IP selection"
+msgstr "双栈 IP 优选"
+
+#: src/pages/services/SmartDNS.jsx:37
+msgid "Prefetch domains"
+msgstr "域名预取"
+
+#: src/pages/services/SmartDNS.jsx:41
+msgid "Upstream DNS servers are set in Proxy → Basic Settings → DNS."
+msgstr "上游 DNS 服务器在“代理 → 基本设置 → DNS”中设置。"
+
+#: src/pages/services/Upnp.jsx:91
+msgid "A 900s interval will result in %s notifications with the minimum max-age of 1800s"
+msgstr "900 秒的间隔将产生 max-age 最小为 1800 秒的 %s 通知"
+
+#: src/pages/services/Upnp.jsx:101
+msgid "The %s protocols allow clients on the local network to configure port maps/forwards on the router autonomously."
+msgstr "%s 协议允许本地网络中的客户端自主地在路由器上配置端口映射/转发。"
+
+#: src/pages/services/Upnp.jsx:103
+msgid "The uplink address {{ip}} is private (carrier-grade NAT), so port maps cannot be reached from the Internet and new ones are refused."
+msgstr "上行地址 {{ip}} 是私有地址（运营商级 NAT），端口映射无法从互联网访问，新的映射请求将被拒绝。"
+
+#: src/pages/services/Upnp.jsx:107
+msgid "Delete all"
+msgstr "全部删除"
+
+#: src/pages/services/proxy/ACL.jsx:22 src/pages/services/proxy/ACL.jsx:87 src/pages/services/proxy/RuleManage.jsx:73 src/pages/services/proxy/RuleManage.jsx:151
+msgid "Remarks"
+msgstr "备注"
+
+#: src/pages/services/proxy/ACL.jsx:23
+msgid "Example:"
+msgstr "示例："
+
+#: src/pages/services/proxy/ACL.jsx:39 src/pages/services/proxy/ACL.jsx:89 src/pages/services/proxy/Basic.jsx:100 src/pages/services/proxy/Basic.jsx:105
+msgid "No Proxy"
+msgstr "不代理"
+
+#: src/pages/services/proxy/ACL.jsx:45
+msgid "MAC addresses only take effect in No Proxy mode; use an IP address to select a node."
+msgstr "MAC 地址仅在“不代理”模式下生效；如需指定节点，请使用 IP 地址。"
+
+#: src/pages/services/proxy/ACL.jsx:46 src/pages/services/proxy/Basic.jsx:30
+msgid "Proxy Node"
+msgstr "代理节点"
+
+#: src/pages/services/proxy/ACL.jsx:46
+msgid "Follows the global proxy settings when left on the global node."
+msgstr "留空时遵循全局代理设置。"
+
+#: src/pages/services/proxy/ACL.jsx:47 src/pages/services/proxy/ACL.jsx:66
+msgid "Use global config"
+msgstr "使用全局配置"
+
+#: src/pages/services/proxy/ACL.jsx:82 src/pages/services/proxy/ProxyApp.jsx:18
+msgid "Access control"
+msgstr "访问控制"
+
+#: src/pages/services/proxy/ACL.jsx:82 src/pages/services/proxy/RuleManage.jsx:149
+msgid "Rules are matched from top to bottom."
+msgstr "规则按从上到下的顺序匹配。"
+
+#: src/pages/services/proxy/Basic.jsx:21
+msgid "Use default node"
+msgstr "使用默认节点"
+
+#: src/pages/services/proxy/Basic.jsx:22 src/pages/services/proxy/Basic.jsx:94 src/pages/services/proxy/Basic.jsx:124 src/pages/services/proxy/Subscribe.jsx:42
+msgid "Direct Connection"
+msgstr "直连"
+
+#: src/pages/services/proxy/Basic.jsx:23 src/pages/services/proxy/Basic.jsx:124
+msgid "Blackhole (Block)"
+msgstr "黑洞（屏蔽）"
+
+#: src/pages/services/proxy/Basic.jsx:24 src/pages/services/proxy/Basic.jsx:93
+msgid "Close (Not use)"
+msgstr "关闭（不使用）"
+
+#: src/pages/services/proxy/Basic.jsx:29
+msgid "Main switch"
+msgstr "主开关"
+
+#: src/pages/services/proxy/Basic.jsx:31 src/pages/services/proxy/NodeList.jsx:107
+msgid "No proxy nodes configured yet. Add a node or a subscription first."
+msgstr "尚未配置代理节点，请先添加节点或订阅。"
+
+#: src/pages/services/proxy/Basic.jsx:33 src/pages/services/proxy/Basic.jsx:156
+msgid "Shunt"
+msgstr "分流"
+
+#: src/pages/services/proxy/Basic.jsx:37 src/pages/services/proxy/Basic.jsx:40 src/pages/services/proxy/Basic.jsx:122
+msgid "Node"
+msgstr "节点"
+
+#: src/pages/services/proxy/Basic.jsx:40
+msgid "Bind Local"
+msgstr "仅监听本机"
+
+#: src/pages/services/proxy/Basic.jsx:40
+msgid "Listen on 127.0.0.1 only instead of all LAN interfaces."
+msgstr "仅监听 127.0.0.1，而非所有局域网接口。"
+
+#: src/pages/services/proxy/Basic.jsx:49 src/pages/services/proxy/Basic.jsx:74
+msgid "Direct DNS"
+msgstr "直连 DNS"
+
+#: src/pages/services/proxy/Basic.jsx:49
+msgid "One server per line. Supports https://, tls:// and quic://."
+msgstr "每行一个服务器，支持 https://、tls:// 和 quic://。"
+
+#: src/pages/services/proxy/Basic.jsx:52
+msgid "Request protocol"
+msgstr "请求协议"
+
+#: src/pages/services/proxy/Basic.jsx:58
+msgid "Remote DNS DoH"
+msgstr "远程 DNS DoH"
+
+#: src/pages/services/proxy/Basic.jsx:59 src/pages/services/proxy/Basic.jsx:73
+msgid "Remote DNS"
+msgstr "远程 DNS"
+
+#: src/pages/services/proxy/Basic.jsx:59
+msgid "Queries are sent over TCP through the proxy, because the local SOCKS5 proxy only carries TCP."
+msgstr "由于本地 SOCKS5 代理只承载 TCP，查询会经代理以 TCP 发送。"
+
+#: src/pages/services/proxy/Basic.jsx:62
+msgid "Public client subnet sent with DNS queries for GeoDNS routing (must not be a private IP)."
+msgstr "DNS 查询时附带的公网客户端子网，用于 GeoDNS 调度（不可为私有 IP）。"
+
+#: src/pages/services/proxy/Basic.jsx:65
+msgid "Default DNS"
+msgstr "默认 DNS"
+
+#: src/pages/services/proxy/Basic.jsx:67
+msgid "For domains not matched by any rule list:"
+msgstr "未匹配任何规则列表的域名："
+
+#: src/pages/services/proxy/Basic.jsx:68
+msgid "Remote DNS: prevents DNS leaks, though unlisted domestic domains may resolve to overseas IPs."
+msgstr "远程 DNS：可避免 DNS 泄露，但列表外的部分国内域名可能解析为海外 IP。"
+
+#: src/pages/services/proxy/Basic.jsx:69
+msgid "Direct DNS: faster domestic resolution, but queries for unlisted domains leave unproxied."
+msgstr "直连 DNS：国内解析更快，但列表外域名的查询不会经过代理。"
+
+#: src/pages/services/proxy/Basic.jsx:70
+msgid "Smart: queries both upstreams; keeps the direct answer when it is a mainland China IP, otherwise uses the remote answer."
+msgstr "智能：同时查询两侧上游；若直连结果为中国大陆 IP 则采用直连结果，否则采用远程结果。"
+
+#: src/pages/services/proxy/Basic.jsx:75
+msgid "Smart (ignore empty direct replies)"
+msgstr "智能（忽略直连空响应）"
+
+#: src/pages/services/proxy/Basic.jsx:78
+msgid "Filter Proxy Host IPv6"
+msgstr "过滤代理域名 IPv6"
+
+#: src/pages/services/proxy/Basic.jsx:79
+msgid "Force HTTPS SOA"
+msgstr "停用 HTTPS 记录解析"
+
+#: src/pages/services/proxy/Basic.jsx:80
+msgid "DNS Redirect"
+msgstr "DNS 重定向"
+
+#: src/pages/services/proxy/Basic.jsx:80
+msgid "Clients on the hotspot are redirected to this port automatically."
+msgstr "热点客户端的 DNS 请求会自动重定向到此端口。"
+
+#: src/pages/services/proxy/Basic.jsx:86 src/pages/services/proxy/RuleManage.jsx:206
+msgid "Direct List"
+msgstr "直连列表"
+
+#: src/pages/services/proxy/Basic.jsx:87 src/pages/services/proxy/RuleManage.jsx:209
+msgid "Proxy List"
+msgstr "代理列表"
+
+#: src/pages/services/proxy/Basic.jsx:88 src/pages/services/proxy/RuleManage.jsx:212
+msgid "Block List"
+msgstr "屏蔽列表"
+
+#: src/pages/services/proxy/Basic.jsx:89
+msgid "In shunt mode, traffic not matched by the lists above follows the shunt rules; the options below do not apply."
+msgstr "分流模式下，未命中以上列表的流量按分流规则处理，以下选项不生效。"
+
+#: src/pages/services/proxy/Basic.jsx:90
+msgid "GFW List"
+msgstr "GFW 列表"
+
+#: src/pages/services/proxy/Basic.jsx:91
+msgid "China List"
+msgstr "中国列表"
+
+#: src/pages/services/proxy/Basic.jsx:98 src/pages/services/proxy/Basic.jsx:103
+msgid "Default Proxy Mode"
+msgstr "默认代理模式"
+
+#: src/pages/services/proxy/Basic.jsx:108
+msgid "Client Proxy"
+msgstr "客户端代理"
+
+#: src/pages/services/proxy/Basic.jsx:109
+msgid "Localhost Proxy"
+msgstr "本机代理"
+
+#: src/pages/services/proxy/Basic.jsx:109
+msgid "Not yet supported on Android."
+msgstr "暂不支持 Android。"
+
+#: src/pages/services/proxy/Basic.jsx:110
+msgid "Need per-device proxy modes or nodes? Configure Access control."
+msgstr "需要按设备指定代理模式或节点？请配置访问控制。"
+
+#: src/pages/services/proxy/Basic.jsx:115 src/pages/services/proxy/RuleManage.jsx:222
+msgid "Shunt Rule"
+msgstr "分流规则"
+
+#: src/pages/services/proxy/Basic.jsx:126
+msgid "Domain Strategy"
+msgstr "域名解析策略"
+
+#: src/pages/services/proxy/Basic.jsx:128
+msgid "AsIs: match rules against the domain name only (default)."
+msgstr "AsIs：仅按域名匹配规则（默认）。"
+
+#: src/pages/services/proxy/Basic.jsx:129
+msgid "IPIfNonMatch: resolve the domain and re-check IP rules only when no domain rule matches."
+msgstr "IPIfNonMatch：仅当没有域名规则匹配时才解析域名并再次匹配 IP 规则。"
+
+#: src/pages/services/proxy/Basic.jsx:130
+msgid "IPOnDemand: resolve the domain immediately whenever IP rules are present."
+msgstr "IPOnDemand：存在基于 IP 的规则时立即解析域名进行匹配。"
+
+#: src/pages/services/proxy/Basic.jsx:141
+msgid "Enable Node Log"
+msgstr "启用节点日志"
+
+#: src/pages/services/proxy/Basic.jsx:142
+msgid "Log Level"
+msgstr "日志级别"
+
+#: src/pages/services/proxy/Basic.jsx:152
+msgid "Main"
+msgstr "主要"
+
+#: src/pages/services/proxy/NodeList.jsx:26
+msgid "Node Remarks"
+msgstr "节点备注"
+
+#: src/pages/services/proxy/NodeList.jsx:40
+msgid "Transport"
+msgstr "传输协议"
+
+#: src/pages/services/proxy/NodeList.jsx:91
+msgid "{{n}} nodes imported."
+msgstr "已导入 {{n}} 个节点。"
+
+#: src/pages/services/proxy/NodeList.jsx:103 src/pages/system/Software.jsx:79 src/pages/system/Software.jsx:140
+msgid "Checking…"
+msgstr "正在检查…"
+
+#: src/pages/services/proxy/NodeList.jsx:104 src/pages/services/proxy/Subscribe.jsx:104
+msgid "Nodes"
+msgstr "节点"
+
+#: src/pages/services/proxy/NodeList.jsx:109 src/pages/services/proxy/shared.jsx:21
+msgid "default"
+msgstr "默认"
+
+#: src/pages/services/proxy/NodeList.jsx:120
+msgid "Use"
+msgstr "使用"
+
+#: src/pages/services/proxy/NodeList.jsx:129 src/pages/services/proxy/NodeList.jsx:130
+msgid "Share links"
+msgstr "分享链接"
+
+#: src/pages/services/proxy/NodeList.jsx:131
+msgid "Paste vmess://, vless://, trojan:// or ss:// links, one per line, or a base64 subscription."
+msgstr "粘贴 vmess://、vless://、trojan:// 或 ss:// 链接，每行一个；或粘贴 base64 订阅内容。"
+
+#: src/pages/services/proxy/NodeList.jsx:134
+msgid "Import"
+msgstr "导入"
+
+#: src/pages/services/proxy/Other.jsx:19
+msgid "No patterns are used"
+msgstr "不匹配任何端口"
+
+#: src/pages/services/proxy/Other.jsx:24
+msgid "Forwarding Settings"
+msgstr "转发设置"
+
+#: src/pages/services/proxy/Other.jsx:25
+msgid "TCP No Redir Ports"
+msgstr "TCP 不转发端口"
+
+#: src/pages/services/proxy/Other.jsx:26
+msgid "UDP No Redir Ports"
+msgstr "UDP 不转发端口"
+
+#: src/pages/services/proxy/Other.jsx:27
+msgid "Ports that bypass transparent redirection completely (highest priority)."
+msgstr "完全绕过透明代理重定向的端口（优先级最高）。"
+
+#: src/pages/services/proxy/Other.jsx:30
+msgid "TCP Proxy Drop Ports"
+msgstr "TCP 转发屏蔽端口"
+
+#: src/pages/services/proxy/Other.jsx:31
+msgid "UDP Proxy Drop Ports"
+msgstr "UDP 转发屏蔽端口"
+
+#: src/pages/services/proxy/Other.jsx:32
+msgid "QUIC"
+msgstr "QUIC"
+
+#: src/pages/services/proxy/Other.jsx:34
+msgid "TCP Redir Ports"
+msgstr "TCP 转发端口"
+
+#: src/pages/services/proxy/Other.jsx:36
+msgid "Common Use"
+msgstr "常用端口"
+
+#: src/pages/services/proxy/Other.jsx:36
+msgid "Only Web"
+msgstr "仅网页"
+
+#: src/pages/services/proxy/Other.jsx:38
+msgid "UDP Redir Ports"
+msgstr "UDP 转发端口"
+
+#: src/pages/services/proxy/Other.jsx:41
+msgid "Accepts single ports and ranges separated by commas.<br>Example: 21,80,443,1000:2000."
+msgstr "支持单个端口和端口范围，多个条目以英文逗号分隔。<br>示例：21,80,443,1000:2000。"
+
+#: src/pages/services/proxy/Other.jsx:42
+msgid "IPv6 TProxy"
+msgstr "IPv6 透明代理"
+
+#: src/pages/services/proxy/Other.jsx:42
+msgid "Experimental; requires IPv6 connectivity on the selected node."
+msgstr "实验性功能，请确保所选节点支持 IPv6。"
+
+#: src/pages/services/proxy/Other.jsx:47
+msgid "Override the connection destination address"
+msgstr "覆盖连接目标地址"
+
+#: src/pages/services/proxy/Other.jsx:48
+msgid "Replace the target IP with the sniffed domain name.<br />When off, sniffed domains are used only for routing decisions."
+msgstr "使用嗅探到的域名替换连接目标 IP。<br />关闭时，嗅探域名仅用于路由分流判断。"
+
+#: src/pages/services/proxy/Other.jsx:51
+msgid "Excluded Domains"
+msgstr "排除域名"
+
+#: src/pages/services/proxy/Other.jsx:51
+msgid "Sniffed domains in this list keep their original destination IP."
+msgstr "流量嗅探命中的域名若在此列表中，则保留原始目标 IP。"
+
+#: src/pages/services/proxy/ProxyApp.jsx:15
+msgid "Node List"
+msgstr "节点列表"
+
+#: src/pages/services/proxy/ProxyApp.jsx:16
+msgid "Node Subscribe"
+msgstr "节点订阅"
+
+#: src/pages/services/proxy/ProxyApp.jsx:17
+msgid "Rule Manage"
+msgstr "规则管理"
+
+#: src/pages/services/proxy/ProxyApp.jsx:19
+msgid "Other Settings"
+msgstr "高级设置"
+
+#: src/pages/services/proxy/RuleManage.jsx:88
+msgid "One entry per line. Supports domain:, full:, regexp: and geosite: prefixes."
+msgstr "每行一条，支持 domain:、full:、regexp: 和 geosite: 前缀。"
+
+#: src/pages/services/proxy/RuleManage.jsx:174
+msgid "Enable adblock"
+msgstr "启用广告屏蔽"
+
+#: src/pages/services/proxy/RuleManage.jsx:175
+msgid "GFW domains(gfwlist) Update URL"
+msgstr "GFW 域名列表 (gfwlist) 更新地址"
+
+#: src/pages/services/proxy/RuleManage.jsx:176
+msgid "China IPs(chnroute) Update URL"
+msgstr "中国 IP 段 (chnroute) 更新地址"
+
+#: src/pages/services/proxy/RuleManage.jsx:177
+msgid "China List(Chnlist) Update URL"
+msgstr "中国域名列表 (chnlist) 更新地址"
+
+#: src/pages/services/proxy/RuleManage.jsx:178
+msgid "GeoIP Update URL"
+msgstr "GeoIP 更新地址"
+
+#: src/pages/services/proxy/RuleManage.jsx:179
+msgid "Geosite Update URL"
+msgstr "Geosite 更新地址"
+
+#: src/pages/services/proxy/RuleManage.jsx:180 src/pages/services/proxy/Subscribe.jsx:45
+msgid "Auto Update Mode"
+msgstr "自动更新模式"
+
+#: src/pages/services/proxy/RuleManage.jsx:182 src/pages/services/proxy/Subscribe.jsx:49 src/pages/services/proxy/Subscribe.jsx:99
+msgid "Every day"
+msgstr "每天"
+
+#: src/pages/services/proxy/RuleManage.jsx:185 src/pages/services/proxy/Subscribe.jsx:53
+msgid "Update Time"
+msgstr "更新时间"
+
+#: src/pages/services/proxy/RuleManage.jsx:197 src/pages/system/Software.jsx:73 src/pages/system/Software.jsx:128
+msgid "Download via proxy"
+msgstr "通过代理下载"
+
+#: src/pages/services/proxy/RuleManage.jsx:198 src/pages/services/proxy/Subscribe.jsx:94 src/pages/services/proxy/Subscribe.jsx:112 src/pages/system/Software.jsx:82 src/pages/system/Software.jsx:136
+msgid "Updating…"
+msgstr "正在更新…"
+
+#: src/pages/services/proxy/RuleManage.jsx:198
+msgid "Manually update"
+msgstr "手动更新"
+
+#: src/pages/services/proxy/RuleManage.jsx:207
+msgid "Domains that always connect directly, one per line."
+msgstr "始终直连的域名，每行一个。"
+
+#: src/pages/services/proxy/RuleManage.jsx:208
+msgid "IP addresses or CIDR ranges that always connect directly, one per line (e.g. 192.168.0.0/24 or 223.5.5.5)."
+msgstr "始终直连的 IP 地址或 CIDR 网段，每行一个（如 192.168.0.0/24 或 223.5.5.5）。"
+
+#: src/pages/services/proxy/RuleManage.jsx:210
+msgid "Domains that always go through the proxy, one per line (e.g. example.com)."
+msgstr "始终走代理的域名，每行一个（如 example.com）。"
+
+#: src/pages/services/proxy/RuleManage.jsx:211
+msgid "IP addresses or CIDR ranges that always go through the proxy, one per line (e.g. 8.8.4.4 or 35.24.0.0/16)."
+msgstr "始终走代理的 IP 地址或 CIDR 网段，每行一个（如 8.8.4.4 或 35.24.0.0/16）。"
+
+#: src/pages/services/proxy/RuleManage.jsx:213
+msgid "Domains to block, one per line."
+msgstr "需要屏蔽的域名，每行一个。"
+
+#: src/pages/services/proxy/RuleManage.jsx:214
+msgid "IP addresses or CIDR ranges to block, one per line."
+msgstr "需要屏蔽的 IP 地址或 CIDR 网段，每行一个。"
+
+#: src/pages/services/proxy/RuleManage.jsx:215
+msgid "Lan IP List"
+msgstr "局域网 IP 列表"
+
+#: src/pages/services/proxy/RuleManage.jsx:217
+msgid "Private and reserved IPv4 ranges that bypass the proxy. Remove a subnet here only if you intend to proxy LAN traffic."
+msgstr "不经代理直接放行的私有及保留 IPv4 网段。仅当确实需要代理局域网流量时才从中移除。"
+
+#: src/pages/services/proxy/RuleManage.jsx:219
+msgid "Private and reserved IPv6 ranges that bypass the proxy. Remove a prefix here only if you intend to proxy LAN traffic."
+msgstr "不经代理直接放行的私有及保留 IPv6 前缀。仅当确实需要代理局域网流量时才从中移除。"
+
+#: src/pages/services/proxy/RuleManage.jsx:223
+msgid "Rule status"
+msgstr "规则状态"
+
+#: src/pages/services/proxy/Subscribe.jsx:26
+msgid "Subscribe Remark"
+msgstr "订阅备注"
+
+#: src/pages/services/proxy/Subscribe.jsx:27 src/pages/services/proxy/Subscribe.jsx:103
+msgid "Subscribe URL"
+msgstr "订阅地址"
+
+#: src/pages/services/proxy/Subscribe.jsx:28
+msgid "Filter keyword Mode"
+msgstr "关键字过滤模式"
+
+#: src/pages/services/proxy/Subscribe.jsx:31 src/pages/services/proxy/Subscribe.jsx:37
+msgid "Discard List"
+msgstr "排除列表"
+
+#: src/pages/services/proxy/Subscribe.jsx:32 src/pages/services/proxy/Subscribe.jsx:38
+msgid "Keep List"
+msgstr "保留列表"
+
+#: src/pages/services/proxy/Subscribe.jsx:33
+msgid "Discard List, Keep List First"
+msgstr "排除列表（保留列表优先）"
+
+#: src/pages/services/proxy/Subscribe.jsx:34
+msgid "Keep List, Discard List First"
+msgstr "保留列表（排除列表优先）"
+
+#: src/pages/services/proxy/Subscribe.jsx:39
+msgid "User-Agent"
+msgstr "User-Agent"
+
+#: src/pages/services/proxy/Subscribe.jsx:40
+msgid "Subscribe URL Access Method"
+msgstr "订阅地址访问方式"
+
+#: src/pages/services/proxy/Subscribe.jsx:48 src/pages/services/proxy/Subscribe.jsx:99
+msgid "Loop Mode"
+msgstr "循环间隔"
+
+#: src/pages/services/proxy/Subscribe.jsx:52
+msgid "Update Interval(hour)"
+msgstr "更新间隔（小时）"
+
+#: src/pages/services/proxy/Subscribe.jsx:94
+msgid "Manual subscription All"
+msgstr "更新全部订阅"
+
+#: src/pages/services/proxy/Subscribe.jsx:95
+msgid "Delete All Subscribe Node"
+msgstr "删除全部订阅节点"
+
+#: src/pages/services/proxy/Subscribe.jsx:104
+msgid "Subscribe Info"
+msgstr "订阅信息"
+
+#: src/pages/services/proxy/Subscribe.jsx:110
+msgid "Delete the subscribed node"
+msgstr "删除此订阅节点"
+
+#: src/pages/services/proxy/Subscribe.jsx:112
+msgid "Manual subscription"
+msgstr "手动更新"
+
+#: src/pages/status/FirewallStatus.jsx:61
+msgid "Only AndroidWrt chains"
+msgstr "仅 AndroidWrt 链"
+
+#: src/pages/status/Logs.jsx:34
+msgid "Access log"
+msgstr "访问日志"
+
+#: src/pages/status/Logs.jsx:39
+msgid "Auto refresh"
+msgstr "自动刷新"
+
+#: src/pages/status/Overview.jsx:35
+msgid "Charging"
+msgstr "充电中"
+
+#: src/pages/status/Overview.jsx:35
+msgid "Discharging"
+msgstr "放电中"
+
+#: src/pages/status/Overview.jsx:35
+msgid "Full"
+msgstr "已充满"
+
+#: src/pages/status/Overview.jsx:35
+msgid "Not charging"
+msgstr "未充电"
+
+#: src/pages/status/Overview.jsx:36
+msgid "AC adapter"
+msgstr "电源适配器"
+
+#: src/pages/status/Overview.jsx:36
+msgid "Wireless charger"
+msgstr "无线充电器"
+
+#: src/pages/status/Overview.jsx:42 src/pages/status/Overview.jsx:50
+msgid "Battery"
+msgstr "电池"
+
+#: src/pages/status/Overview.jsx:45
+msgid "Level"
+msgstr "电量"
+
+#: src/pages/status/Overview.jsx:50
+msgid "Power source"
+msgstr "电源"
+
+#: src/pages/status/Overview.jsx:51
+msgid "Temperature"
+msgstr "温度"
+
+#: src/pages/status/Overview.jsx:52
+msgid "Voltage"
+msgstr "电压"
+
+#: src/pages/status/Overview.jsx:159
+msgid "No node selected"
+msgstr "未选择节点"
+
+#: src/pages/status/Processes.jsx:44
+msgid "Kill"
+msgstr "强制结束"
+
+#: src/pages/status/Realtime.jsx:115
+msgid "Showing the %d connections with the most traffic out of %d."
+msgstr "显示流量最多的 %d 个连接（共 %d 个）。"
+
+#: src/pages/system/Administration.jsx:49
+msgid "RUNNING"
+msgstr "运行中"
+
+#: src/pages/system/Administration.jsx:49
+msgid "NOT RUNNING"
+msgstr "未运行"
+
+#: src/pages/system/Administration.jsx:70
+msgid "Log in as root with the router password. The configuration files are in {{dir}}; changes saved there are applied automatically."
+msgstr "使用 root 用户和路由器密码登录。配置文件位于 {{dir}}，保存后自动生效。"
+
+#: src/pages/system/Administration.jsx:152
+msgid "Changes the administrator password for accessing this web interface."
+msgstr "更改访问此网页界面的管理员密码。"
+
+#: src/pages/system/Backup.jsx:53
+msgid "To restore configuration files, you can upload a previously generated backup archive here. To reset the system to its initial state, click \"Perform reset\"."
+msgstr "上传备份存档以恢复配置。要将系统恢复到初始状态，请单击“执行重置”。"
+
+#: src/pages/system/Backup.jsx:66
+msgid "Core components are updated on the Software page."
+msgstr "核心组件在“软件包”页面更新。"
+
+#: src/pages/system/Backup.jsx:72
+msgid "The uploaded backup archive appears to be valid and contains the files listed below. Press \"Continue\" to restore the backup and restart the services, or \"Cancel\" to abort the operation."
+msgstr "上传的备份归档有效，并且包含以下列出的文件。点击“继续”恢复备份并重启服务，或点击“取消”中止操作。"
+
+#: src/pages/system/Crontab.jsx:16
+msgid "Jobs run as root through /system/bin/sh. Their output goes to the cron log in %s."
+msgstr "任务以 root 身份通过 /system/bin/sh 运行，输出写入 %s 中的 cron 日志。"
+
+#: src/pages/system/Reboot.jsx:47
+msgid "Root on this device is temporary (it is lost on every reboot). After the reboot, AndroidWrt only comes back once root has been obtained again; with the AndroidWrt Lite app installed that happens automatically."
+msgstr "本设备的 root 是临时的（每次重启都会丢失）。重启后，只有重新获得 root，AndroidWrt 才会恢复运行；安装了 AndroidWrt Lite 应用时会自动完成。"
+
+#: src/pages/system/Reboot.jsx:61
+msgid "Reboot the device now? Hotspot clients lose their connection until it is back."
+msgstr "现在重启设备？在设备恢复之前，热点客户端将断开连接。"
+
+#: src/pages/system/Software.jsx:42
+msgid "Version {{version}} is available."
+msgstr "有可用的新版本 {{version}}。"
+
+#: src/pages/system/Software.jsx:52
+msgid "The app that installs AndroidWrt on this device and starts it after boot."
+msgstr "在本设备上安装 AndroidWrt 并在开机后启动它的应用。"
+
+#: src/pages/system/Software.jsx:57 src/pages/system/Software.jsx:133 src/pages/system/Software.jsx:136
+msgid "Update"
+msgstr "更新"
+
+#: src/pages/system/Software.jsx:58
+msgid "Last check"
+msgstr "上次检查"
+
+#: src/pages/system/Software.jsx:61
+msgid "Release notes"
+msgstr "更新说明"
+
+#: src/pages/system/Software.jsx:63
+msgid "Downloading…"
+msgstr "正在下载…"
+
+#: src/pages/system/Software.jsx:68
+msgid "Update source"
+msgstr "更新源"
+
+#: src/pages/system/Software.jsx:68
+msgid "URL of the update manifest (androidwrt-lite.json, written by android/build.sh next to the APK)."
+msgstr "更新清单的 URL（androidwrt-lite.json，由 android/build.sh 生成在 APK 旁边）。"
+
+#: src/pages/system/Software.jsx:71
+msgid "Install updates automatically"
+msgstr "自动安装更新"
+
+#: src/pages/system/Software.jsx:71
+msgid "Checked once a day. AndroidWrt restarts for a few seconds after an update."
+msgstr "每天检查一次。更新后 AndroidWrt 会重启几秒钟。"
+
+#: src/pages/system/Software.jsx:79 src/pages/system/Software.jsx:140
+msgid "Check for updates"
+msgstr "检查更新"
+
+#: src/pages/system/Software.jsx:82
+msgid "Install update"
+msgstr "安装更新"
+
+#: src/pages/system/Software.jsx:114
+msgid "GeoIP / GeoSite data"
+msgstr "GeoIP / GeoSite 数据"
+
+#: src/pages/system/Software.jsx:127
+msgid "Core components are downloaded from their official GitHub releases (arm64)."
+msgstr "核心组件从各自的官方 GitHub 发布页下载（arm64）。"
+
+#: src/pages/system/Software.jsx:128
+msgid "Use the local Xray proxy when GitHub is not reachable directly."
+msgstr "无法直连 GitHub 时，经本机 Xray 代理下载。"
+
+#: src/pages/system/System.jsx:44
+msgid "{{method}} (temporary, lost on reboot)"
+msgstr "{{method}}（临时，重启后失效）"
+
+#: src/pages/system/System.jsx:72
+msgid "Stored in this browser only."
+msgstr "仅保存在当前浏览器中。"
+
+#: src/pages/system/System.jsx:75
+msgid "Light"
+msgstr "浅色"
+
+#: src/pages/system/System.jsx:76
+msgid "Dark"
+msgstr "深色"
+

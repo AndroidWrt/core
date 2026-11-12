@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: LicenseRef-AndroidWrt
+  Copyright (C) 2026 AndroidWrt Foundation & Hikaru (i@rua.moe) - https://androidwrt.org
+  Keep this notice in copies and derivative works; commercial use requires written permission (LICENSE).
+-->
+<!-- docs/AndroidWrt-Icon.svg as a vector drawable, scaled into the 66dp safe zone of a 108dp adaptive icon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1528" android:viewportHeight="1528">
+    <group android:translateX="329" android:translateY="456.5">
+        <group android:translateX="-65" android:translateY="-125">
+            <path android:strokeColor="#31B42D" android:strokeWidth="35" android:strokeLineCap="round"
+                android:pathData="M240,270 Q163,321 170,420 M198,213 Q93,283 103,419 M760,270 Q837,321 830,420 M802,213 Q907,283 897,419" />
+            <path android:strokeColor="#31B42D" android:strokeWidth="37" android:strokeLineCap="round"
+                android:pathData="M385,246 L331,153 M615,246 L669,153" />
+            <path android:fillColor="#32B42D"
+                android:pathData="M229,461 C238,321 341,230 500,230 C659,230 762,321 771,461 L635,461 Q620,461 607,476 L571,511 L429,511 L393,476 Q380,461 365,461 Z" />
+            <path android:fillColor="#FFFFFF"
+                android:pathData="M357,374 a26,26 0 1,0 52,0 a26,26 0 1,0 -52,0 M591,374 a26,26 0 1,0 52,0 a26,26 0 1,0 -52,0" />
+            <path android:fillColor="#273036"
+                android:pathData="M239,481 H366 Q379,481 388,490 L424,525 Q434,535 446,535 H554 Q566,535 576,525 L612,490 Q621,481 634,481 H762 C791,481 810,501 810,526 V645 Q810,679 777,679 H223 Q190,679 190,645 V526 C190,501 210,481 239,481 Z" />
+            <path android:fillColor="#273036"
+                android:pathData="M244,689 H320 V695 Q320,715 300,715 H264 Q244,715 244,695 Z M680,689 H756 V695 Q756,715 736,715 H700 Q680,715 680,695 Z" />
+            <path android:strokeColor="#FFFFFF" android:strokeWidth="20" android:strokeLineCap="round" android:strokeLineJoin="round"
+                android:pathData="M500,543 V588 H341 M500,588 H659" />
+            <path android:fillColor="#FFFFFF"
+                android:pathData="M473,535 a27,27 0 1,0 54,0 a27,27 0 1,0 -54,0 M314,588 a27,27 0 1,0 54,0 a27,27 0 1,0 -54,0 M632,588 a27,27 0 1,0 54,0 a27,27 0 1,0 -54,0" />
+            <path android:fillColor="#32B42D"
+                android:pathData="M489,535 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 M332,588 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0 M650,588 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0 M608,641 a17,17 0 1,0 34,0 a17,17 0 1,0 -34,0 M672,641 a17,17 0 1,0 34,0 a17,17 0 1,0 -34,0 M736,641 a17,17 0 1,0 34,0 a17,17 0 1,0 -34,0" />
+        </group>
+    </group>
+</vector>

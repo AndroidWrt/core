@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: LicenseRef-AndroidWrt
+  Copyright (C) 2026 AndroidWrt Foundation & Hikaru (i@rua.moe) - https://androidwrt.org
+  Keep this notice in copies and derivative works; commercial use requires written permission (LICENSE).
+-->
+<resources>
+    <string name="status_running">AndroidWrt は実行中です</string>
+    <string name="status_stopped">AndroidWrt は実行されていません</string>
+    <string name="status_checking">確認中…</string>
+    <string name="start">AndroidWrt を起動</string>
+    <string name="restart">AndroidWrt を再起動</string>
+    <string name="open_panel">管理画面を開く</string>
+    <string name="autostart">起動時に開始</string>
+    <string name="autostart_desc">root が使えるようになるまで待ってから（SCRoot は起動の約 1 分後に root を取得します）AndroidWrt を起動します。</string>
+    <string name="root_note">KernelSU は確認を表示しません。KernelSU-Next → スーパーユーザー → AndroidWrt Lite を開き、スーパーユーザーをオンにしてください。Magisk は AndroidWrt の初回起動時に確認します。</string>
+    <string name="notif_waiting_root">root を待っています…</string>
+    <string name="notif_starting">AndroidWrt を起動しています…</string>
+    <string name="notif_no_root">root が使えないため、AndroidWrt を起動しませんでした。</string>
+    <string name="notif_failed">AndroidWrt を起動できませんでした：%1$s</string>
+    <string name="version">バージョン %1$s</string>
+    <string name="status_running_desc">管理画面でルーターを管理します。</string>
+    <string name="status_stopped_desc">ルーターサービスを起動すると管理画面を使えます。</string>
+    <string name="root_ok">root 許可済み</string>
+    <string name="root_missing">root なし</string>
+    <string name="root_title">root 権限が必要です</string>
+    <string name="open_root_manager">root マネージャーを開く</string>
+    <string name="section_settings">設定</string>
+    <string name="channel_alerts">データ通信量の警告</string>
+    <string name="alert_data_warn">モバイルデータの使用量警告</string>
+    <string name="alert_data_limit">モバイルデータの上限に達しました</string>
+    <string name="alert_data_cut">モバイルデータをオフにしました</string>
+    <string name="alert_data_text">%1$s：今期 %3$s のうち %2$s を使用しました。</string>
+    <string name="retry">再試行</string>
+    <string name="saved">保存しました</string>
+    <string name="saved_to">%1$s に保存しました</string>
+    <string name="channel_sms">メッセージ</string>
+    <string name="sms_new">新しいメッセージ</string>
+</resources>
